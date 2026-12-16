@@ -5,6 +5,8 @@
     <meta charset="utf-8" />
     <title>القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="theme-color" content="#040816" />
+    <script src="<%= ResolveUrl("~/Content/js/theme-init.js") %>"></script>
     <meta content="القمة السعودية الأولى للذكاء الاصطناعي في الأشعة والابتكار الصحي" name="description" />
     <meta content="الذكاء الاصطناعي، الأشعة، الابتكار الصحي، السعودية، 2027" name="keywords" />
     <meta content="SAIRH" name="author" />
@@ -18,13 +20,15 @@
     <link href="<%= ResolveUrl("~/Content/css/owl.theme.css") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/owl.transitions.css") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/magnific-popup.css") %>" rel="stylesheet" type="text/css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="preload" href="<%= ResolveUrl("~/Content/fonts/Cairo-SAIRH.woff2") %>" as="font" type="font/woff2" crossorigin />
+    <link href="<%= ResolveUrl("~/Content/css/bootstrap-icons-sairh.css?v=20261216") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/sairh-tokens.css?v=20261216") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/style.css") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/live-dashboard.css") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/liquid-glass-theme.css?v=20261005_scroll_all_v7") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20261005_pos") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/images/logo.jpg") %>" rel="icon" />
+    <link href="<%= ResolveUrl("~/Content/css/sairh-light.css?v=20261216") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/images/favicon-192.png") %>" rel="icon" type="image/png" />
 
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
@@ -61,6 +65,10 @@
                                 <!-- محول اللغة -->
                                 <div class="menu-action-lang">
                                     <asp:LinkButton ID="BtnToEn" runat="server" CssClass="action-pill lang-switcher-pill" OnClick="BtnToEn_Click"><i class="bi bi-globe"></i> <span>English</span></asp:LinkButton>
+                                </div>
+                                <div class="sx-theme-sw" role="group" aria-label="مظهر الألوان">
+                                    <button type="button" data-mode="light" aria-pressed="false" aria-label="فاتح"><i class="bi bi-sun" aria-hidden="true"></i></button>
+                                    <button type="button" data-mode="dark" aria-pressed="true" aria-label="داكن"><i class="bi bi-moon-stars" aria-hidden="true"></i></button>
                                 </div>
                             </div>
                         </div>

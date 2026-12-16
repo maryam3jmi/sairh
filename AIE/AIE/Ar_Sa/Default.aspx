@@ -1,111 +1,49 @@
 <%@ Page Title="القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي" Language="C#" MasterPageFile="~/Ar_Sa/PublicAr.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Ar_Sa.Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <link href="<%= ResolveUrl("~/Content/css/hero.css?v=20261216") %>" rel="stylesheet" type="text/css" />
+    <script src="<%= ResolveUrl("~/Content/js/hero.js?v=20261216") %>" defer></script>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <!-- Hero Section (Arabic, AI-Powered Liquid Glass Hero) -->
-    <section aria-label="Summit Hero" class="landing-hero-section text-light" style="background-image: linear-gradient(to left, rgba(4, 8, 22, 0.75) 0%, rgba(4, 8, 22, 0.45) 35%, rgba(4, 8, 22, 0.05) 65%, transparent 100%), linear-gradient(to bottom, transparent 80%, #040816 100%), url('<%= ResolveUrl("~/Content/images/background/hero-ai-ar-bg.png") %>') !important; background-position: left center !important; background-size: cover !important; background-repeat: no-repeat !important;">
-        <button type="button" class="hero-arrow-btn hero-arrow-left" aria-label="الشريحة السابقة">
-            <i class="bi bi-chevron-left"></i>
-        </button>
-        <button type="button" class="hero-arrow-btn hero-arrow-right" aria-label="الشريحة التالية">
-            <i class="bi bi-chevron-right"></i>
-        </button>
+    <!-- Hero: scanner reveal (Content/css/hero.css, Content/js/hero.js) -->
+    <div class="sx-hero" id="sxHero" role="region" aria-label="مقدمة القمة السعودية للذكاء الاصطناعي في الأشعة">
+        <div class="sx-scan" aria-hidden="true"><span class="sx-beam"></span></div>
+        <div class="container sx-wrap">
+            <div class="sx-head">
+                <h1 class="sx-title">القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي</h1>
+                <ul class="sx-facts">
+                    <li class="sx-find sx-find-sm" data-find><i class="bi bi-calendar3" aria-hidden="true"></i><span>28 – 29 مارس 2027</span></li>
+                    <li class="sx-find sx-find-sm" data-find><i class="bi bi-geo-alt" aria-hidden="true"></i><span>جراند حياة الخبر</span></li>
+                </ul>
+                <div class="sx-cta">
+                    <a href="Ceremony" class="sx-primary"><i class="bi bi-calendar2-check" aria-hidden="true"></i> البرنامج والمسارات</a>
+                    <a href="#qr-section" class="sx-ghost"><i class="bi bi-phone" aria-hidden="true"></i> حمّل التطبيق</a>
+                </div>
+            </div>
+            <div class="sx-gate" role="timer" aria-label="العد التنازلي لافتتاح القمة">
+                <p class="sx-gate-label">افتتاح القمة بعد</p>
+                <div class="sx-count">
+                    <div><span class="hero-countdown-num hero-countdown-days">--</span><span class="hero-countdown-label">أيام</span></div>
+                    <div><span class="hero-countdown-num hero-countdown-hours">--</span><span class="hero-countdown-label">ساعات</span></div>
+                    <div><span class="hero-countdown-num hero-countdown-minutes">--</span><span class="hero-countdown-label">دقائق</span></div>
+                    <div><span class="hero-countdown-num hero-countdown-seconds">--</span><span class="hero-countdown-label">ثوانٍ</span></div>
+                </div>
+            </div>
+            <ul class="sx-tracks">
+                <li><a class="sx-find sx-find-a" href="Ceremony#tracks-overview" data-find><small>المسار أ</small><b>الذكاء الاصطناعي، والتحول الرقمي التكنولوجي، وRadBix</b></a></li>
+                <li><a class="sx-find sx-find-b" href="Ceremony#tracks-overview" data-find><small>المسار ب</small><b>الأشعة السريرية المتقدمة</b></a></li>
+                <li><a class="sx-find sx-find-c" href="Ceremony#tracks-overview" data-find><small>المسار ج</small><b>التعليم والجودة والبحث والابتكار</b></a></li>
+            </ul>
+        </div>
+    </div>
 
+    <!-- Royal vision (was slide 3 of the old hero slider) -->
+    <section class="py-5" id="royal-vision" aria-label="الرؤية الملكية">
         <div class="container">
-            <div id="heroSummitCarousel" class="carousel slide carousel-fade hero-carousel" data-ride="carousel" data-interval="6000" data-pause="hover">
-                <div class="carousel-inner">
-                    <!-- Slide 1: Main Summit Overview (Existing Hero with Typed 2027 Effect) -->
-                    <div class="carousel-item active" data-slide-index="0">
-                        <div class="row align-items-center justify-content-start">
-                            <div class="col-lg-8 col-xl-8 hero-text-col text-right">
-                                <div class="hero-slide-stage">
-                                    <h1 class="hero-slide-title font-weight-bold text-white mb-2">
-                                        القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي
-                                    </h1>
-
-                                    <div class="hero-typed-wrap">
-                                        <div class="typed-strings">
-                                            <p>2027</p>
-                                        </div>
-                                        <div class="typed display-4 font-weight-bold text-info"></div>
-                                    </div>
-
-                                    <!-- Summit Quick Info Strip -->
-                                    <div class="hero-meta-strip">
-                                        <div class="hero-meta-item">
-                                            <i class="bi bi-geo-alt"></i>
-                                            <span>جراند حياة الخبر</span>
-                                        </div>
-                                        <div class="hero-meta-item">
-                                            <i class="bi bi-calendar3"></i>
-                                            <span>28 – 29 مارس 2027</span>
-                                        </div>
-                                        <div class="hero-meta-item">
-                                            <i class="bi bi-stack"></i>
-                                            <span>3 مسارات علمية</span>
-                                        </div>
-                                    </div>
-
-                                    <!-- Main Action CTAs -->
-                                    <div class="hero-cta-group">
-                                        <a href="Ceremony" class="cyan-glow-btn">
-                                            <i class="bi bi-calendar2-check ml-1"></i> البرنامج والمسارات
-                                        </a>
-                                        <a href="#qr-section" class="action-pill text-white">
-                                            <i class="bi bi-qr-code ml-1"></i> بطاقة المشاركة
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Slide 2: Summit Inauguration Live Countdown Timer (28 March, 09:00 AM AST) -->
-                    <div class="carousel-item" data-slide-index="1">
-                        <div class="row align-items-center justify-content-start">
-                            <div class="col-lg-8 col-xl-8 hero-text-col text-right">
-                                <div class="hero-slide-stage">
-                                    <h2 class="hero-slide-title font-weight-bold text-white mb-2">
-                                        العد التنازلي لانطلاق عصر جديد في ذكاء الأشعة
-                                    </h2>
-
-                                    <!-- Live Liquid-Glass Countdown Display -->
-                                    <div class="hero-countdown-grid" role="timer" aria-label="العد التنازلي لانطلاق القمة">
-                                        <div class="hero-countdown-card">
-                                            <div class="hero-countdown-num hero-countdown-days" aria-label="أيام">--</div>
-                                            <div class="hero-countdown-label">أيام</div>
-                                        </div>
-                                        <div class="hero-countdown-sep" aria-hidden="true">:</div>
-                                        <div class="hero-countdown-card">
-                                            <div class="hero-countdown-num hero-countdown-hours" aria-label="ساعات">--</div>
-                                            <div class="hero-countdown-label">ساعات</div>
-                                        </div>
-                                        <div class="hero-countdown-sep" aria-hidden="true">:</div>
-                                        <div class="hero-countdown-card">
-                                            <div class="hero-countdown-num hero-countdown-minutes" aria-label="دقائق">--</div>
-                                            <div class="hero-countdown-label">دقائق</div>
-                                        </div>
-                                        <div class="hero-countdown-sep" aria-hidden="true">:</div>
-                                        <div class="hero-countdown-card">
-                                            <div class="hero-countdown-num hero-countdown-seconds" aria-label="ثوانٍ">--</div>
-                                            <div class="hero-countdown-label">ثوانٍ</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Slide 3: Royal Quote & Portrait of HRH Crown Prince Mohammed bin Salman -->
-                    <div class="carousel-item" data-slide-index="2">
-                        <div class="row align-items-center justify-content-start">
-                            <div class="col-lg-8 col-xl-8 hero-text-col text-right">
-                                <div class="hero-slide-stage">
-                                    <div class="royal-quote-wrapper">
+            <div class="royal-quote-wrapper">
                                         <div class="royal-portrait-frame">
-                                            <img src="<%= ResolveUrl("~/Content/images/mbs-portrait.jpg") %>" alt="صاحب السمو الملكي الأمير محمد بن سلمان بن عبدالعزيز آل سعود" class="royal-portrait-img" />
+                                            <img loading="lazy" decoding="async" src="<%= ResolveUrl("~/Content/images/mbs-portrait.jpg") %>" alt="صاحب السمو الملكي الأمير محمد بن سلمان بن عبدالعزيز آل سعود" class="royal-portrait-img" />
                                         </div>
                                         <div class="royal-content-col">
                                             <div class="royal-quote-box">
@@ -125,19 +63,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Centered Liquid Glass Indicators at Bottom -->
-                <div class="hero-carousel-indicators" role="tablist" aria-label="اختيار الشريحة">
-                    <button type="button" class="hero-indicator-dot active" data-slide-to="0" aria-label="الشريحة 1: نظرة عامة"></button>
-                    <button type="button" class="hero-indicator-dot" data-slide-to="1" aria-label="الشريحة 2: العد التنازلي"></button>
-                    <button type="button" class="hero-indicator-dot" data-slide-to="2" aria-label="الشريحة 3: الرؤية الملكية"></button>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -180,10 +105,10 @@
                              data-language="ar">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
+                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>" loading="lazy" decoding="async"
                                      alt="د. أحمد القحطاني"
                                      class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='../Content/images/logo.jpg';" />
+                                     onerror="this.onerror=null; this.src='../Content/images/favicon-192.png';" />
                                 <span class="sairh-speaker-badge">متحدث</span>
                             </div>
                             <h3 class="sairh-speaker-name">د. أحمد القحطاني</h3>
@@ -248,10 +173,10 @@
                              data-language="ar">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
+                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>" loading="lazy" decoding="async"
                                      alt="د. سارة محمد"
                                      class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='../Content/images/logo.jpg';" />
+                                     onerror="this.onerror=null; this.src='../Content/images/favicon-192.png';" />
                                 <span class="sairh-speaker-badge">متحدث</span>
                             </div>
                             <h3 class="sairh-speaker-name">د. سارة محمد</h3>
@@ -316,10 +241,10 @@
                              data-language="ar">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
+                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>" loading="lazy" decoding="async"
                                      alt="د. ريم الحربي"
                                      class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='../Content/images/logo.jpg';" />
+                                     onerror="this.onerror=null; this.src='../Content/images/favicon-192.png';" />
                                 <span class="sairh-speaker-badge">متحدث</span>
                             </div>
                             <h3 class="sairh-speaker-name">د. ريم الحربي</h3>
@@ -384,10 +309,10 @@
                              data-language="ar">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
+                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>" loading="lazy" decoding="async"
                                      alt="د. فهد الزهراني"
                                      class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='../Content/images/logo.jpg';" />
+                                     onerror="this.onerror=null; this.src='../Content/images/favicon-192.png';" />
                                 <span class="sairh-speaker-badge">متحدث</span>
                             </div>
                             <h3 class="sairh-speaker-name">د. فهد الزهراني</h3>
@@ -452,10 +377,10 @@
                              data-language="ar">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
+                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>" loading="lazy" decoding="async"
                                      alt="د. نورة الدوسري"
                                      class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='../Content/images/logo.jpg';" />
+                                     onerror="this.onerror=null; this.src='../Content/images/favicon-192.png';" />
                                 <span class="sairh-speaker-badge">متحدث</span>
                             </div>
                             <h3 class="sairh-speaker-name">د. نورة الدوسري</h3>
@@ -520,10 +445,10 @@
                              data-language="ar">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
+                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>" loading="lazy" decoding="async"
                                      alt="د. ليان الغامدي"
                                      class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='../Content/images/logo.jpg';" />
+                                     onerror="this.onerror=null; this.src='../Content/images/favicon-192.png';" />
                                 <span class="sairh-speaker-badge">متحدث</span>
                             </div>
                             <h3 class="sairh-speaker-name">د. ليان الغامدي</h3>
@@ -588,10 +513,10 @@
                              data-language="ar">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
+                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>" loading="lazy" decoding="async"
                                      alt="د. يوسف السالم"
                                      class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='../Content/images/logo.jpg';" />
+                                     onerror="this.onerror=null; this.src='../Content/images/favicon-192.png';" />
                                 <span class="sairh-speaker-badge">متحدث</span>
                             </div>
                             <h3 class="sairh-speaker-name">د. يوسف السالم</h3>
@@ -656,10 +581,10 @@
                              data-language="ar">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
+                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>" loading="lazy" decoding="async"
                                      alt="م. خالد العتيبي"
                                      class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='../Content/images/logo.jpg';" />
+                                     onerror="this.onerror=null; this.src='../Content/images/favicon-192.png';" />
                                 <span class="sairh-speaker-badge">متحدث</span>
                             </div>
                             <h3 class="sairh-speaker-name">م. خالد العتيبي</h3>
