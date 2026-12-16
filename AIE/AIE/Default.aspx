@@ -1,8 +1,10 @@
-<%@ Page Title="Saudi First AI Summit in Radiology and Health Innovation" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Default" %>
+<%@ Page Title="Saudi AI Summit in Radiology and Health Innovation" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261217") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261217") %>" defer></script>
+    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261219") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/phone-demo.css?v=20261219") %>" rel="stylesheet" type="text/css" />
+    <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261219") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/phone-demo.js?v=20261219") %>" defer></script>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -11,7 +13,7 @@
         <canvas class="gl-canvas" aria-hidden="true"></canvas>
         <div class="container gl-grid">
             <div class="gl-copy">
-                <h1 class="gl-title">Saudi First AI Summit <small>in Radiology and Health Innovation</small></h1>
+                <h1 class="gl-title">Saudi AI Summit <small>in Radiology and Health Innovation</small></h1>
                 <ul class="gl-meta">
                     <li><i class="bi bi-calendar3" aria-hidden="true"></i><span>28 – 29 March 2027</span></li>
                     <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Grand Hyatt Alkhobar</span></li>
@@ -21,8 +23,26 @@
                     <a href="Ceremony" class="gl-link">Program &amp; Tracks</a>
                 </div>
             </div>
-            <div class="gl-phone" aria-hidden="true">
-                <div class="gl-phone-frame"><img src="<%= ResolveUrl("~/Content/images/app-home-en.webp") %>" alt="" width="300" height="576" decoding="async" /></div>
+            <div class="gl-phone pd" id="pd" data-lang="en" data-base="<%= ResolveUrl("~/Content/images/phone/") %>" role="group" aria-label="Try the SAIRH app: tap the bottom bar">
+                <div class="pd-stage">
+                    <div class="pd-ground" aria-hidden="true"></div>
+                    <div class="pd-float">
+                        <div class="pd-body">
+                            <div class="pd-front">
+                                <div class="pd-screen">
+                                    <img class="pd-img on" src="<%= ResolveUrl("~/Content/images/phone/en-home.webp") %>" alt="SAIRH app, Home screen" width="585" height="1266" decoding="async" draggable="false" />
+                                    <div class="pd-count" aria-hidden="true"><b></b><b></b><b></b></div>
+                                    <div class="pd-hits"></div>
+                                    <div class="pd-ring" aria-hidden="true"></div>
+                                    <div class="pd-note" role="status" aria-live="polite"><img src="<%= ResolveUrl("~/Content/images/phone/app-icon.svg") %>" alt="" /><div><p class="pd-nh"><b>SAIRH</b><span>now</span></p><p class="pd-nt"></p></div></div>
+                                </div>
+                                <span class="pd-glare" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="pd-cap">Tap the screen. It is a demo.</p>
+                <p class="pd-sr" role="status" aria-live="polite"></p>
             </div>
         </div>
         <div class="gl-bar">

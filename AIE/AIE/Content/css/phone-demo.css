@@ -1,0 +1,64 @@
+/* SAIRH home: the floating 3D demo phone (Content/js/phone-demo.js). Pictures of the real app, a few taps, fun data.
+   Sizes come from --ph (phone height); every inner size is a share of it, so the phone never changes shape. */
+.pd { --ph: clamp(480px, calc(100svh - 380px), 640px); --pw: calc(var(--ph) * 418 / 872); --d: calc(var(--pw) * .085); --rad: calc(var(--pw) * .155);
+  --sky: #38bdf8; justify-self: center; text-align: center; padding: 10px 0 6px; }
+.pd-stage { position: relative; width: var(--pw); height: var(--ph); margin: 0 auto; perspective: 1500px; perspective-origin: 50% 38%; }
+.pd-stage:hover .pd-float, .pd-stage:hover .pd-ground { animation-play-state: paused; }
+.pd-ground { position: absolute; left: 6%; right: 6%; bottom: -5%; height: 8%; background: radial-gradient(ellipse at center, rgba(0,0,0,.6), rgba(0,0,0,0) 68%); filter: blur(7px); animation: pdShadow 7s ease-in-out infinite; pointer-events: none; }
+.pd-float { position: absolute; inset: 0; transform-style: preserve-3d; animation: pdFloat 7s ease-in-out infinite; }
+.pd-body { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(var(--ry, -16deg)) rotateX(var(--rx, 4deg)); }
+/* The empty 3D boxes must not take the click: only the glass and what is on it do. */
+.pd-float, .pd-body, .pd-rim, .pd-key, .pd-ground { pointer-events: none; }
+.pd-front, .pd-screen, .pd-hits, .pd-hit { pointer-events: auto; }
+@keyframes pdFloat { 0%, 100% { transform: translateY(0) rotateY(-3deg); } 50% { transform: translateY(-9px) rotateY(3deg); } }
+@keyframes pdShadow { 0%, 100% { transform: scale(1); opacity: .95; } 50% { transform: scale(.84); opacity: .6; } }
+
+.pd-rim { position: absolute; inset: 0; border-radius: var(--rad); transform: translateZ(calc(var(--d) * var(--i) / -12));
+  background: hsl(222 16% calc(24% + var(--i) * 1.5%)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+.pd-rim.back { background: linear-gradient(150deg, #1b2547, #0b1128); }
+.pd-key { position: absolute; width: calc(var(--pw) * .016); border-radius: 3px; background: hsl(222 14% 44%); transform: translateZ(calc(var(--d) * -.45)); }
+.pd-front { position: absolute; inset: 0; border-radius: var(--rad); background: #03050c; transform: translateZ(1px);
+  box-shadow: inset 0 0 0 calc(var(--pw) * .0065) #9aa9ca, inset 0 0 0 calc(var(--pw) * .0225) #060912, 0 0 0 1px rgba(255,255,255,.05); }
+.pd-screen { position: absolute; left: 3.349%; right: 3.349%; top: 1.606%; bottom: 1.606%; border-radius: calc(var(--pw) * .125); overflow: hidden; container-type: inline-size; background: #050a18; }
+.pd-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.pd-glare { position: absolute; inset: 0; border-radius: var(--rad); pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(112deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.12) 44%, rgba(255,255,255,0) 58%) calc(var(--gx, 50) * 1%) 0 / 260% 100% no-repeat,
+              radial-gradient(120% 55% at 0% 0%, rgba(255,255,255,.08), rgba(255,255,255,0) 55%); }
+
+.pd-count b { position: absolute; transform: translate(-50%, -50%); font: 700 8.17cqw/1 Cairo, sans-serif; color: #e0f2fe; font-variant-numeric: tabular-nums; letter-spacing: .01em; display: none; pointer-events: none; }
+.pd[data-screen="home"] .pd-count b { display: block; }
+html[dir="rtl"] .pd[data-plang="ar"] .pd-count b, .pd[data-plang="ar"] .pd-count b { font-weight: 800; }
+
+.pd-hits { position: absolute; inset: 0; }
+.pd-hit { position: absolute; display: block; margin: 0; padding: 0; border: 0; background: transparent; border-radius: 9cqw; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.pd-hit:hover { background: rgba(255,255,255,.07); }
+.pd-hit:focus-visible { outline: 2px solid #fff; outline-offset: -3px; background: rgba(56,189,248,.2); }
+.pd-ring { position: absolute; left: 1.5%; right: 1.5%; bottom: .6%; height: 7.6%; border-radius: 7cqw; border: 2px solid rgba(56,189,248,.85); pointer-events: none; animation: pdRing 2.4s ease-out infinite; }
+@keyframes pdRing { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.05, 1.22); opacity: 0; } }
+.pd.used .pd-ring { display: none; }
+
+.pd-note { position: absolute; left: 3cqw; right: 3cqw; top: 3cqw; display: flex; align-items: flex-start; gap: 2.8cqw; padding: 2.6cqw 3.2cqw; border-radius: 5.5cqw; text-align: start;
+  background: rgba(20,27,50,.97); border: 1px solid rgba(255,255,255,.16); box-shadow: 0 10px 30px rgba(0,0,0,.5); color: #fff; pointer-events: none;
+  transform: translateY(-150%); opacity: 0; transition: transform .38s cubic-bezier(.2,.9,.3,1.12), opacity .25s ease; }
+.pd-note.show { transform: none; opacity: 1; }
+.pd-note img { flex: none; width: 8.4cqw; height: 8.4cqw; border-radius: 2.2cqw; }
+.pd-note div { min-width: 0; flex: 1; }
+.pd-note p { margin: 0; }
+.pd-note .pd-nh { display: flex; justify-content: space-between; gap: 2cqw; font-size: 3cqw; line-height: 1.2; color: #b7c4e0; }
+.pd-note .pd-nh b { color: #fff; font-weight: 800; }
+.pd-note .pd-nt { margin-top: .8cqw; font-size: 3.7cqw; line-height: 1.35; font-weight: 700; color: #fff; }
+
+.pd-cap { display: inline-block; margin: 22px 0 0; padding: 6px 16px; border-radius: 99px; background: rgba(4,8,22,.82); font-size: .8125rem; font-weight: 600; line-height: 1.4; color: #cfd9ee; }
+.pd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 991px) {
+  .pd { --ph: clamp(460px, 140vw, 560px); padding-top: 18px; }
+}
+@media (max-width: 767px) {
+  .pd { --ph: clamp(430px, 148vw, 580px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-float, .pd-ground { animation: none; }
+  .pd-ring { display: none; }
+  .pd-note { transition: opacity .2s ease; transform: none; }
+}

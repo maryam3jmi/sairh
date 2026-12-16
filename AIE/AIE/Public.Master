@@ -3,13 +3,13 @@
 <html lang="en" dir="ltr">
 <head runat="server">
     <meta charset="utf-8" />
-    <title>Saudi First AI Summit in Radiology and Health Innovation (SAIRH)</title>
+    <title>Saudi AI Summit in Radiology and Health Innovation (SAIRH)</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta name="theme-color" content="#040816" />
     <script src="<%= ResolveUrl("~/Content/js/theme-init.js") %>"></script>
     <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/Admin/*"}},{"not":{"selector_matches":"[target=_blank], [href^='#']"}}]},"eagerness":"moderate"}]}</script>
     <script src="<%= ResolveUrl("~/Content/js/instant-nav.js") %>" defer></script>
-    <meta content="Saudi First AI Summit in Radiology and Health Innovation" name="description" />
+    <meta content="Saudi AI Summit in Radiology and Health Innovation" name="description" />
     <meta content="SAIRH, AI, Radiology, Health Innovation, Saudi Arabia, 2027" name="keywords" />
     <meta content="SAIRH" name="author" />
 
@@ -184,7 +184,7 @@
                             </a>
                         </div>
                         <div class="sairh-footer-copy">
-                            &copy; 2027 SAIRH &bull; Saudi First AI Summit in Radiology &amp; Health Innovation
+                            &copy; 2027 SAIRH &bull; Saudi AI Summit in Radiology &amp; Health Innovation
                         </div>
                     </div>
                 </div>

@@ -1,8 +1,10 @@
 <%@ Page Title="القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي" Language="C#" MasterPageFile="~/Ar_Sa/PublicAr.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Ar_Sa.Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261217") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261217") %>" defer></script>
+    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261219") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/phone-demo.css?v=20261219") %>" rel="stylesheet" type="text/css" />
+    <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261219") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/phone-demo.js?v=20261219") %>" defer></script>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -21,8 +23,26 @@
                     <a href="Ceremony" class="gl-link">البرنامج والمسارات</a>
                 </div>
             </div>
-            <div class="gl-phone" aria-hidden="true">
-                <div class="gl-phone-frame"><img src="<%= ResolveUrl("~/Content/images/app-home-ar.webp") %>" alt="" width="300" height="576" decoding="async" /></div>
+            <div class="gl-phone pd" id="pd" data-lang="ar" data-base="<%= ResolveUrl("~/Content/images/phone/") %>" role="group" aria-label="جرّب التطبيق: المس الشريط السفلي">
+                <div class="pd-stage">
+                    <div class="pd-ground" aria-hidden="true"></div>
+                    <div class="pd-float">
+                        <div class="pd-body">
+                            <div class="pd-front">
+                                <div class="pd-screen">
+                                    <img class="pd-img on" src="<%= ResolveUrl("~/Content/images/phone/ar-home.webp") %>" alt="تطبيق SAIRH، شاشة الرئيسية" width="585" height="1266" decoding="async" draggable="false" />
+                                    <div class="pd-count" aria-hidden="true"><b></b><b></b><b></b></div>
+                                    <div class="pd-hits"></div>
+                                    <div class="pd-ring" aria-hidden="true"></div>
+                                    <div class="pd-note" role="status" aria-live="polite"><img src="<%= ResolveUrl("~/Content/images/phone/app-icon.svg") %>" alt="" /><div><p class="pd-nh"><b>SAIRH</b><span>الآن</span></p><p class="pd-nt"></p></div></div>
+                                </div>
+                                <span class="pd-glare" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="pd-cap">المس الشاشة. إنها نسخة تجريبية.</p>
+                <p class="pd-sr" role="status" aria-live="polite"></p>
             </div>
         </div>
         <div class="gl-bar">
