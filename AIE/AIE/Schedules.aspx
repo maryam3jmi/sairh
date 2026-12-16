@@ -8,33 +8,8 @@
             --research-stroke: rgba(56, 189, 248, 0.65);
             --sponsor-color: rgba(16, 185, 129, 0.22);
             --sponsor-stroke: rgba(52, 211, 153, 0.65);
-            --recommended-color: #0284c7;
-            --recommended-stroke: #38bdf8;
-            --visited-color: #10b981;
-            --visited-stroke: #34d399;
-            --busy-color: #f59e0b;
-            --busy-stroke: #fbbf24;
         }
 
-        .expo-roadmap-banner {
-            background: linear-gradient(135deg, rgba(2, 132, 199, 0.25), rgba(15, 23, 42, 0.85));
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            border-radius: 18px;
-            padding: 20px 24px;
-            margin-bottom: 24px;
-            backdrop-filter: blur(14px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-        }
-
-        .roadmap-cta-banner {
-            background: rgba(15, 23, 42, 0.75);
-            border: 1px dashed rgba(56, 189, 248, 0.4);
-            border-radius: 18px;
-            padding: 24px 28px;
-            margin-bottom: 24px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-        }
 
         /* Remove double border from map search input and chat input bar */
         .expo-search-box input,
@@ -83,29 +58,8 @@
             transition: opacity 0.15s ease, transform 0.1s ease !important;
         }
 
-        .recommended-cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 14px;
-            margin-top: 14px;
-        }
 
-        .recommended-stop-card {
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            border-left: 4px solid #38bdf8;
-            border-radius: 14px;
-            padding: 16px 18px;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-        }
 
-        .recommended-stop-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(56, 189, 248, 0.6);
-            box-shadow: 0 12px 30px -8px rgba(2, 132, 199, 0.4);
-            background: rgba(15, 23, 42, 0.95);
-        }
 
         /* Detail Modal */
         .booth-modal-backdrop {
@@ -172,31 +126,6 @@
                 </div>
             </div>
 
-            <!-- Personalized Roadmap Section -->
-            <div class="expo-roadmap-banner" id="pnlRoadmap" runat="server" visible="false">
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-1">
-                    <div>
-                        <span class="badge badge-info px-3 py-1 rounded-pill mb-2"><i class="bi bi-stars mr-1"></i> Personalized Roadmap</span>
-                        <h3 class="text-white font-weight-bold mb-1">Your Recommended Stops</h3>
-                        <p class="text-light small mb-0" style="opacity: 0.9;">
-                            Based on your survey responses, the locations below are highlighted in <strong>Royal Blue</strong> on the floor map.
-                        </p>
-                    </div>
-                    <div>
-                        <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 6px 14px; border-radius: 9999px; font-size: 0.78rem;">
-                            <i class="bi bi-bookmark-star mr-1"></i> Curated Itinerary
-                        </span>
-                    </div>
-                </div>
-
-                <div class="recommended-cards-grid" id="recCardsContainer" runat="server">
-                    <!-- Recommended cards dynamically populated -->
-                </div>
-            </div>
-
-            <!-- Survey CTA Placeholder (Hidden to avoid duplication with top Build / Retake Roadmap action) -->
-            <div id="pnlSurveyCTA" runat="server" style="display:none;"></div>
-
             <!-- Map Header -->
             <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-3">
                 <div>
@@ -204,7 +133,7 @@
                         <i class="bi bi-map text-info mr-2"></i> Interactive Exhibition Floor Map
                     </h2>
                     <p class="text-secondary small mb-0">
-                        Explore research project displays, sponsor pavilions, live availability cooldowns, and interactive NFC touchpoints.
+                        Explore research project displays and sponsor pavilions. Collect your stamps at the booths in the SAIRH app.
                     </p>
                 </div>
             </div>
@@ -231,30 +160,15 @@
                         <button type="button" class="expo-filter-pill" id="fltResearch" onclick="setMapFilter('research')">
                             <span class="legend-swatch mr-1" style="background: var(--research-color); border: 1px solid var(--research-stroke); width: 8px; height: 8px; border-radius: 50%; display: inline-block;"></span> Research (30)
                         </button>
-                        <button type="button" class="expo-filter-pill" id="fltVisited" onclick="setMapFilter('visited')">
-                            <span class="legend-swatch mr-1" style="background: var(--visited-color); width: 8px; height: 8px; border-radius: 50%; display: inline-block;"></span> Visited (<span id="cntVisited">0</span>)
-                        </button>
                     </div>
                 </div>
 
-                <!-- Attendance Progress Bar, Live Status & Zoom Controls -->
+                <!-- Search notice & Zoom Controls -->
                 <div class="d-flex align-items-center justify-content-between mt-3 pt-3 flex-wrap gap-3" style="border-top: 1px solid rgba(255, 255, 255, 0.08);">
                     <div class="d-flex align-items-center gap-2 flex-wrap">
-                        <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.75rem; padding: 4px 10px; border-radius: 9999px;">
-                            <i class="bi bi-broadcast mr-1"></i> Live Floor Plan
-                        </span>
-                        <span class="badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 0.75rem; padding: 4px 10px; border-radius: 9999px;">
-                            <span class="booth-status-dot mr-1" style="background: var(--busy-color); width: 7px; height: 7px; margin-right: 4px;"></span> Busy: 5m Cooldown
-                        </span>
                         <span class="text-secondary small" id="searchMatchNotice" style="display:none;"></span>
                     </div>
                     <div class="d-flex align-items-center gap-3">
-                        <span class="text-light small font-weight-semibold">
-                            Visited: <span id="progressText" class="text-info font-weight-bold">0 / 45</span> (<span id="progressPct">0%</span>)
-                        </span>
-                        <div class="expo-progress-track">
-                            <div class="expo-progress-fill" id="progressFill" style="width: 0%;"></div>
-                        </div>
                         <!-- Zoom Controls -->
                         <div class="expo-zoom-group">
                             <button type="button" class="expo-zoom-btn" onclick="zoomMap(1.15)" title="Zoom In"><i class="bi bi-zoom-in"></i></button>
@@ -274,9 +188,6 @@
                     </div>
                     <div class="tooltip-name" id="tooltipName">Project Title</div>
                     <div class="tooltip-org" id="tooltipOrg">Organization</div>
-                    <div class="tooltip-status" id="tooltipStatus">
-                        <span class="booth-status-dot" id="tooltipDot"></span> <span id="tooltipStatusText">Available</span>
-                    </div>
                 </div>
 
                 <svg id="exhibition-map" class="floor-plan-svg" viewBox="0 0 1060 520">
@@ -437,21 +348,7 @@
                 <div class="text-light small mb-0 d-flex flex-wrap" id="modalCategories" style="line-height: 1.5; gap: 4px;"></div>
             </div>
 
-            <div class="booth-status-row">
-                <span>Availability Status:</span>
-                <div class="d-flex align-items-center">
-                    <span class="booth-status-dot" id="modalStatusDot"></span>
-                    <span id="modalStatusText" class="text-white">Available for Visit</span>
-                </div>
-            </div>
-
-            <div id="modalVisitedNote" class="text-success small font-weight-bold mb-3" style="display:none; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); padding: 8px 12px; border-radius: 8px;">
-                <i class="bi bi-check-circle-fill mr-1"></i> You have already visited and checked in at this booth!
-            </div>
-
-            <button type="button" class="cyan-glow-btn w-100 py-3 text-white font-weight-bold border-0" id="btnScan" onclick="simulateNFCScan()">
-                <i class="bi bi-broadcast mr-1"></i> Simulate NFC Smart Tag Tap
-            </button>
+            <div class="text-secondary small"><i class="bi bi-phone mr-1 text-info"></i> Collect this booth's stamp in the SAIRH app.</div>
         </div>
     </div>
 
@@ -505,97 +402,12 @@
 
                 markup += `
                   <g id="group-${code}" onclick="handleBoothClick(event, '${code}')" onmouseenter="showBoothTooltip(event, '${code}')" onmousemove="moveBoothTooltip(event)" onmouseleave="hideBoothTooltip()">
-                    <rect id="rect-${code}" class="booth-rect" x="${pos.x}" y="${pos.y}" width="${w}" height="${h}" rx="6" />
+                    <rect id="rect-${code}" class="booth-rect" x="${pos.x}" y="${pos.y}" width="${w}" height="${h}" rx="6" fill="${isSponsor ? 'var(--sponsor-color)' : 'var(--research-color)'}" stroke="${isSponsor ? 'var(--sponsor-stroke)' : 'var(--research-stroke)'}" stroke-width="1.5" />
                     <text id="text-${code}" class="booth-label" x="${pos.x + w / 2}" y="${pos.y + h / 2}">${code}</text>
-                    <circle id="check-bg-${code}" cx="${pos.x + w - 4}" cy="${pos.y + 4}" r="6" fill="#10b981" stroke="#064e3b" stroke-width="1" style="display:none;" />
-                    <text id="check-icon-${code}" class="check-badge" x="${pos.x + w - 4}" y="${pos.y + 5}" style="display:none;">✓</text>
                   </g>
                 `;
             }
             container.innerHTML = markup;
-        }
-
-        async function loadFloorPlanState() {
-            try {
-                const res = await fetch("/api/map/status");
-                if (!res.ok) return;
-                const booths = await res.json();
-                localBoothsCache = booths;
-
-                let recommendedCount = 0;
-                let visitedCount = 0;
-                const totalCount = booths.length || 45;
-
-                booths.forEach(b => {
-                    const rect = document.getElementById(`rect-${b.boothCode}`);
-                    const text = document.getElementById(`text-${b.boothCode}`);
-                    const checkBg = document.getElementById(`check-bg-${b.boothCode}`);
-                    const checkIcon = document.getElementById(`check-icon-${b.boothCode}`);
-
-                    if (b.isRecommended) recommendedCount++;
-                    if (b.isVisitedByCurrentUser) visitedCount++;
-
-                    if (!rect) return;
-
-                    const isSponsor = b.boothCode.startsWith("S");
-
-                    // Visual Priority:
-                    // 1. Visited (Emerald green with check mark)
-                    // 2. Busy (Orange/Amber)
-                    // 3. Recommended (Royal Blue Glow)
-                    // 4. Default Category Tint (Research: Cyan-Blue, Sponsor: Emerald-Mint)
-                    if (b.isVisitedByCurrentUser) {
-                        rect.setAttribute("fill", "var(--visited-color)");
-                        rect.setAttribute("stroke", "var(--visited-stroke)");
-                        rect.setAttribute("stroke-width", "2");
-                        text.classList.add("light-text");
-                        if (checkBg) checkBg.style.display = "block";
-                        if (checkIcon) checkIcon.style.display = "block";
-                    } else if (b.status === 1) { // 1 = Busy
-                        rect.setAttribute("fill", "var(--busy-color)");
-                        rect.setAttribute("stroke", "var(--busy-stroke)");
-                        rect.setAttribute("stroke-width", "2");
-                        text.classList.add("light-text");
-                        if (checkBg) checkBg.style.display = "none";
-                        if (checkIcon) checkIcon.style.display = "none";
-                    } else if (b.isRecommended) {
-                        rect.setAttribute("fill", "var(--recommended-color)");
-                        rect.setAttribute("stroke", "var(--recommended-stroke)");
-                        rect.setAttribute("stroke-width", "2.5");
-                        text.classList.add("light-text");
-                        if (checkBg) checkBg.style.display = "none";
-                        if (checkIcon) checkIcon.style.display = "none";
-                    } else {
-                        rect.setAttribute("fill", isSponsor ? "var(--sponsor-color)" : "var(--research-color)");
-                        rect.setAttribute("stroke", isSponsor ? "var(--sponsor-stroke)" : "var(--research-stroke)");
-                        rect.setAttribute("stroke-width", "1.5");
-                        text.classList.remove("light-text");
-                        if (checkBg) checkBg.style.display = "none";
-                        if (checkIcon) checkIcon.style.display = "none";
-                    }
-                });
-
-                // Update Counters & Progress Bar
-                const cntAllEl = document.getElementById("cntAll");
-                const cntRecEl = document.getElementById("cntRecommended");
-                const cntVisEl = document.getElementById("cntVisited");
-                const progressTextEl = document.getElementById("progressText");
-                const progressPctEl = document.getElementById("progressPct");
-                const progressFillEl = document.getElementById("progressFill");
-
-                if (cntAllEl) cntAllEl.innerText = totalCount;
-                if (cntRecEl) cntRecEl.innerText = recommendedCount;
-                if (cntVisEl) cntVisEl.innerText = visitedCount;
-
-                const pct = Math.round((visitedCount / totalCount) * 100);
-                if (progressTextEl) progressTextEl.innerText = `${visitedCount} / ${totalCount}`;
-                if (progressPctEl) progressPctEl.innerText = `${pct}%`;
-                if (progressFillEl) progressFillEl.style.width = `${pct}%`;
-
-                applyFilterAndSearch();
-            } catch (err) {
-                console.error("Failed to refresh floor plan:", err);
-            }
         }
 
         function setMapFilter(filterType) {
@@ -605,10 +417,8 @@
             
             const targetMap = {
                 'all': 'fltAll',
-                'recommended': 'fltRoadmap',
                 'sponsor': 'fltSponsors',
-                'research': 'fltResearch',
-                'visited': 'fltVisited'
+                'research': 'fltResearch'
             };
             const btn = document.getElementById(targetMap[filterType]);
             if (btn) btn.classList.add("active");
@@ -642,14 +452,10 @@
                 if (!rect) continue;
 
                 let matchesFilter = true;
-                if (currentFilter === 'recommended') {
-                    matchesFilter = b ? b.isRecommended : false;
-                } else if (currentFilter === 'sponsor') {
+                if (currentFilter === 'sponsor') {
                     matchesFilter = code.startsWith('S');
                 } else if (currentFilter === 'research') {
                     matchesFilter = code.startsWith('R');
-                } else if (currentFilter === 'visited') {
-                    matchesFilter = b ? b.isVisitedByCurrentUser : false;
                 }
 
                 let matchesSearch = true;
@@ -698,19 +504,6 @@
             document.getElementById("tooltipHall").innerText = isSponsor ? "Sponsor Hall" : "Research Hall";
             document.getElementById("tooltipName").innerText = b ? b.name : (isSponsor ? `Sponsor Booth ${boothCode}` : `Research Display ${boothCode}`);
             document.getElementById("tooltipOrg").innerText = b && b.organization ? b.organization : (isSponsor ? "Exhibitor Partner" : "Research Project");
-
-            const dot = document.getElementById("tooltipDot");
-            const stText = document.getElementById("tooltipStatusText");
-            if (b && b.isVisitedByCurrentUser) {
-                dot.style.background = "#10b981";
-                stText.innerText = "Visited";
-            } else if (b && b.status === 1) {
-                dot.style.background = "#f59e0b";
-                stText.innerText = "Busy";
-            } else {
-                dot.style.background = "#38bdf8";
-                stText.innerText = "Available";
-            }
 
             tooltip.style.display = "block";
             moveBoothTooltip(e);
@@ -782,9 +575,6 @@
             const badgeEl = document.getElementById("modalBadge");
             const orgEl = document.getElementById("modalOrg");
             const catEl = document.getElementById("modalCategories");
-            const dotEl = document.getElementById("modalStatusDot");
-            const statusEl = document.getElementById("modalStatusText");
-            const visitedNoteEl = document.getElementById("modalVisitedNote");
 
             const isSponsor = boothCode.startsWith("S");
             titleEl.innerText = b ? b.name : (isSponsor ? `Sponsor Booth ${boothCode}` : `Research Display ${boothCode}`);
@@ -808,20 +598,6 @@
                 badgeEl.style.color = "#38bdf8";
             }
 
-            if (b && b.status === 1) {
-                dotEl.style.background = "var(--busy-color)";
-                statusEl.innerText = `Busy (~${Math.ceil(b.remainingBusySeconds / 60)} min cooldown remaining)`;
-            } else {
-                dotEl.style.background = "var(--visited-color)";
-                statusEl.innerText = "Available for Visit";
-            }
-
-            if (b && b.isVisitedByCurrentUser) {
-                visitedNoteEl.style.display = "block";
-            } else {
-                visitedNoteEl.style.display = "none";
-            }
-
             document.getElementById("boothModal").style.display = "flex";
         }
 
@@ -830,31 +606,9 @@
             hideBoothTooltip();
         }
 
-        async function simulateNFCScan() {
-            if (!activeSelectedBooth) return;
-            const btn = document.getElementById("btnScan");
-            if (btn) {
-                btn.innerHTML = `<i class="bi bi-arrow-repeat mr-1" style="animation: spin 1s infinite linear;"></i> Logging Smart Tag Check-in...`;
-                btn.disabled = true;
-            }
-            try {
-                await fetch(`/api/map/scan?boothCode=${encodeURIComponent(activeSelectedBooth)}`, { method: "POST" });
-            } catch (e) {
-                console.warn(e);
-            }
-            if (btn) {
-                btn.innerHTML = `<i class="bi bi-broadcast mr-1"></i> Simulate NFC Smart Tag Tap`;
-                btn.disabled = false;
-            }
-            closeModal();
-            await loadFloorPlanState();
-        }
-
         // Initialize and setup live polling loop
         document.addEventListener("DOMContentLoaded", function () {
             initSVGFloorPlan();
-            loadFloorPlanState();
-            setInterval(loadFloorPlanState, 3500);
         });
     </script>
 </asp:Content>
