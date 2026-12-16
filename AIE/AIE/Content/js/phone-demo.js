@@ -220,7 +220,7 @@
   if (first0) first0.classList.add('on');
   buildHits(); digits(); pose();
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(warm, 600); } }, { rootMargin: '200px' });
+    var io = new IntersectionObserver(function (en) { if (en[en.length - 1].isIntersecting) { io.disconnect(); setTimeout(warm, 600); } }, { rootMargin: '200px' });
     io.observe(pd);
   } else setTimeout(warm, 2500);
 })();

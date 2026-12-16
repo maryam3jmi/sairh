@@ -113,7 +113,7 @@
   if (live) {
     size(); t = T0; draw(); hero.classList.add('gl-live');
     if ('ResizeObserver' in window) new ResizeObserver(function () { size(); draw(); }).observe(hero);
-    new IntersectionObserver(function (en) { seen = en[0].isIntersecting; seen ? start() : stop(); }).observe(hero);
+    new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; seen ? start() : stop(); }).observe(hero);
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
     if (!reduce) start();
   }
@@ -145,8 +145,8 @@
   if (bar && btn && 'IntersectionObserver' in window) {
     var btnGone = false, atDl = false, atPh = false;
     var upd = function () { bar.classList.toggle('on', btnGone && !atDl && !atPh); };
-    if (ph) new IntersectionObserver(function (en) { atPh = en[0].isIntersecting; upd(); }, { threshold: 0.25 }).observe(ph);
-    new IntersectionObserver(function (en) { btnGone = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; upd(); }).observe(btn);
-    if (dl) new IntersectionObserver(function (en) { atDl = en[0].isIntersecting; upd(); }).observe(dl);
+    if (ph) new IntersectionObserver(function (en) { atPh = en[en.length - 1].isIntersecting; upd(); }, { threshold: 0.25 }).observe(ph);
+    new IntersectionObserver(function (en) { var e0 = en[en.length - 1]; btnGone = !e0.isIntersecting && e0.boundingClientRect.top < 0; upd(); }).observe(btn);
+    if (dl) new IntersectionObserver(function (en) { atDl = en[en.length - 1].isIntersecting; upd(); }).observe(dl);
   }
 })();
