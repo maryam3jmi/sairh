@@ -65,3 +65,10 @@
 
 /* Touch size: the language pill in the header is 44 px high on a phone. */
 @media (max-width: 575px) { .lang-switcher-pill { min-height: 44px; } }
+
+/* Page changes: one short crossfade, the header stays put (Chrome and Safari; others just load). */
+@view-transition { navigation: auto; }
+header.header-dark { view-transition-name: site-header; }
+::view-transition-group(site-header) { animation: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .14s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

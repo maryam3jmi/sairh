@@ -7,6 +7,8 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta name="theme-color" content="#040816" />
     <script src="<%= ResolveUrl("~/Content/js/theme-init.js") %>"></script>
+    <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/Admin/*"}},{"not":{"selector_matches":"[target=_blank], [href^='#']"}}]},"eagerness":"moderate"}]}</script>
+    <script src="<%= ResolveUrl("~/Content/js/instant-nav.js") %>" defer></script>
     <meta content="القمة السعودية الأولى للذكاء الاصطناعي في الأشعة والابتكار الصحي" name="description" />
     <meta content="الذكاء الاصطناعي، الأشعة، الابتكار الصحي، السعودية، 2027" name="keywords" />
     <meta content="SAIRH" name="author" />
@@ -188,14 +190,7 @@
                 </div>
             </footer>
 
-            <!-- Preloader -->
-            <div id="preloader">
-                <div class="spinner">
-                    <div class="bounce1"></div>
-                    <div class="bounce2"></div>
-                    <div class="bounce3"></div>
-                </div>
-            </div>
+</div>
         </div>
 
         <!-- Core JavaScript Files -->
