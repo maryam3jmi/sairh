@@ -1116,9 +1116,13 @@
     <Content Include="Content\css\bootstrap-icons-sairh.css" />
     <Content Include="Content\fonts\Cairo-SAIRH.woff2" />
     <Content Include="Content\fonts\bootstrap-icons-sairh.woff2" />
-    <Content Include="Content\css\hero.css" />
+    <Content Include="Content\css\hero-glass.css" />
     <Content Include="Content\css\sairh-light.css" />
-    <Content Include="Content\js\hero.js" />
+    <Content Include="Content\js\hero-glass.js" />
+    <Content Include="Content\js\instant-nav.js" />
+    <Content Include="Content\images\hero-glass-poster.webp" />
+    <Content Include="Content\images\app-home-en.webp" />
+    <Content Include="Content\images\app-home-ar.webp" />
     <Content Include="Content\js\theme-init.js" />
     <Content Include="Content\images\favicon-192.png" />
     <Content Include="Scripts\speakers.js" />

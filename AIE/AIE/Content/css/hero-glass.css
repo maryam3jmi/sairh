@@ -1,0 +1,111 @@
+/* SAIRH home hero: light through fluted glass. Always navy (like the header and footer), in both themes. */
+.gl-hero, .gl-sticky { --sky:#38bdf8; }
+.gl-hero { --ink:#040816; --mist:#e8f1ff; --dim:#aebbd6; --sky:#38bdf8; --ta:#2563eb; --tb:#14b8c4; --tc:#7c5cff;
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column;
+  min-height: clamp(600px, calc(100svh - 92px), 860px); padding-top: 76px; background: var(--ink); color: var(--mist); }
+.gl-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url(../images/hero-glass-poster.webp) 70% 50% / cover no-repeat; }
+html[dir="rtl"] .gl-hero::before { transform: scaleX(-1); }
+.gl-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to right, rgba(4,8,22,.86) 0%, rgba(4,8,22,.60) 46%, rgba(4,8,22,0) 82%); }
+html[dir="rtl"] .gl-hero::after { background: linear-gradient(to left, rgba(4,8,22,.86) 0%, rgba(4,8,22,.60) 46%, rgba(4,8,22,0) 82%); }
+.gl-canvas { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; }
+.gl-live .gl-canvas { opacity: 1; }
+
+.gl-grid { flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(24px, 5vw, 72px); align-items: center; padding-block: clamp(24px, 5vh, 64px) clamp(24px, 4vh, 48px); }
+.gl-title { margin: 0; font-weight: 800; font-size: clamp(2.5rem, 5.7vw, 5.3rem); line-height: 1.02; max-width: 9.5em; letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+html[dir="rtl"] .gl-title { letter-spacing: 0; line-height: 1.2; max-width: none; }
+.gl-title small { display: block; margin-top: .55em; font-size: .46em; font-weight: 300; line-height: 1.3; letter-spacing: 0; color: var(--mist); }
+.gl-meta { display: flex; flex-wrap: wrap; gap: 10px 30px; margin: 26px 0 0; padding: 0; list-style: none; font-size: 1.125rem; font-weight: 600; }
+.gl-meta li { display: inline-flex; align-items: center; gap: 10px; }
+.gl-meta i { color: var(--sky); font-size: 1.1em; }
+
+.gl-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 36px; }
+.gl-app, .gl-sticky a { position: relative; display: inline-flex; align-items: center; gap: 16px; text-decoration: none; background: var(--sky); color: #031021;
+  border-radius: 999px; box-shadow: 0 14px 44px -10px rgba(56,189,248,.6), inset 0 1px 0 rgba(255,255,255,.55); transition: transform .18s ease; }
+.gl-app { min-height: 72px; min-width: min(100%, 310px); padding: 10px 32px 10px 11px; }
+html[dir="rtl"] .gl-app { padding: 10px 11px 10px 32px; }
+.gl-app > i, .gl-sticky a > i { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: #031021; color: var(--sky); font-size: 24px; }
+.gl-app b, .gl-sticky b { display: block; font-size: 1.35rem; font-weight: 800; line-height: 1.15; }
+.gl-app small { display: block; margin-top: 2px; font-size: .8125rem; font-weight: 600; line-height: 1.3; color: #0a2f4f; }
+.gl-app::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--sky); pointer-events: none; animation: glHalo 2.8s ease-out infinite; }
+@keyframes glHalo { 0% { transform: scale(1); opacity: .75; } 100% { transform: scale(1.14, 1.45); opacity: 0; } }
+.gl-app:hover, .gl-sticky a:hover { transform: translateY(-2px); color: #031021; }
+.gl-app:focus-visible, .gl-sticky a:focus-visible, .gl-link:focus-visible, .gl-tracks a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.gl-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px; font-weight: 700; color: var(--mist); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+.gl-link:hover { color: #fff; }
+
+.gl-phone { justify-self: center; perspective: 1100px; }
+.gl-phone-frame { width: clamp(210px, 23vw, 292px); aspect-ratio: 300 / 576; padding: 8px; border-radius: 40px; background: linear-gradient(160deg, #2a3a63, #0a1226);
+  box-shadow: 0 46px 80px -24px rgba(0,0,0,.75), inset 0 0 0 1px rgba(255,255,255,.16);
+  transform: rotateY(var(--ry, -8deg)) rotateX(var(--rx, 2deg)); transition: transform .25s ease-out; }
+html[dir="rtl"] .gl-phone-frame { transform: rotateY(var(--ry, 8deg)) rotateX(var(--rx, 2deg)); }
+.gl-phone img { display: block; width: 100%; height: 100%; border-radius: 32px; object-fit: cover; }
+
+.gl-bar { background: rgba(4,8,22,.72); border-top: 1px solid rgba(255,255,255,.14); }
+.gl-strip { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px clamp(28px, 5vw, 72px); align-items: center; padding-block: 18px 22px; }
+.gl-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 22px; margin: 0; padding: 0; list-style: none; }
+.gl-tracks a { --c: var(--ta); display: block; min-height: 64px; padding: 8px 12px; border-inline-start: 3px solid var(--c); border-radius: 2px 10px 10px 2px; color: var(--mist); text-decoration: none; transition: background-color .2s ease; }
+html[dir="rtl"] .gl-tracks a { border-radius: 10px 2px 2px 10px; }
+.gl-tracks li:nth-child(2) a { --c: var(--tb); } .gl-tracks li:nth-child(3) a { --c: var(--tc); }
+.gl-tracks a:hover, .gl-tracks a:focus-visible { background: rgba(255,255,255,.09); color: #fff; }
+.gl-tracks small { display: block; font-size: .75rem; font-weight: 700; color: var(--dim); }
+.gl-tracks b { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .875rem; font-weight: 600; line-height: 1.35; }
+
+.gl-clock { display: flex; align-items: flex-end; gap: clamp(16px, 2vw, 30px); font-weight: 300; line-height: 1; }
+.gl-days b, .gl-hms b { display: inline-block; font-weight: 300; font-variant-numeric: tabular-nums; color: #fff; }
+.gl-days b { font-size: clamp(2.8rem, 4.8vw, 4.4rem); min-width: 2.1ch; text-align: center; }
+.gl-hms { display: flex; align-items: flex-end; gap: 6px; direction: ltr; }
+.gl-hms > div { text-align: center; }
+.gl-hms b { font-size: clamp(1.5rem, 2.4vw, 2.2rem); min-width: 1.9ch; }
+.gl-hms i { font-style: normal; font-size: clamp(1.3rem, 2vw, 1.9rem); color: var(--dim); padding-bottom: 1.1rem; }
+.gl-clock small { display: block; margin-top: 8px; font-size: .75rem; font-weight: 600; line-height: 1.2; color: var(--dim); }
+.gl-n.swap { animation: glSwap .18s ease-out; }
+@keyframes glSwap { from { transform: translateY(35%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.gl-sticky { display: none; }
+
+@media (max-width: 991px) {
+  .gl-hero::after, html[dir="rtl"] .gl-hero::after { background: linear-gradient(to bottom, rgba(4,8,22,.80) 0%, rgba(4,8,22,.66) 52%, rgba(4,8,22,.28) 100%); }
+  .gl-grid { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
+  .gl-phone { height: clamp(200px, 52vw, 330px); overflow: hidden; align-self: end; margin-top: 4px; }
+  .gl-phone-frame { width: clamp(200px, 50vw, 262px); border-radius: 38px 38px 0 0; }
+  .gl-strip { grid-template-columns: minmax(0, 1fr); }
+  .gl-clock { justify-content: flex-start; }
+}
+@media (max-width: 767px) {
+  .gl-hero { min-height: 0; }
+  .gl-app { width: 100%; min-height: 76px; }
+  .gl-tracks { grid-template-columns: minmax(0, 1fr); }
+  .gl-tracks a { min-height: 56px; }
+  .gl-tracks b { -webkit-line-clamp: 2; }
+  .gl-cta { margin-top: 28px; }
+  .gl-sticky { display: block; position: fixed; z-index: 1040; left: 12px; right: 84px; bottom: 12px; transform: translateY(140%); transition: transform .25s ease; pointer-events: none; }
+  html[dir="rtl"] .gl-sticky { left: 84px; right: 12px; }
+  .gl-sticky.on { transform: none; pointer-events: auto; }
+  .gl-sticky a { width: 100%; justify-content: center; min-height: 56px; padding: 6px 18px; gap: 12px; }
+  .gl-sticky a > i { width: 40px; height: 40px; font-size: 19px; }
+  .gl-sticky b { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gl-app::after { animation: none; display: none; }
+  .gl-n.swap { animation: none; }
+  .gl-phone-frame, .gl-sticky, .gl-app { transition: none; }
+}
+
+/* The site's global heading, countdown and Light rules are !important; the hero is navy in both themes, so it answers them here. */
+:is(#content, body) .gl-hero h1.gl-title { font-size: clamp(2.5rem, 5.7vw, 5.3rem) !important; line-height: 1.02 !important; letter-spacing: -.02em !important; color: #fff !important; margin: 0 !important; text-shadow: none !important; }
+html[dir="rtl"] :is(#content, body) .gl-hero h1.gl-title { letter-spacing: 0 !important; line-height: 1.2 !important; }
+:is(#content, body) .gl-hero .gl-title small { font-size: .46em; font-weight: 300; color: var(--mist); }
+:is(#content, body) .gl-hero .gl-meta li, :is(#content, body) .gl-hero .gl-meta span { color: var(--mist); }
+:is(#content, body) .gl-hero .gl-tracks a, :is(#content, body) .gl-hero .gl-tracks b { color: var(--mist); }
+:is(#content, body) .gl-hero .gl-tracks small, :is(#content, body) .gl-hero .gl-clock small { color: var(--dim); }
+:is(#content, body) .gl-hero .gl-n { font-family: var(--lg-font) !important; font-weight: 300 !important; color: #fff !important; text-shadow: none !important; margin: 0 !important; line-height: 1 !important; }
+:is(#content, body) .gl-hero .gl-days .gl-n { font-size: clamp(2.8rem, 4.8vw, 4.4rem) !important; }
+:is(#content, body) .gl-hero .gl-hms .gl-n { font-size: clamp(1.5rem, 2.4vw, 2.2rem) !important; }
+:is(#content, body) .gl-hero a.gl-app, :is(#content, body) .gl-hero a.gl-app:hover, :is(#content, body) .gl-hero a.gl-app b { color: #031021; }
+:is(#content, body) .gl-hero a.gl-app small { color: #0a2f4f; }
+:is(#content, body) .gl-hero a.gl-link { color: var(--mist); }
+:is(#content, body) .gl-hero .gl-app > i { color: var(--sky); }
+.gl-sticky a, .gl-sticky a b { color: #031021 !important; }
+
+body:has(.gl-sticky.on) #back-to-top { opacity: 0 !important; pointer-events: none !important; }

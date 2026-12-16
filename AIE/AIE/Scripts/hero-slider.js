@@ -1,6 +1,6 @@
 /**
  * SAIRH - live countdown in the home hero to 28 March 2027 09:00 AM AST.
- * (The 3-slide carousel that used to live here was replaced by the scanner hero: Content/js/hero.js.)
+ * (The 3-slide carousel that used to live here was replaced by the glass hero: Content/js/hero-glass.js.)
  */
 (function () {
     'use strict';
@@ -17,12 +17,21 @@
         var s = document.querySelector('.hero-countdown-seconds');
         if (!d || !h || !m || !s) { return; }
 
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function put(el, v) {
+            if (el.textContent === v) { return; }
+            el.textContent = v;
+            if (!reduce && el.classList.contains('gl-n')) {
+                el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+            }
+        }
+
         function tick() {
             var left = Math.max(0, SUMMIT_TARGET_UTC - Date.now());
-            d.textContent = pad(Math.floor(left / 86400000));
-            h.textContent = pad(Math.floor(left % 86400000 / 3600000));
-            m.textContent = pad(Math.floor(left % 3600000 / 60000));
-            s.textContent = pad(Math.floor(left % 60000 / 1000));
+            put(d, pad(Math.floor(left / 86400000)));
+            put(h, pad(Math.floor(left % 86400000 / 3600000)));
+            put(m, pad(Math.floor(left % 3600000 / 60000)));
+            put(s, pad(Math.floor(left % 60000 / 1000)));
         }
 
         tick();

@@ -1,42 +1,49 @@
 <%@ Page Title="Saudi First AI Summit in Radiology and Health Innovation" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="<%= ResolveUrl("~/Content/css/hero.css?v=20261216") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/hero.js?v=20261216") %>" defer></script>
+    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261217") %>" rel="stylesheet" type="text/css" />
+    <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261217") %>" defer></script>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <!-- Hero: scanner reveal (Content/css/hero.css, Content/js/hero.js) -->
-    <div class="sx-hero" id="sxHero" role="region" aria-label="SAIRH 2027 introduction">
-        <div class="sx-scan" aria-hidden="true"><span class="sx-beam"></span></div>
-        <div class="container sx-wrap">
-            <div class="sx-head">
-                <h1 class="sx-title">Saudi First AI Summit in Radiology and Health Innovation</h1>
-                <ul class="sx-facts">
-                    <li class="sx-find sx-find-sm" data-find><i class="bi bi-calendar3" aria-hidden="true"></i><span>28 – 29 March 2027</span></li>
-                    <li class="sx-find sx-find-sm" data-find><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Grand Hyatt Alkhobar</span></li>
+    <!-- Hero: light through fluted glass (Content/css/hero-glass.css, Content/js/hero-glass.js) -->
+    <div class="gl-hero" id="glHero" role="region" aria-label="SAIRH 2027 introduction">
+        <canvas class="gl-canvas" aria-hidden="true"></canvas>
+        <div class="container gl-grid">
+            <div class="gl-copy">
+                <h1 class="gl-title">Saudi First AI Summit <small>in Radiology and Health Innovation</small></h1>
+                <ul class="gl-meta">
+                    <li><i class="bi bi-calendar3" aria-hidden="true"></i><span>28 – 29 March 2027</span></li>
+                    <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Grand Hyatt Alkhobar</span></li>
                 </ul>
-                <div class="sx-cta">
-                    <a href="Ceremony" class="sx-primary"><i class="bi bi-calendar2-check" aria-hidden="true"></i> Program &amp; Tracks</a>
-                    <a href="#qr-section" class="sx-ghost"><i class="bi bi-phone" aria-hidden="true"></i> Get the app</a>
+                <div class="gl-cta">
+                    <a href="#qr-section" class="gl-app"><i class="bi bi-phone" aria-hidden="true"></i><span><b>Get the app</b><small>Your pass, program and exhibition stamps</small></span></a>
+                    <a href="Ceremony" class="gl-link">Program &amp; Tracks</a>
                 </div>
             </div>
-            <div class="sx-gate" role="timer" aria-label="Countdown to Summit Opening">
-                <p class="sx-gate-label">Opening of the summit in</p>
-                <div class="sx-count">
-                    <div><span class="hero-countdown-num hero-countdown-days">--</span><span class="hero-countdown-label">Days</span></div>
-                    <div><span class="hero-countdown-num hero-countdown-hours">--</span><span class="hero-countdown-label">Hours</span></div>
-                    <div><span class="hero-countdown-num hero-countdown-minutes">--</span><span class="hero-countdown-label">Minutes</span></div>
-                    <div><span class="hero-countdown-num hero-countdown-seconds">--</span><span class="hero-countdown-label">Seconds</span></div>
+            <div class="gl-phone" aria-hidden="true">
+                <div class="gl-phone-frame"><img src="<%= ResolveUrl("~/Content/images/app-home-en.webp") %>" alt="" width="300" height="576" decoding="async" /></div>
+            </div>
+        </div>
+        <div class="gl-bar">
+            <div class="container gl-strip">
+                <ul class="gl-tracks">
+                    <li><a href="Ceremony#tracks-overview" data-light="a"><small>Track A</small><b>Artificial Intelligence, Digital Technology Transformation &amp; RadBix</b></a></li>
+                    <li><a href="Ceremony#tracks-overview" data-light="b"><small>Track B</small><b>Advanced Clinical Radiology</b></a></li>
+                    <li><a href="Ceremony#tracks-overview" data-light="c"><small>Track C</small><b>Education, Quality, Research &amp; Innovation</b></a></li>
+                </ul>
+                <div class="gl-clock" role="timer" aria-label="Countdown to Summit Opening">
+                    <div class="gl-days"><b class="gl-n hero-countdown-num hero-countdown-days">--</b><small>days to opening</small></div>
+                    <div class="gl-hms">
+                        <div><b class="gl-n hero-countdown-num hero-countdown-hours">--</b><small>Hours</small></div><i aria-hidden="true">:</i>
+                        <div><b class="gl-n hero-countdown-num hero-countdown-minutes">--</b><small>Minutes</small></div><i aria-hidden="true">:</i>
+                        <div><b class="gl-n hero-countdown-num hero-countdown-seconds">--</b><small>Seconds</small></div>
+                    </div>
                 </div>
             </div>
-            <ul class="sx-tracks">
-                <li><a class="sx-find sx-find-a" href="Ceremony#tracks-overview" data-find><small>Track A</small><b>Artificial Intelligence, Digital Technology Transformation &amp; RadBix</b></a></li>
-                <li><a class="sx-find sx-find-b" href="Ceremony#tracks-overview" data-find><small>Track B</small><b>Advanced Clinical Radiology</b></a></li>
-                <li><a class="sx-find sx-find-c" href="Ceremony#tracks-overview" data-find><small>Track C</small><b>Education, Quality, Research &amp; Innovation</b></a></li>
-            </ul>
         </div>
     </div>
+    <div class="gl-sticky"><a href="#qr-section"><i class="bi bi-phone" aria-hidden="true"></i><b>Get the app</b></a></div>
 
     <!-- Royal vision (was slide 3 of the old hero slider) -->
     <section class="py-5" id="royal-vision" aria-label="Royal vision">

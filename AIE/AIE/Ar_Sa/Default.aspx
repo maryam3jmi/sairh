@@ -1,42 +1,49 @@
 <%@ Page Title="القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي" Language="C#" MasterPageFile="~/Ar_Sa/PublicAr.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Ar_Sa.Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="<%= ResolveUrl("~/Content/css/hero.css?v=20261216") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/hero.js?v=20261216") %>" defer></script>
+    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261217") %>" rel="stylesheet" type="text/css" />
+    <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261217") %>" defer></script>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <!-- Hero: scanner reveal (Content/css/hero.css, Content/js/hero.js) -->
-    <div class="sx-hero" id="sxHero" role="region" aria-label="مقدمة القمة السعودية للذكاء الاصطناعي في الأشعة">
-        <div class="sx-scan" aria-hidden="true"><span class="sx-beam"></span></div>
-        <div class="container sx-wrap">
-            <div class="sx-head">
-                <h1 class="sx-title">القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي</h1>
-                <ul class="sx-facts">
-                    <li class="sx-find sx-find-sm" data-find><i class="bi bi-calendar3" aria-hidden="true"></i><span>28 – 29 مارس 2027</span></li>
-                    <li class="sx-find sx-find-sm" data-find><i class="bi bi-geo-alt" aria-hidden="true"></i><span>جراند حياة الخبر</span></li>
+    <!-- Hero: light through fluted glass (Content/css/hero-glass.css, Content/js/hero-glass.js) -->
+    <div class="gl-hero" id="glHero" role="region" aria-label="مقدمة SAIRH 2027">
+        <canvas class="gl-canvas" aria-hidden="true"></canvas>
+        <div class="container gl-grid">
+            <div class="gl-copy">
+                <h1 class="gl-title">القمة السعودية للذكاء الاصطناعي <small>في الأشعة والابتكار الصحي</small></h1>
+                <ul class="gl-meta">
+                    <li><i class="bi bi-calendar3" aria-hidden="true"></i><span>28 – 29 مارس 2027</span></li>
+                    <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>جراند حياة الخبر</span></li>
                 </ul>
-                <div class="sx-cta">
-                    <a href="Ceremony" class="sx-primary"><i class="bi bi-calendar2-check" aria-hidden="true"></i> البرنامج والمسارات</a>
-                    <a href="#qr-section" class="sx-ghost"><i class="bi bi-phone" aria-hidden="true"></i> حمّل التطبيق</a>
+                <div class="gl-cta">
+                    <a href="#qr-section" class="gl-app"><i class="bi bi-phone" aria-hidden="true"></i><span><b>حمّل التطبيق</b><small>بطاقتك وبرنامجك وأختام المعرض</small></span></a>
+                    <a href="Ceremony" class="gl-link">البرنامج والمسارات</a>
                 </div>
             </div>
-            <div class="sx-gate" role="timer" aria-label="العد التنازلي لافتتاح القمة">
-                <p class="sx-gate-label">افتتاح القمة بعد</p>
-                <div class="sx-count">
-                    <div><span class="hero-countdown-num hero-countdown-days">--</span><span class="hero-countdown-label">أيام</span></div>
-                    <div><span class="hero-countdown-num hero-countdown-hours">--</span><span class="hero-countdown-label">ساعات</span></div>
-                    <div><span class="hero-countdown-num hero-countdown-minutes">--</span><span class="hero-countdown-label">دقائق</span></div>
-                    <div><span class="hero-countdown-num hero-countdown-seconds">--</span><span class="hero-countdown-label">ثوانٍ</span></div>
+            <div class="gl-phone" aria-hidden="true">
+                <div class="gl-phone-frame"><img src="<%= ResolveUrl("~/Content/images/app-home-ar.webp") %>" alt="" width="300" height="576" decoding="async" /></div>
+            </div>
+        </div>
+        <div class="gl-bar">
+            <div class="container gl-strip">
+                <ul class="gl-tracks">
+                    <li><a href="Ceremony#tracks-overview" data-light="a"><small>المسار أ</small><b>الذكاء الاصطناعي، والتحول الرقمي التكنولوجي، وRadBix</b></a></li>
+                    <li><a href="Ceremony#tracks-overview" data-light="b"><small>المسار ب</small><b>الأشعة السريرية المتقدمة</b></a></li>
+                    <li><a href="Ceremony#tracks-overview" data-light="c"><small>المسار ج</small><b>التعليم والجودة والبحث والابتكار</b></a></li>
+                </ul>
+                <div class="gl-clock" role="timer" aria-label="العد التنازلي لافتتاح القمة">
+                    <div class="gl-days"><b class="gl-n hero-countdown-num hero-countdown-days">--</b><small>يومًا على الافتتاح</small></div>
+                    <div class="gl-hms">
+                        <div><b class="gl-n hero-countdown-num hero-countdown-hours">--</b><small>ساعات</small></div><i aria-hidden="true">:</i>
+                        <div><b class="gl-n hero-countdown-num hero-countdown-minutes">--</b><small>دقائق</small></div><i aria-hidden="true">:</i>
+                        <div><b class="gl-n hero-countdown-num hero-countdown-seconds">--</b><small>ثوانٍ</small></div>
+                    </div>
                 </div>
             </div>
-            <ul class="sx-tracks">
-                <li><a class="sx-find sx-find-a" href="Ceremony#tracks-overview" data-find><small>المسار أ</small><b>الذكاء الاصطناعي، والتحول الرقمي التكنولوجي، وRadBix</b></a></li>
-                <li><a class="sx-find sx-find-b" href="Ceremony#tracks-overview" data-find><small>المسار ب</small><b>الأشعة السريرية المتقدمة</b></a></li>
-                <li><a class="sx-find sx-find-c" href="Ceremony#tracks-overview" data-find><small>المسار ج</small><b>التعليم والجودة والبحث والابتكار</b></a></li>
-            </ul>
         </div>
     </div>
+    <div class="gl-sticky"><a href="#qr-section"><i class="bi bi-phone" aria-hidden="true"></i><b>حمّل التطبيق</b></a></div>
 
     <!-- Royal vision (was slide 3 of the old hero slider) -->
     <section class="py-5" id="royal-vision" aria-label="الرؤية الملكية">
