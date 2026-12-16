@@ -17,6 +17,9 @@ namespace AIE
             // Legacy backward-compatibility routes
             routes.MapPageRoute("LegacyJudgesRoute", "Judges", "~/Speakers.aspx");
             routes.MapPageRoute("LegacyJudgesArRoute", "Ar_Sa/Judges", "~/Ar_Sa/Speakers.aspx");
+
+            // pages that moved into the app (registration, sign-in, profile, survey, booth visit, QR pass, dashboard)
+            LegacyAppRedirect.RegisterRoutes(routes);
         }
     }
 }

@@ -154,15 +154,12 @@
   <ItemGroup>
     <Content Include="Ar_Sa\Ceremony.aspx" />
     <Content Include="Ar_Sa\ContactUs.aspx" />
-    <Content Include="Ar_Sa\Dashboard.aspx" />
     <Content Include="Ar_Sa\Default.aspx" />
     <Content Include="Ar_Sa\DefaultAr.aspx" />
     <Content Include="Ar_Sa\Speakers.aspx" />
     <Content Include="Ar_Sa\Publication.aspx" />
     <Content Include="Ar_Sa\Schedules.aspx" />
     <Content Include="Ar_Sa\Sponsors.aspx" />
-    <Content Include="Ar_Sa\Survey.aspx" />
-    <Content Include="Ar_Sa\BoothVisit.aspx" />
     <Content Include="Ar_Sa\Admin\ManageSummit.aspx" />
     <Content Include="Ceremony.aspx" />
     <Content Include="ContactUs.aspx" />
@@ -187,7 +184,6 @@
     <Content Include="Content\css\jquery.countdown.css" />
     <Content Include="Content\css\live-dashboard.css" />
     <Content Include="Content\css\liquid-glass-theme.css" />
-    <Content Include="Content\css\auth.css" />
     <Content Include="Database\SAIRH_Auth_Account_Management.sql" />
     <Content Include="Content\css\chat.css" />
     <Content Include="Content\css\magnific-popup.css" />
@@ -993,7 +989,6 @@
     <Content Include="Content\images\video-ss\5.jpg" />
     <Content Include="Content\images\video-ss\6.jpg" />
     <Content Include="Content\js\app.js" />
-    <Content Include="Content\js\auth.js" />
     <Content Include="Content\js\bootstrap.min.js" />
     <Content Include="Content\js\countdown-custom.js" />
     <Content Include="Content\js\designesia_ar.js" />
@@ -1030,7 +1025,6 @@
       <DependentUpon>ModelApi.edmx</DependentUpon>
       <LastGenOutput>ModelApi.cs</LastGenOutput>
     </Content>
-    <Content Include="Dashboard.aspx" />
     <Content Include="Default.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Content\fonts\elegant_font\HTML_CSS\fonts\ElegantIcons.eot" />
@@ -1076,10 +1070,8 @@
     <Content Include="Content\fonts\font-awesome\scss\_variables.scss" />
     <Content Include="Speakers.aspx" />
     <Content Include="Judges_m.aspx" />
-    <Content Include="BoothVisit.aspx" />
     <Content Include="Admin\ManageSummit.aspx" />
     <Content Include="Content\css\admin.css" />
-    <Content Include="Content\css\booth-visit.css" />
     <Content Include="Public.Master" />
     <Content Include="Content\css\font\Amiri-Bold.ttf" />
     <Content Include="Content\css\font\Amiri-BoldSlanted.ttf" />
@@ -1093,7 +1085,6 @@
     <Content Include="Ar_Sa\PublicAr.Master" />
     <Content Include="Publication.aspx" />
     <Content Include="Publication_m.aspx" />
-    <Content Include="QrCode.aspx" />
     <Content Include="Schedules.aspx" />
     <Content Include="Schedules_m.aspx" />
     <Content Include="Sponsors.aspx" />
@@ -1207,7 +1198,6 @@
     <Content Include="Scripts\WebForms\WebParts.js" />
     <Content Include="Scripts\WebForms\WebUIValidation.js" />
     <Content Include="Site.Master" />
-    <Content Include="Survey.aspx" />
     <Content Include="ViewSwitcher.ascx" />
     <Content Include="Web.config" />
     <Content Include="Bundle.config" />
@@ -1216,6 +1206,7 @@
   <ItemGroup>
     <Compile Include="ApiLoginSecurity.cs" />
     <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\LegacyAppRedirect.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\ChatController.cs" />
@@ -1233,13 +1224,6 @@
     </Compile>
     <Compile Include="Ar_Sa\ContactUs.aspx.designer.cs">
       <DependentUpon>ContactUs.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Ar_Sa\Dashboard.aspx.cs">
-      <DependentUpon>Dashboard.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Ar_Sa\Dashboard.aspx.designer.cs">
-      <DependentUpon>Dashboard.aspx</DependentUpon>
     </Compile>
     <Compile Include="Ar_Sa\Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
@@ -1261,13 +1245,6 @@
     </Compile>
     <Compile Include="Ar_Sa\Speakers.aspx.designer.cs">
       <DependentUpon>Speakers.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Ar_Sa\BoothVisit.aspx.cs">
-      <DependentUpon>BoothVisit.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Ar_Sa\BoothVisit.aspx.designer.cs">
-      <DependentUpon>BoothVisit.aspx</DependentUpon>
     </Compile>
     <Compile Include="Ar_Sa\Admin\ManageSummit.aspx.cs">
       <DependentUpon>ManageSummit.aspx</DependentUpon>
@@ -1297,13 +1274,6 @@
     <Compile Include="Ar_Sa\Sponsors.aspx.designer.cs">
       <DependentUpon>Sponsors.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Ar_Sa\Survey.aspx.cs">
-      <DependentUpon>Survey.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Ar_Sa\Survey.aspx.designer.cs">
-      <DependentUpon>Survey.aspx</DependentUpon>
-    </Compile>
     <Compile Include="BasicAuthenticationAttribute.cs" />
     <Compile Include="Ceremony.aspx.cs">
       <DependentUpon>Ceremony.aspx</DependentUpon>
@@ -1322,7 +1292,6 @@
     <Compile Include="Content\classes\AuthService.cs" />
     <Compile Include="Content\classes\DBFunction.cs" />
     <Compile Include="Content\classes\SpeakerService.cs" />
-    <Compile Include="Content\classes\SurveyService.cs" />
     <Compile Include="Content\Models\APICountDown.cs">
       <DependentUpon>ModelApi.tt</DependentUpon>
     </Compile>
@@ -1354,13 +1323,6 @@
     <Compile Include="Controllers\ContactUsWithAuthController.cs" />
     <Compile Include="Controllers\CountdownController.cs" />
     <Compile Include="Controllers\LoginController.cs" />
-    <Compile Include="Dashboard.aspx.cs">
-      <DependentUpon>Dashboard.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Dashboard.aspx.designer.cs">
-      <DependentUpon>Dashboard.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1384,13 +1346,6 @@
     </Compile>
     <Compile Include="Judges_m.aspx.designer.cs">
       <DependentUpon>Judges_m.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="BoothVisit.aspx.cs">
-      <DependentUpon>BoothVisit.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="BoothVisit.aspx.designer.cs">
-      <DependentUpon>BoothVisit.aspx</DependentUpon>
     </Compile>
     <Compile Include="Admin\ManageSummit.aspx.cs">
       <DependentUpon>ManageSummit.aspx</DependentUpon>
@@ -1435,13 +1390,6 @@
     <Compile Include="PublicMobile.Master.designer.cs">
       <DependentUpon>PublicMobile.Master</DependentUpon>
     </Compile>
-    <Compile Include="QrCode.aspx.cs">
-      <DependentUpon>QrCode.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="QrCode.aspx.designer.cs">
-      <DependentUpon>QrCode.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Schedules.aspx.cs">
       <DependentUpon>Schedules.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1476,13 +1424,6 @@
     </Compile>
     <Compile Include="Sponsors.aspx.designer.cs">
       <DependentUpon>Sponsors.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Survey.aspx.cs">
-      <DependentUpon>Survey.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Survey.aspx.designer.cs">
-      <DependentUpon>Survey.aspx</DependentUpon>
     </Compile>
     <Compile Include="ViewSwitcher.ascx.cs">
       <DependentUpon>ViewSwitcher.ascx</DependentUpon>
