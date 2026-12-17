@@ -1121,7 +1121,9 @@
     <Content Include="Content\js\hero-glass.js" />
     <Content Include="Content\js\instant-nav.js" />
     <Content Include="Content\css\phone-demo.css" />
+    <Content Include="Content\css\hub.css" />
     <Content Include="Content\js\phone-demo.js" />
+    <Content Include="Content\js\hub.js" />
     <Content Include="Content\images\phone\app-icon.svg" />
     <Content Include="Content\images\phone\en-home.webp" />
     <Content Include="Content\images\phone\en-program.webp" />
@@ -1144,6 +1146,7 @@
     <Content Include="Scripts\chat.js" />
     <Content Include="Content\js\chat.js" />
     <Content Include="Content\data\faqs.json" />
+    <Content Include="Content\data\agenda.json" />
     <Content Include="Content\images\speakers\.DS_Store" />
     <Content Include="Content\images\speakers\Abdulaziz-Almulhim-Photo.png" />
     <Content Include="Content\images\speakers\Abdulkareem-Alqahtani-Photo.jpeg" />
