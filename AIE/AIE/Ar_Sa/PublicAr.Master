@@ -18,18 +18,15 @@
     <link id="bootstrapgrid" href="<%= ResolveUrl("~/Content/css/bootstrap-grid-rtl.min.css") %>" rel="stylesheet" type="text/css" />
     <link id="bootstrapreboot" href="<%= ResolveUrl("~/Content/css/bootstrap-reboot-rtl.min.css") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/animate.css") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/owl.carousel.css") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/owl.theme.css") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/owl.transitions.css") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/magnific-popup.css") %>" rel="stylesheet" type="text/css" />
     <link rel="preload" href="<%= ResolveUrl("~/Content/fonts/Cairo-SAIRH.woff2") %>" as="font" type="font/woff2" crossorigin />
     <link href="<%= ResolveUrl("~/Content/css/bootstrap-icons-sairh.css?v=20261216") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/sairh-tokens.css?v=20261216") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/style.css") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/live-dashboard.css") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/liquid-glass-theme.css?v=20261005_scroll_all_v7") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20261005_pos") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/sairh-light.css?v=20261216") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20261222") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/sairh-light.css?v=20261222") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/pages.css?v=20261224") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/images/favicon-192.png") %>" rel="icon" type="image/png" />
 
     <asp:ContentPlaceHolder ID="head" runat="server">
@@ -197,14 +194,10 @@
         <script src="<%= ResolveUrl("~/Content/js/jquery.min.js") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/popper.min.js") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/bootstrap.min.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/wow.min.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/jquery.isotope.min.js") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/easing.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/owl.carousel.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/compat-stubs.js") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/validation.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/jquery.magnific-popup.min.js") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/enquire.min.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/jquery.stellar.min.js") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/jquery.plugin.js") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/typed.js") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/jquery.countTo.js") %>"></script>
@@ -277,7 +270,7 @@
             </div>
         </div>
 
-        <script src="<%= ResolveUrl("~/Scripts/chat.js?v=20261004") %>"></script>
+        <script src="<%= ResolveUrl("~/Scripts/chat.js?v=20261222") %>"></script>
     </form>
 </body>
 </html>

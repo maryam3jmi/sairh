@@ -457,3 +457,20 @@
         initChat();
     }
 })();
+
+
+/* WEB-11 round 2: on a phone the chat button steps aside while the page is read (scrolling down) and returns on scroll up or when
+   scrolling stops (chat.css: .is-away, only at 576 px and narrower). */
+(function () {
+    var wrap = document.getElementById('sairh-chat-fab-container'), last = window.pageYOffset, timer = 0;
+    if (!wrap) return;
+    window.addEventListener('scroll', function () {
+        var y = window.pageYOffset, open = document.getElementById('chat-popup-window');
+        if (open && open.classList.contains('active')) { wrap.classList.remove('is-away'); last = y; return; }
+        if (y > last + 8 && y > 200) wrap.classList.add('is-away');
+        else if (y < last - 8) wrap.classList.remove('is-away');
+        last = y;
+        clearTimeout(timer);
+        timer = setTimeout(function () { wrap.classList.remove('is-away'); }, 900);
+    }, { passive: true });
+})();

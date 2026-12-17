@@ -35,7 +35,7 @@
       entries.forEach(function (e) {
         if (e.s) {
           var s = e.s, sub = s.speaker.name[L] + (s.role && s.role[L] ? ' · ' + s.role[L] : '') + ' · ' + T.hall + ' ' + s.hall;
-          panel.appendChild(item('track-' + s.track.toLowerCase(), 's' + s.id.replace(/^s/, ''), e.start, e.end, s.title[L], sub, 'track-' + s.track.toLowerCase() + '-badge', T.track + ' ' + (ar ? { A: 'أ', B: 'ب', C: 'ج' }[s.track] : s.track), 'mic'));
+          panel.appendChild(item('track-' + s.track.toLowerCase(), 's' + s.id.replace(/^s/, ''), e.start, e.end, s.title[L], sub, 'track-' + s.track.toLowerCase() + '-badge', T.track + ' ' + (ar ? { A: 'أ', B: 'ب', C: 'ج' }[s.track] : s.track), 'mic-fill'));
         } else {
           var b = e.block; panel.appendChild(item('track-main', null, e.start, e.end, b.title[L], '', 'track-main-badge', T.main, ICON[b.kind] || 'clock'));
         }

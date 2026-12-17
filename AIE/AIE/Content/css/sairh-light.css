@@ -52,3 +52,10 @@ html[data-theme="light"] .track-deck-card :is(h1,h2,h3,h4,h5,p,li,span,strong,sm
 html[data-theme="light"] .expo-meta-banner .text-secondary, html[data-theme="light"] .alliances-ribbon .text-secondary,
 html[data-theme="light"] .track-deck-card .text-secondary { color: #94a3b8 !important; }
 html[data-theme="light"] .expo-meta-banner, html[data-theme="light"] .track-deck-card, html[data-theme="light"] .speaker-card, html[data-theme="light"] .contact-info-card, html[data-theme="light"] .alliances-ribbon { background: #0d1936 !important; color: #f8fafc; }
+
+/* WEB-11 round 2: small labels that measured under 4.5:1 in Light (tools/audit-contrast.page.js) */
+html[data-theme="light"] .track-filter-pill:hover, html[data-theme="light"] .track-filter-pill.active { color: #075985 !important; }
+html[data-theme="light"] .track-tab-btn:not(.active) .tab-count { background: #1e293b; color: #fff; }
+html[data-theme="light"] .pavilion-badge { color: #075985 !important; }
+html[data-theme="light"] .royal-blessing { color: #8a5a00 !important; }
+html[data-theme="light"] .royal-author-title { color: var(--text-2) !important; }

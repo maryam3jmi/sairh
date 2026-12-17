@@ -36,7 +36,9 @@
     preview: ['Preview of # ', 'معاينة: # '],
     exit: ['Back to now', 'العودة إلى الآن'],
     open: ['Open in the program', 'فتح في البرنامج'],
-    kind: { registration: ['Registration', 'التسجيل'], networking: ['Networking', 'التواصل'], tour: ['Tour', 'الجولة'], ceremony: ['Ceremony', 'الحفل'], closing: ['Closing', 'الختام'] },
+    kind: { registration: ['Registration', 'التسجيل'], networking: ['Networking', 'التواصل'], tour: ['Tour', 'الجولة'], ceremony: ['Ceremony', 'الحفل'], closing: ['Closing', 'الختام'], break: ['Break', 'استراحة'], tracks: ['Sessions', 'الجلسات'] },
+    details: ['Programme', 'تفاصيل البرنامج'],
+    hideDetails: ['Hide programme', 'إخفاء التفاصيل'],
     summitDone: ['The summit has ended. Thank you for joining us.', 'انتهت القمة. شكرًا لحضوركم.'],
     mo: [['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']]
   };
@@ -73,7 +75,7 @@
   function pick(o) { return o ? (o[AR ? 'ar' : 'en'] || o.en || '') : ''; }
   function $(sel) { return root.querySelector(sel); }
 
-  var DATA, days, sel = 0, manual = false, hall = 1, expanded = {}, lastSig = '', refs = {}, hallSet = false, scrolled = false;
+  var DATA, days, sel = 0, manual = false, hall = 1, expanded = {}, planOpen = {}, lastSig = '', refs = {}, hallSet = false, scrolled = false;
   var photoBase = root.getAttribute('data-photos') || '';
   var programUrl = root.getAttribute('data-program') || 'Ceremony';
 
@@ -183,9 +185,10 @@
   function render(force) {
     var day = days[sel], ms = now();
     var info = [1, 2, 3].map(function (n) { return lane(day, n, ms); });
-    var sig = sel + '|' + info.map(function (x) { return (x.now ? x.now.id : '-') + (x.next[0] ? x.next[0].id : '-') + x.next.length; }).join('|');
+    var sig = sel + '|' + (day.sessions.length ? '' : planIndex(day, ms)) + '|' + info.map(function (x) { return (x.now ? x.now.id : '-') + (x.next[0] ? x.next[0].id : '-') + x.next.length; }).join('|');
     refs.dayBtns.forEach(function (b, i) { b.setAttribute('aria-pressed', i === sel ? 'true' : 'false'); });
     refs.dayName.textContent = pick(day.name);
+    refs.tabs.hidden = !day.sessions.length;
     if (!force && sig === lastSig) return;
     lastSig = sig;
     drawTrack(day);
@@ -209,7 +212,7 @@
     var rows = el('div', 'hub-rows');
     [1, 2, 3].forEach(function (n) {
       var row = el('div', 'hub-row'); row.setAttribute('data-c', HALL_COLOURS[n - 1]);
-      row.appendChild(el('span', 'hub-rowName', AR ? 'ق' + n : 'H' + n));
+      var chip = el('span', 'hub-rowName'); chip.appendChild(el('i')); chip.appendChild(el('b', '', w('hall', n))); row.appendChild(chip);
       var rail = el('div', 'hub-rail');
       var ss = day.sessions.filter(function (s) { return s.hall === n; });
       var parts = ss.length ? ss.map(function (s) { return { a: s.start, b: s.end, cls: '' }; })
@@ -292,15 +295,59 @@
     });
   }
 
-  function drawPlan(day, ms) {
-    var ln = el('div', 'hub-blocks'); ln.setAttribute('role', 'group'); ln.setAttribute('aria-label', pick(day.name));
-    var ol = el('ol', 'hub-plan');
-    day.blocks.forEach(function (b) {
+  /* a day with no talk times yet: the day as a timeline (from the blocks), the block on now lit, the next one marked,
+     and the tour / ceremony open to show their programme */
+  function planIndex(day, ms) {
+    var cur = -1, nxt = -1;
+    day.blocks.forEach(function (b, i) {
       var a = at(day.date, b.start), z = at(day.date, b.end);
-      var li = el('li', 'hub-step k-' + b.kind + (ms >= a && ms < z ? ' on' : ms >= z ? ' done' : ''));
-      li.appendChild(el('time', '', b.start + '–' + b.end)); li.appendChild(el('span', '', pick(b.title))); ol.appendChild(li);
+      if (ms >= a && ms < z) cur = i; else if (a > ms && nxt < 0) nxt = i;
     });
-    ln.appendChild(ol); ln.appendChild(el('p', 'hub-tba', w('tba'))); refs.lanes.appendChild(ln);
+    return cur + ':' + nxt;
+  }
+  function drawPlan(day, ms) {
+    var ix = planIndex(day, ms).split(':'), cur = Number(ix[0]), nxt = Number(ix[1]);
+    var ln = el('div', 'hub-blocks'); ln.setAttribute('role', 'group'); ln.setAttribute('aria-label', pick(day.name));
+    var ol = el('ol', 'hub-tl');
+    day.blocks.forEach(function (b, i) {
+      var z = at(day.date, b.end), key = day.day + ':' + i;
+      var li = el('li', 'hub-tlItem k-' + b.kind + (i === cur ? ' on' : ms >= z ? ' done' : '') + (i === nxt ? ' is-next' : ''));
+      var tm = el('div', 'hub-tlTime'); tm.appendChild(el('b', '', b.start)); tm.appendChild(el('small', '', b.end)); li.appendChild(tm);
+      li.appendChild(el('span', 'hub-tlNode'));
+      var bd = el('div', 'hub-tlBody');
+      var tags = el('div', 'hub-tlTags');
+      tags.appendChild(el('span', 'hub-tlKind', W.kind[b.kind] ? W.kind[b.kind][L] : ''));
+      if (i === cur) { var lv = el('span', 'hub-pill'); lv.appendChild(el('i')); lv.appendChild(document.createTextNode(w('live'))); tags.appendChild(lv); }
+      else if (i === nxt) tags.appendChild(el('span', 'hub-tlNext', w('next')));
+      bd.appendChild(tags);
+      bd.appendChild(el('p', 'hub-tlTitle', pick(b.title)));
+      if (b.kind === 'tracks' || b.kind === 'closing') {
+        var halls = el('p', 'hub-tlHalls');
+        [1, 2, 3].forEach(function (n) { var h = el('span', 'hub-tlHall'); h.setAttribute('data-c', HALL_COLOURS[n - 1]); h.appendChild(el('i')); h.appendChild(document.createTextNode(w('hall', n))); halls.appendChild(h); });
+        bd.appendChild(halls);
+        bd.appendChild(el('p', 'hub-tba', w('tba')));
+      }
+      if (b.groups && b.groups.length) {
+        var open = planOpen[key] === undefined ? i === cur : planOpen[key];
+        var panel = el('div', 'hub-tlPanel'); panel.id = 'hubtl' + key.replace(':', '-'); panel.hidden = !open;
+        b.groups.forEach(function (g) {
+          var gr = el('div', 'hub-tlGroup');
+          if (g.title) gr.appendChild(el('p', 'hub-tlGroupT', pick(g.title)));
+          var ul = el('ul', 'hub-tlList');
+          g.items.forEach(function (it) { ul.appendChild(el('li', '', pick(it))); });
+          gr.appendChild(ul); panel.appendChild(gr);
+        });
+        var tg = el('button', 'hub-tlToggle'); tg.type = 'button'; tg.setAttribute('aria-expanded', open ? 'true' : 'false'); tg.setAttribute('aria-controls', panel.id);
+        tg.appendChild(el('span', '', open ? w('hideDetails') : w('details'))); tg.appendChild(el('i'));
+        tg.addEventListener('click', function () {
+          var now = tg.getAttribute('aria-expanded') !== 'true';
+          planOpen[key] = now; tg.setAttribute('aria-expanded', now ? 'true' : 'false'); panel.hidden = !now; tg.firstChild.textContent = now ? w('hideDetails') : w('details');
+        });
+        bd.appendChild(tg); bd.appendChild(panel);
+      }
+      li.appendChild(bd); ol.appendChild(li);
+    });
+    ln.appendChild(ol); refs.lanes.appendChild(ln);
   }
 
   /* ---- sentence under the bar, from the real moment (not the day on screen) ---- */

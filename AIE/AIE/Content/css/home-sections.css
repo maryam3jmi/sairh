@@ -67,7 +67,7 @@ html[dir="rtl"] .dx-panel::before { -webkit-mask-image: linear-gradient(to right
 #content .vn-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 18px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 1.5px solid var(--cyan); color: var(--accent-ink) !important; background: transparent; transition: background-color .2s ease, transform .18s ease; }
 #content .vn-btn:hover { background: rgba(56, 189, 248, .14); transform: translateY(-2px); }
 #content .vn-btn.main { background: var(--cyan); color: #02050e !important; }
-:root[data-theme="light"] #content .vn-btn.main { color: #fff !important; }
+:root[data-theme="light"] #content .vn-btn.main { background: #0369a1; border-color: #0369a1; color: #fff !important; }
 #content .vn-btn.main:hover { background: var(--cyan); filter: brightness(1.08); }
 #content .vn-btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 .vn-stage { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 340px; padding: clamp(24px, 4vw, 48px); overflow: hidden;

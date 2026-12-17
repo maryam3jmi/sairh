@@ -58,4 +58,34 @@ namespace AIE
             routes.Add("LegacyApp_" + url.Replace('/', '_') + "_aspx", new Route(url + ".aspx", new LegacyAppRedirect(home)));
         }
     }
+
+    /// <summary>
+    /// The old phone-only pages (Judges_m, Publication_m, Schedules_m) were retired: the normal pages are responsive. Old links and
+    /// bookmarks are sent to the page that replaced them with a permanent (301) redirect.
+    /// </summary>
+    public class LegacyPageRedirect : IRouteHandler, IHttpHandler
+    {
+        private readonly string _target;
+
+        public LegacyPageRedirect(string target)
+        {
+            _target = target;
+        }
+
+        public IHttpHandler GetHttpHandler(RequestContext requestContext)
+        {
+            return this;
+        }
+
+        public bool IsReusable
+        {
+            get { return true; }
+        }
+
+        public void ProcessRequest(HttpContext context)
+        {
+            context.Response.RedirectPermanent(VirtualPathUtility.ToAbsolute(_target), false);
+            context.ApplicationInstance.CompleteRequest();
+        }
+    }
 }

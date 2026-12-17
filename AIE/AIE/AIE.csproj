@@ -992,6 +992,7 @@
     <Content Include="Content\js\designesia_ar.js" />
     <Content Include="Content\js\designesia.js" />
     <Content Include="Content\js\easing.js" />
+    <Content Include="Content\js\compat-stubs.js" />
     <Content Include="Content\js\enquire.min.js" />
     <Content Include="Content\js\html5shiv.js" />
     <Content Include="Content\js\jquery.countdown.js" />
@@ -1067,7 +1068,6 @@
     <Content Include="Content\fonts\font-awesome\scss\_stacked.scss" />
     <Content Include="Content\fonts\font-awesome\scss\_variables.scss" />
     <Content Include="Speakers.aspx" />
-    <Content Include="Judges_m.aspx" />
     <Content Include="Admin\ManageSummit.aspx" />
     <Content Include="Content\css\admin.css" />
     <Content Include="Public.Master" />
@@ -1082,9 +1082,7 @@
     <Content Include="Content\images\research" />
     <Content Include="Ar_Sa\PublicAr.Master" />
     <Content Include="Publication.aspx" />
-    <Content Include="Publication_m.aspx" />
     <Content Include="Schedules.aspx" />
-    <Content Include="Schedules_m.aspx" />
     <Content Include="Sponsors.aspx" />
     <EntityDeploy Include="Content\Models\ModelApi.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
@@ -1100,7 +1098,6 @@
     <Content Include="Content\fonts\font-awesome\fonts\helveticaneuelt-arabic-55-roman.ttf" />
     <Content Include="Content\fonts\font-awesome\fonts\thmanyahsans-Regular.otf" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
-    <Content Include="PublicMobile.Master" />
     <None Include="Scripts\jquery-3.3.1.intellisense.js" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
@@ -1118,6 +1115,7 @@
     <Content Include="Content\fonts\bootstrap-icons-sairh.woff2" />
     <Content Include="Content\css\hero-glass.css" />
     <Content Include="Content\css\sairh-light.css" />
+    <Content Include="Content\css\pages.css" />
     <Content Include="Content\js\hero-glass.js" />
     <Content Include="Content\js\instant-nav.js" />
     <Content Include="Content\css\phone-demo.css" />
@@ -1372,13 +1370,6 @@
     <Compile Include="Speakers.aspx.designer.cs">
       <DependentUpon>Speakers.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Judges_m.aspx.cs">
-      <DependentUpon>Judges_m.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Judges_m.aspx.designer.cs">
-      <DependentUpon>Judges_m.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Admin\ManageSummit.aspx.cs">
       <DependentUpon>ManageSummit.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1408,33 +1399,12 @@
     <Compile Include="Publication.aspx.designer.cs">
       <DependentUpon>Publication.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Publication_m.aspx.cs">
-      <DependentUpon>Publication_m.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Publication_m.aspx.designer.cs">
-      <DependentUpon>Publication_m.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="PublicMobile.Master.cs">
-      <DependentUpon>PublicMobile.Master</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="PublicMobile.Master.designer.cs">
-      <DependentUpon>PublicMobile.Master</DependentUpon>
-    </Compile>
     <Compile Include="Schedules.aspx.cs">
       <DependentUpon>Schedules.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Schedules.aspx.designer.cs">
       <DependentUpon>Schedules.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Schedules_m.aspx.cs">
-      <DependentUpon>Schedules_m.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Schedules_m.aspx.designer.cs">
-      <DependentUpon>Schedules_m.aspx</DependentUpon>
     </Compile>
     <Compile Include="Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>

@@ -1766,6 +1766,8 @@ async function handleRequest(req, res) {
       res.writeHead(302, { 'Location': (isArPath ? '/Ar_Sa/' : '/') + '#qr-section' });
       return res.end();
     }
+    const retired = { judges_m: 'Speakers', publication_m: 'Publication', schedules_m: 'Schedules' };
+    if (retired[lp]) { res.writeHead(301, { 'Location': '/' + retired[lp] }); return res.end(); }     // the phone-only pages were retired (RouteConfig.cs does the same on IIS)
     if (lp.startsWith('api/auth/')) {
       res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
       return res.end(JSON.stringify({ success: false, message: 'Not found' }));
@@ -1944,6 +1946,15 @@ async function handleRequest(req, res) {
       }
     });
     return;
+  }
+
+  // The chat's FAQ buttons: the real server answers api/chat/faqs from the same file (ChatController.GetFaqs)
+  if (pathname.toLowerCase() === 'api/chat/faqs' && req.method === 'GET') {
+    try {
+      const body = fs.readFileSync(path.join(BASE_DIR, 'Content/data/faqs.json'));
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      return res.end(body);
+    } catch (e) { res.writeHead(404); return res.end(); }
   }
 
   // Handle Chatbot ask API
