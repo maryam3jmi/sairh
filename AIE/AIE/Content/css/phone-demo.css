@@ -1,6 +1,6 @@
 /* SAIRH home: the floating 3D demo phone (Content/js/phone-demo.js). Pictures of the real app, a few taps, fun data.
    Sizes come from --ph (phone height); every inner size is a share of it, so the phone never changes shape. */
-.pd { --ph: clamp(480px, calc(100svh - 380px), 640px); --pw: calc(var(--ph) * 418 / 872); --d: calc(var(--pw) * .085); --rad: calc(var(--pw) * .155);
+.pd { --ph: clamp(520px, calc(100svh - 290px), 720px); --pw: calc(var(--ph) * 418 / 872); --d: calc(var(--pw) * .085); --rad: calc(var(--pw) * .155);
   --sky: #38bdf8; justify-self: center; text-align: center; padding: 10px 0 6px; }
 .pd-stage { position: relative; width: var(--pw); height: var(--ph); margin: 0 auto; perspective: 1500px; perspective-origin: 50% 38%; }
 .pd-stage:hover .pd-float, .pd-stage:hover .pd-ground { animation-play-state: paused; }
@@ -52,10 +52,10 @@ html[dir="rtl"] .pd[data-plang="ar"] .pd-count b, .pd[data-plang="ar"] .pd-count
 .pd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 991px) {
-  .pd { --ph: clamp(460px, 140vw, 560px); padding-top: 18px; }
+  .pd { --ph: clamp(500px, 140vw, 640px); padding-top: 18px; }
 }
 @media (max-width: 767px) {
-  .pd { --ph: clamp(430px, 148vw, 580px); }
+  .pd { --ph: clamp(480px, 150vw, 600px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .pd-float, .pd-ground { animation: none; }

@@ -1,8 +1,8 @@
 <%@ Page Title="القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي" Language="C#" MasterPageFile="~/Ar_Sa/PublicAr.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Ar_Sa.Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261220") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/phone-demo.css?v=20261220") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261222") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/phone-demo.css?v=20261221") %>" rel="stylesheet" type="text/css" />
     <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261220") %>" defer></script>
     <script src="<%= ResolveUrl("~/Content/js/phone-demo.js?v=20261220") %>" defer></script>
     <link href="<%= ResolveUrl("~/Content/css/hub.css?v=20261221") %>" rel="stylesheet" type="text/css" />
@@ -25,6 +25,16 @@
                 <div class="gl-cta">
                     <a href="#qr-section" class="gl-app"><i class="bi bi-phone" aria-hidden="true"></i><span><b>حمّل التطبيق</b><small>بطاقتك وبرنامجك وأختام المعرض</small></span></a>
                     <a href="Ceremony" class="gl-link">البرنامج والمسارات</a>
+                </div>
+                <div class="gl-clock" role="timer" aria-label="العد التنازلي لافتتاح القمة">
+                    <p class="gl-clockCap">العدّ التنازلي للقمة</p>
+                    <div class="gl-tiles">
+                        <div class="gl-t gl-days"><b class="gl-n hero-countdown-num hero-countdown-days">--</b><small>أيام</small></div>
+                        <div class="gl-t"><b class="gl-n hero-countdown-num hero-countdown-hours">--</b><small>ساعات</small></div>
+                        <div class="gl-t"><b class="gl-n hero-countdown-num hero-countdown-minutes">--</b><small>دقائق</small></div>
+                        <div class="gl-t"><b class="gl-n hero-countdown-num hero-countdown-seconds">--</b><small>ثوانٍ</small></div>
+                    </div>
+                    <p class="gl-liveNote" hidden>القمة جارية الآن</p>
                 </div>
             </div>
             <div class="gl-phone pd" id="pd" data-lang="ar" data-base="<%= ResolveUrl("~/Content/images/phone/") %>" role="group" aria-label="جرّب التطبيق: المس الشريط السفلي">
@@ -56,14 +66,6 @@
                     <li><a href="Ceremony#tracks-overview" data-light="b"><small>المسار ب</small><b>الأشعة السريرية المتقدمة</b></a></li>
                     <li><a href="Ceremony#tracks-overview" data-light="c"><small>المسار ج</small><b>التعليم والجودة والبحث والابتكار</b></a></li>
                 </ul>
-                <div class="gl-clock" role="timer" aria-label="العد التنازلي لافتتاح القمة">
-                    <div class="gl-days"><b class="gl-n hero-countdown-num hero-countdown-days">--</b><small>يومًا على الافتتاح</small></div>
-                    <div class="gl-hms">
-                        <div><b class="gl-n hero-countdown-num hero-countdown-hours">--</b><small>ساعات</small></div><i aria-hidden="true">:</i>
-                        <div><b class="gl-n hero-countdown-num hero-countdown-minutes">--</b><small>دقائق</small></div><i aria-hidden="true">:</i>
-                        <div><b class="gl-n hero-countdown-num hero-countdown-seconds">--</b><small>ثوانٍ</small></div>
-                    </div>
-                </div>
             </div>
         </div>
     </div>

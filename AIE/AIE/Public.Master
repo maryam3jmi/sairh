@@ -229,7 +229,7 @@
         <!-- Live Dashboard & Scroll Reveal Scripts -->
         <script src="<%= ResolveUrl("~/Scripts/dashboard.js") %>"></script>
         <script src="<%= ResolveUrl("~/Scripts/scroll-reveal.js?v=20261005_scroll_all_v7") %>"></script>
-        <script src="<%= ResolveUrl("~/Scripts/hero-slider.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Scripts/hero-slider.js?v=20261221") %>"></script>
 
         <!-- SAIRH AI Chatbot Interactive Floating Action Button & Window -->
         <div id="sairh-chat-fab-container" class="sairh-chat-fab-wrap">

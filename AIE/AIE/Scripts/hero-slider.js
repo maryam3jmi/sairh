@@ -26,8 +26,10 @@
             }
         }
 
+        var tiles = document.querySelector('.gl-tiles'), note = document.querySelector('.gl-liveNote'), cap = document.querySelector('.gl-clockCap');
         function tick() {
             var left = Math.max(0, SUMMIT_TARGET_UTC - Date.now());
+            if (note && tiles) { var live = left === 0; note.hidden = !live; tiles.hidden = live; if (cap) { cap.hidden = live; } }
             put(d, pad(Math.floor(left / 86400000)));
             put(h, pad(Math.floor(left % 86400000 / 3600000)));
             put(m, pad(Math.floor(left % 3600000 / 60000)));

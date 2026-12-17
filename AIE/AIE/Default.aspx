@@ -1,8 +1,8 @@
 <%@ Page Title="Saudi AI Summit in Radiology and Health Innovation" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261220") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/phone-demo.css?v=20261220") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261222") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/phone-demo.css?v=20261221") %>" rel="stylesheet" type="text/css" />
     <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261220") %>" defer></script>
     <script src="<%= ResolveUrl("~/Content/js/phone-demo.js?v=20261220") %>" defer></script>
     <link href="<%= ResolveUrl("~/Content/css/hub.css?v=20261221") %>" rel="stylesheet" type="text/css" />
@@ -25,6 +25,16 @@
                 <div class="gl-cta">
                     <a href="#qr-section" class="gl-app"><i class="bi bi-phone" aria-hidden="true"></i><span><b>Get the app</b><small>Your pass, program and exhibition stamps</small></span></a>
                     <a href="Ceremony" class="gl-link">Program &amp; Tracks</a>
+                </div>
+                <div class="gl-clock" role="timer" aria-label="Countdown to Summit Opening">
+                    <p class="gl-clockCap">Countdown to the summit</p>
+                    <div class="gl-tiles">
+                        <div class="gl-t gl-days"><b class="gl-n hero-countdown-num hero-countdown-days">--</b><small>Days</small></div>
+                        <div class="gl-t"><b class="gl-n hero-countdown-num hero-countdown-hours">--</b><small>Hours</small></div>
+                        <div class="gl-t"><b class="gl-n hero-countdown-num hero-countdown-minutes">--</b><small>Minutes</small></div>
+                        <div class="gl-t"><b class="gl-n hero-countdown-num hero-countdown-seconds">--</b><small>Seconds</small></div>
+                    </div>
+                    <p class="gl-liveNote" hidden>The summit is live now</p>
                 </div>
             </div>
             <div class="gl-phone pd" id="pd" data-lang="en" data-base="<%= ResolveUrl("~/Content/images/phone/") %>" role="group" aria-label="Try the SAIRH app: tap the bottom bar">
@@ -56,14 +66,6 @@
                     <li><a href="Ceremony#tracks-overview" data-light="b"><small>Track B</small><b>Advanced Clinical Radiology</b></a></li>
                     <li><a href="Ceremony#tracks-overview" data-light="c"><small>Track C</small><b>Education, Quality, Research &amp; Innovation</b></a></li>
                 </ul>
-                <div class="gl-clock" role="timer" aria-label="Countdown to Summit Opening">
-                    <div class="gl-days"><b class="gl-n hero-countdown-num hero-countdown-days">--</b><small>days to opening</small></div>
-                    <div class="gl-hms">
-                        <div><b class="gl-n hero-countdown-num hero-countdown-hours">--</b><small>Hours</small></div><i aria-hidden="true">:</i>
-                        <div><b class="gl-n hero-countdown-num hero-countdown-minutes">--</b><small>Minutes</small></div><i aria-hidden="true">:</i>
-                        <div><b class="gl-n hero-countdown-num hero-countdown-seconds">--</b><small>Seconds</small></div>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
