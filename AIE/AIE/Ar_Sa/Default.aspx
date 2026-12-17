@@ -7,6 +7,8 @@
     <script src="<%= ResolveUrl("~/Content/js/phone-demo.js?v=20261220") %>" defer></script>
     <link href="<%= ResolveUrl("~/Content/css/hub.css?v=20261221") %>" rel="stylesheet" type="text/css" />
     <script src="<%= ResolveUrl("~/Content/js/hub.js?v=20261221") %>" defer></script>
+    <link href="<%= ResolveUrl("~/Content/css/home-sections.css?v=20261221") %>" rel="stylesheet" type="text/css" />
+    <script src="<%= ResolveUrl("~/Content/js/home-sections.js?v=20261221") %>" defer></script>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -110,162 +112,82 @@
         </div>
     </section>
 
-    <!-- الأهداف والمواءمة مع رؤية السعودية 2030 (Vision 2030 5-Pillar Matrix) -->
-    <section aria-label="Strategic Goals" class="py-5">
+    <!-- Aims and alignment with Vision 2030: a rail that fills as you read (Content/css/home-sections.css, home-sections.js) -->
+    <section class="hx vx" aria-labelledby="aimsTitle">
         <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="text-white font-weight-bold display-5 mb-3">
-                    الأهداف والمواءمة مع رؤية السعودية 2030
-                </h2>
-                <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #38bdf8, #2563eb); margin: 0 auto; border-radius: 2px;"></div>
+            <div class="vx-grid">
+                <div class="vx-intro">
+                    <div class="hx-head">
+                        <h2 class="hx-h" id="aimsTitle">الأهداف والمواءمة مع رؤية السعودية 2030</h2>
+                        <p class="hx-lead">خمسة أهداف توجّه القمة، من التصوير التشخيصي بالذكاء الاصطناعي إلى كوادر وطنية مستعدة للمستقبل.</p>
+                    </div>
+                </div>
+                <ol class="vx-rail">
+                    <li class="vx-item">
+                        <span class="vx-node" aria-hidden="true"><i class="bi bi-heart-pulse"></i></span>
+                        <div class="vx-body"><div class="vx-t" role="heading" aria-level="3">التصوير التشخيصي بالذكاء الاصطناعي</div><p class="vx-p">تعزيز الابتكار في الرعاية الصحية من خلال التصوير التشخيصي المدعوم بالذكاء الاصطناعي.</p></div>
+                    </li>
+                    <li class="vx-item">
+                        <span class="vx-node" aria-hidden="true"><i class="bi bi-gear"></i></span>
+                        <div class="vx-body"><div class="vx-t" role="heading" aria-level="3">التحول الرقمي لأقسام الأشعة</div><p class="vx-p">دعم التحول الرقمي الوطني في سير عمل أقسام الأشعة.</p></div>
+                    </li>
+                    <li class="vx-item">
+                        <span class="vx-node" aria-hidden="true"><i class="bi bi-globe"></i></span>
+                        <div class="vx-body"><div class="vx-t" role="heading" aria-level="3">التعاون العالمي الرائد</div><p class="vx-p">توطيد التعاون العالمي مع المؤسسات الرائدة في مجالي الأشعة والذكاء الاصطناعي.</p></div>
+                    </li>
+                    <li class="vx-item">
+                        <span class="vx-node" aria-hidden="true"><i class="bi bi-radioactive"></i></span>
+                        <div class="vx-body"><div class="vx-t" role="heading" aria-level="3">البحث والابتكار الصحي</div><p class="vx-p">دفع عجلة البحث والابتكار وتطوير الذكاء الاصطناعي في قطاع الرعاية الصحية.</p></div>
+                    </li>
+                    <li class="vx-item">
+                        <span class="vx-node" aria-hidden="true"><i class="bi bi-people"></i></span>
+                        <div class="vx-body"><div class="vx-t" role="heading" aria-level="3">بناء الكوادر الوطنية</div><p class="vx-p">بناء كوادر مؤهلة ومستعدة للمستقبل تضم أطباء أشعة، وفنيين، وعلماء بيانات.</p></div>
+                    </li>
+                </ol>
             </div>
+        </div>
+    </section>
 
-            <div class="vision-pillar-grid">
-                <!-- الركيزة 01 -->
-                <div class="vision-pillar-card">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <span class="pillar-number">الركيزة 01</span>
-                        <div class="pillar-icon-box mb-0"><i class="bi bi-heart-pulse"></i></div>
+    <!-- Get the app (the Get the app buttons scroll here) -->
+    <section id="qr-section" class="hx dx" aria-labelledby="getAppTitle">
+        <div class="container">
+            <div class="dx-panel">
+                <div class="dx-copy">
+                    <div class="hx-head">
+                        <h2 class="hx-h" id="getAppTitle">حمّل تطبيق SAIRH</h2>
+                        <p class="hx-lead">بطاقتك والبرنامج وخريطة المعرض وجواز البحث، في تطبيق واحد.</p>
                     </div>
-                    <h3 class="pillar-title">التصوير التشخيصي بالذكاء الاصطناعي</h3>
-                    <p class="pillar-text">
-                        تعزيز الابتكار في الرعاية الصحية من خلال التصوير التشخيصي المدعوم بالذكاء الاصطناعي.
-                    </p>
+                    <div class="dx-actions">
+                        <a class="dx-btn" href="https://apps.apple.com/us/app/annual-innovation-event/id6475714056" target="_blank" rel="noopener noreferrer"><i class="bi bi-apple" aria-hidden="true"></i><span>متجر آبل App Store</span></a>
+                        <a class="dx-btn" href="https://play.google.com/store/apps/details?id=sa.edu.iau.annualinnovationevent" target="_blank" rel="noopener noreferrer"><i class="bi bi-google-play" aria-hidden="true"></i><span>متجر جوجل Google Play</span></a>
+                    </div>
                 </div>
-
-                <!-- الركيزة 02 -->
-                <div class="vision-pillar-card">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <span class="pillar-number">الركيزة 02</span>
-                        <div class="pillar-icon-box mb-0"><i class="bi bi-gear"></i></div>
-                    </div>
-                    <h3 class="pillar-title">التحول الرقمي لأقسام الأشعة</h3>
-                    <p class="pillar-text">
-                        دعم التحول الرقمي الوطني في سير عمل أقسام الأشعة.
-                    </p>
-                </div>
-
-                <!-- الركيزة 03 -->
-                <div class="vision-pillar-card">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <span class="pillar-number">الركيزة 03</span>
-                        <div class="pillar-icon-box mb-0"><i class="bi bi-globe"></i></div>
-                    </div>
-                    <h3 class="pillar-title">التعاون العالمي الرائد</h3>
-                    <p class="pillar-text">
-                        توطيد التعاون العالمي مع المؤسسات الرائدة في مجالي الأشعة والذكاء الاصطناعي.
-                    </p>
-                </div>
-
-                <!-- الركيزة 04 -->
-                <div class="vision-pillar-card">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <span class="pillar-number">الركيزة 04</span>
-                        <div class="pillar-icon-box mb-0"><i class="bi bi-radioactive"></i></div>
-                    </div>
-                    <h3 class="pillar-title">البحث والابتكار الصحي</h3>
-                    <p class="pillar-text">
-                        دفع عجلة البحث والابتكار وتطوير الذكاء الاصطناعي في قطاع الرعاية الصحية.
-                    </p>
-                </div>
-
-                <!-- الركيزة 05 -->
-                <div class="vision-pillar-card">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <span class="pillar-number">الركيزة 05</span>
-                        <div class="pillar-icon-box mb-0"><i class="bi bi-people"></i></div>
-                    </div>
-                    <h3 class="pillar-title">بناء الكوادر الوطنية</h3>
-                    <p class="pillar-text">
-                        بناء كوادر مؤهلة ومستعدة للمستقبل تضم أطباء أشعة، وفنيين، وعلماء بيانات.
-                    </p>
+                <div class="dx-phones">
+                    <div class="dx-ph one"><img src="<%= ResolveUrl("~/Content/images/phone/ar-pass.webp") %>" alt="شاشة البطاقة في تطبيق SAIRH" width="585" height="1266" loading="lazy" decoding="async" /></div>
+                    <div class="dx-ph two"><img src="<%= ResolveUrl("~/Content/images/phone/ar-program.webp") %>" alt="شاشة البرنامج في تطبيق SAIRH" width="585" height="1266" loading="lazy" decoding="async" /></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- رمز الإستجابة السريعة للمشاركة في القمة -->
-    <section id="qr-section" aria-label="QR Code" class="py-5">
+    <!-- Venue -->
+    <section class="hx vn" aria-labelledby="venueTitle">
         <div class="container">
-            <div class="text-center mb-4">
-                <h2 class="text-white font-weight-bold display-5 mb-3">
-                    رمز الإستجابة السريعة للمشاركة في القمة
-                </h2>
-                <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #38bdf8, #2563eb); margin: 0 auto; border-radius: 2px;"></div>
-            </div>
-
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="qr-pass-container text-center">
-                        <div class="qr-box-inner">
-                            <svg viewBox="0 0 100 100" fill="#040816">
-                                <rect x="5" y="5" width="25" height="25" fill="#040816" />
-                                <rect x="9" y="9" width="17" height="17" fill="#ffffff" />
-                                <rect x="13" y="13" width="9" height="9" fill="#040816" />
-                                <rect x="70" y="5" width="25" height="25" fill="#040816" />
-                                <rect x="74" y="9" width="17" height="17" fill="#ffffff" />
-                                <rect x="78" y="13" width="9" height="9" fill="#040816" />
-                                <rect x="5" y="70" width="25" height="25" fill="#040816" />
-                                <rect x="9" y="74" width="17" height="17" fill="#ffffff" />
-                                <rect x="13" y="78" width="9" height="9" fill="#040816" />
-                                <rect x="35" y="10" width="8" height="8" fill="#040816" />
-                                <rect x="48" y="10" width="14" height="8" fill="#040816" />
-                                <rect x="35" y="25" width="14" height="8" fill="#040816" />
-                                <rect x="10" y="35" width="8" height="14" fill="#040816" />
-                                <rect x="25" y="40" width="14" height="14" fill="#040816" />
-                                <rect x="45" y="35" width="12" height="12" fill="#040816" />
-                                <rect x="65" y="35" width="10" height="8" fill="#040816" />
-                                <rect x="82" y="35" width="8" height="14" fill="#040816" />
-                                <rect x="35" y="55" width="18" height="8" fill="#040816" />
-                                <rect x="60" y="50" width="15" height="15" fill="#040816" />
-                                <rect x="80" y="55" width="10" height="10" fill="#040816" />
-                                <rect x="35" y="70" width="10" height="20" fill="#040816" />
-                                <rect x="52" y="72" width="18" height="10" fill="#040816" />
-                                <rect x="75" y="75" width="15" height="15" fill="#040816" />
-                            </svg>
-                        </div>
-                        <h4 class="text-white font-weight-bold mb-2">امسح الرمز للمشاركة وتنزيل تطبيق SAIRH</h4>
-                        <p class="text-secondary mb-4 mx-auto" style="max-width: 540px; font-size: 1.05rem; line-height: 1.7;">
-                            قم بتنزيل تطبيق الفعالية الرسمي للاطلاع على جدول الجلسات، وتصاريح الحضور، والمشاركة التفاعلية في كافة مسارات القمة.
-                        </p>
-                        <div class="d-flex justify-content-center gap-3 flex-wrap">
-                            <a href="https://apps.apple.com/us/app/annual-innovation-event/id6475714056" target="_blank" class="btn btn-outline-info rounded-pill px-4 py-2">
-                                <i class="bi bi-apple ml-1"></i> متجر آبل App Store
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=sa.edu.iau.annualinnovationevent" target="_blank" class="btn btn-outline-info rounded-pill px-4 py-2">
-                                <i class="bi bi-google-play ml-1"></i> متجر جوجل Google Play
-                            </a>
-                        </div>
+            <div class="vn-panel">
+                <div class="vn-text">
+                    <div class="hx-head"><h2 class="hx-h" id="venueTitle">موقع الفعالية</h2></div>
+                    <p class="vn-when"><i class="bi bi-calendar3" aria-hidden="true"></i><span>28 – 29 مارس 2027</span></p>
+                    <div class="vn-name">فندق ومساكن جراند حياة الخبر</div>
+                    <p class="vn-addr"><i class="bi bi-geo-alt" aria-hidden="true"></i><span>حي العليا، الخبر، المنطقة الشرقية، المملكة العربية السعودية</span></p>
+                    <div class="vn-actions">
+                        <a class="vn-btn main" href="https://www.google.com/maps/search/?api=1&amp;query=Grand%20Hyatt%20Al%20Khobar%20Hotel%20and%20Residences&amp;query_place_id=ChIJKS1tEufnST4Reeh6nV9_cOo" target="_blank" rel="noopener noreferrer"><i class="bi bi-map" aria-hidden="true"></i><span>فتح في خرائط جوجل</span></a>
+                        <a class="vn-btn" href="https://maps.apple.com/?q=Grand+Hyatt+Al+Khobar+Hotel+and+Residences" target="_blank" rel="noopener noreferrer"><i class="bi bi-compass" aria-hidden="true"></i><span>فتح في خرائط آبل</span></a>
+                        <a class="vn-btn" href="https://www.hyatt.com/ar-AE/hotel/saudi-arabia/grand-hyatt-al-khobar/dmmgh" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>موقع الفندق</span></a>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- موقع الفعالية -->
-    <section aria-label="موقع الفعالية" class="py-5 mb-4">
-        <div class="container">
-            <div class="text-center mb-4">
-                <h2 class="text-white font-weight-bold display-5 mb-3">
-                    موقع الفعالية
-                </h2>
-                <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #38bdf8, #2563eb); margin: 0 auto; border-radius: 2px;"></div>
-            </div>
-
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="venue-showcase-card">
-                        <img src="<%= ResolveUrl("~/Content/images/Home-Image/Grand Hyatt Alkhobar logo.svg") %>"
-                             class="d-block img-fluid mx-auto mb-4"
-                             alt="جراند حياة الخبر">
-                        <h3 class="text-white font-weight-bold mb-2">فندق ومساكن جراند حياة الخبر</h3>
-                        <p class="text-secondary mb-4" style="font-size: 1.15rem;">
-                            حي العليا، الخبر، المنطقة الشرقية، المملكة العربية السعودية
-                        </p>
-                        <a href="https://www.hyatt.com/ar-AE/hotel/saudi-arabia/grand-hyatt-al-khobar/dmmgh" target="_blank" class="btn btn-outline-info rounded-pill px-4 py-2">
-                            <i class="bi bi-box-arrow-up-right ml-1"></i> زيارة موقع الفندق
-                        </a>
-                    </div>
+                <div class="vn-stage">
+                    <span class="vn-ring" aria-hidden="true"></span><span class="vn-ring" aria-hidden="true"></span><span class="vn-ring" aria-hidden="true"></span>
+                    <div class="vn-plate"><img src="<%= ResolveUrl("~/Content/images/Home-Image/Grand Hyatt Alkhobar logo.svg") %>" alt="جراند حياة الخبر" width="1000" height="563" loading="lazy" decoding="async" /></div>
                 </div>
             </div>
         </div>
