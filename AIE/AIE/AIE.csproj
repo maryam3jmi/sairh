@@ -1125,6 +1125,7 @@
     <Content Include="Content\css\home-sections.css" />
     <Content Include="Content\js\phone-demo.js" />
     <Content Include="Content\js\hub.js" />
+    <Content Include="Content\js\program-agenda.js" />
     <Content Include="Content\js\home-sections.js" />
     <Content Include="Content\images\phone\app-icon.svg" />
     <Content Include="Content\images\phone\en-home.webp" />

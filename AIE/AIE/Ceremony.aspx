@@ -103,7 +103,7 @@
     </section>
 
     <!-- Interactive Schedule Section -->
-    <section class="py-5" id="program-schedule" aria-label="Interactive Scientific Agenda">
+    <section class="py-5" id="program-schedule" data-src="<%= ResolveUrl("~/Content/data/agenda.json?v=20261221") %>" aria-label="Interactive Scientific Agenda">
         <div class="container program-container">
             <div class="text-center mb-4">
                 <h2 class="text-white font-weight-bold display-5 mb-2">2-Day Scientific Agenda</h2>
@@ -113,10 +113,10 @@
             <!-- Day Selection Tabs -->
             <div class="agenda-day-tabs">
                 <button type="button" class="agenda-day-btn active" onclick="selectDay('day1', this)">
-                    <i class="bi bi-calendar2-check mr-1"></i> Day 1 (12 Dec) – AI, Clinical Excellence &amp; Innovation
+                    <i class="bi bi-calendar2-check mr-1"></i> Day 1 (28 March) – Scientific and Innovation Day
                 </button>
                 <button type="button" class="agenda-day-btn" onclick="selectDay('day2', this)">
-                    <i class="bi bi-calendar2-check mr-1"></i> Day 2 (13 Dec) – Advancing Radiology &amp; AI Systems
+                    <i class="bi bi-calendar2-check mr-1"></i> Day 2 (29 March) – Official Opening Day
                 </button>
             </div>
 
@@ -130,186 +130,17 @@
 
             <!-- DAY 1 CONTENT -->
             <div id="day1-panel" class="day-panel active">
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 07:00–09:30</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-person-badge mr-2 text-info"></i> Registration &amp; Opening Ceremony</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">Track A</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 09:00–10:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-heart-pulse mr-2 text-primary"></i> Advanced Neuro MRI (fMRI &amp; DTI)</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">Track B</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 09:00–10:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-shield-check mr-2 text-success"></i> Pediatric Imaging Safety</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">Track B</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 09:00–10:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-people mr-2 text-info"></i> Radiology Workforce Training in the AI Era</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">Track C</span></div>
-                </div>
-
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 09:30–10:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-stars mr-2 text-info"></i> Future of AI in Radiology</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">Track A</span></div>
-                </div>
-
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 10:00–11:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-gear mr-2 text-info"></i> Generative AI for Imaging Workflow</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">Track A</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 10:00–11:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-truck mr-2 text-danger"></i> Trauma CT Optimization</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">Track B</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 10:00–11:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-activity mr-2 text-primary"></i> Advanced Spine &amp; Shoulder MRI</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">Track B</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 10:00–11:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-check-circle mr-2 text-success"></i> Quality Indicators &amp; Global Benchmarking</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">Track C</span></div>
-                </div>
-
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 13:00–14:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-globe mr-2 text-info"></i> National AI Healthcare Framework</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">Track A</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 13:00–14:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-broadcast mr-2 text-primary"></i> Emergency Ultrasound Updates</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">Track B</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 13:00–14:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-journal-text mr-2 text-warning"></i> Publishing in High-Impact Journals</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">Track C</span></div>
-                </div>
-
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 14:00–15:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-scale mr-2 text-warning"></i> AI Ethics &amp; Regulations</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">Track A</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 14:00–15:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-gender-female mr-2 text-danger"></i> Digital Mammography &amp; AI Screening</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">Track B</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 14:00–15:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-lightbulb mr-2 text-warning"></i> Innovation in Radiology – Ideation Lab</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">Track C</span></div>
-                </div>
+                <p class="text-center">…</p>
             </div>
 
             <!-- DAY 2 CONTENT -->
             <div id="day2-panel" class="day-panel">
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 09:00–10:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-server mr-2 text-info"></i> RadBix Infrastructure &amp; Digital Twin</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">Track A</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 09:00–10:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-heart mr-2 text-danger"></i> Cardiac MRI – AI-Assisted Techniques</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">Track B</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 09:00–10:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-graph-up mr-2 text-info"></i> Predictive Analytics in Radiology</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">Track C</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 09:00–10:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-display mr-2 text-warning"></i> Simulation-Based Radiology Training</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">Track C</span></div>
-                </div>
-
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 10:00–11:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-arrow-repeat mr-2 text-info"></i> AI Workflow Automation in Radiology</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">Track A</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 10:00–11:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-lightning-charge mr-2 text-primary"></i> Dual-Energy CT: 2026 Advances</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">Track B</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 10:00–11:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-shield-check mr-2 text-success"></i> AI Quality Assurance Frameworks</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">Track C</span></div>
-                </div>
-
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 13:00–14:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-lock mr-2 text-danger"></i> Cybersecurity in Medical Imaging</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">Track A</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 13:00–14:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-bandaid mr-2 text-primary"></i> IVR Trauma Innovations</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">Track B</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 13:00–14:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-pencil-square mr-2 text-warning"></i> Grant Writing for Imaging Research</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">Track C</span></div>
-                </div>
-
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 14:00–15:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-sliders mr-2 text-info"></i> AI Protocols for MRI/CT</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">Track A</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 14:00–15:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-exclamation-triangle mr-2 text-warning"></i> NM Contamination Control &amp; Safety</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">Track B</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 14:00–15:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-radioactive mr-2 text-success"></i> Innovation &amp; Emerging Research</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">Track C</span></div>
-                </div>
-
-                <div class="session-item track-main">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 15:00–16:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-trophy mr-2 text-warning"></i> Closing Ceremony &amp; Strategic Partnership Signing</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-main-badge">Main Hall</span></div>
-                </div>
+                <p class="text-center">…</p>
             </div>
         </div>
     </section>
 
+    <script src="<%= ResolveUrl("~/Content/js/program-agenda.js?v=20261222") %>" defer></script>
     <!-- Client-side Interactive Filter Script -->
     <script>
         function selectDay(dayId, btn) {

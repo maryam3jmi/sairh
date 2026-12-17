@@ -112,7 +112,7 @@
     </section>
 
     <!-- Interactive Schedule Section -->
-    <section class="py-5" id="program-schedule" aria-label="الأجندة التفاعلية">
+    <section class="py-5" id="program-schedule" data-src="<%= ResolveUrl("~/Content/data/agenda.json?v=20261221") %>" aria-label="الأجندة التفاعلية">
         <div class="container program-container">
             <div class="text-center mb-4">
                 <h2 class="text-white font-weight-bold display-5 mb-2">الجدول العلمي على مدار يومين</h2>
@@ -139,186 +139,17 @@
 
             <!-- DAY 1 CONTENT -->
             <div id="day1-panel" class="day-panel active">
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 07:00–09:30</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-person-badge ml-2 text-info"></i> التسجيل والحفل الافتتاحي</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">المسار A</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 09:00–10:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-heart-pulse ml-2 text-primary"></i> التصوير العصبي المتقدم بالرنين المغناطيسي (fMRI وDTI)</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">المسار B</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 09:00–10:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-shield-check ml-2 text-success"></i> سلامة التصوير الطبي للأطفال</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">المسار B</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 09:00–10:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-people ml-2 text-info"></i> تدريب الكوادر العاملة في مجال الأشعة في عصر الذكاء الاصطناعي</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">المسار C</span></div>
-                </div>
-
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 09:30–10:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-stars ml-2 text-info"></i> مستقبل الذكاء الاصطناعي في الأشعة</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">المسار A</span></div>
-                </div>
-
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 10:00–11:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-gear ml-2 text-info"></i> الذكاء الاصطناعي التوليدي لسير عمل التصوير الطبي</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">المسار A</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 10:00–11:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-truck ml-2 text-danger"></i> تحسين التصوير المقطعي المحوسب لحالات الإصابات</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">المسار B</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 10:00–11:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-activity ml-2 text-primary"></i> التصوير بالرنين المغناطيسي المتقدم للعمود الفقري والكتف</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">المسار B</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 10:00–11:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-check-circle ml-2 text-success"></i> مؤشرات الجودة والمعايير العالمية</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">المسار C</span></div>
-                </div>
-
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 13:00–14:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-globe ml-2 text-info"></i> إطار عمل الذكاء الاصطناعي الصحي الوطني</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">المسار A</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 13:00–14:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-broadcast ml-2 text-primary"></i> تحديثات الموجات فوق الصوتية لحالات الطوارئ</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">المسار B</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 13:00–14:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-journal-text ml-2 text-warning"></i> النشر في المجلات ذات التأثير العالي</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">المسار C</span></div>
-                </div>
-
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 14:00–15:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-scale ml-2 text-warning"></i> أخلاقيات ولوائح الذكاء الاصطناعي</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">المسار A</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 14:00–15:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-gender-female ml-2 text-danger"></i> تصوير الثدي الشعاعي الرقمي والفحص بالذكاء الاصطناعي</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">المسار B</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 14:00–15:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-lightbulb ml-2 text-warning"></i> الابتكار في الأشعة – مختبر توليد الأفكار</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">المسار C</span></div>
-                </div>
+                <p class="text-center">…</p>
             </div>
 
             <!-- DAY 2 CONTENT -->
             <div id="day2-panel" class="day-panel">
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 09:00–10:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-server ml-2 text-info"></i> بنية RadBix التحتية والتوأم الرقمي</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">المسار A</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 09:00–10:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-heart ml-2 text-danger"></i> الرنين المغناطيسي للقلب – تقنيات مدعومة بالذكاء الاصطناعي</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">المسار B</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 09:00–10:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-graph-up ml-2 text-info"></i> التحليلات التنبؤية في الأشعة</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">المسار C</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 09:00–10:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-display ml-2 text-warning"></i> التدريب على الأشعة القائم على المحاكاة</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">المسار C</span></div>
-                </div>
-
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 10:00–11:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-arrow-repeat ml-2 text-info"></i> أتمتة سير العمل بالذكاء الاصطناعي في الأشعة</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">المسار A</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 10:00–11:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-lightning-charge ml-2 text-primary"></i> التصوير المقطعي المحوسب مزدوج الطاقة: تطورات 2026</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">المسار B</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 10:00–11:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-shield-check ml-2 text-success"></i> أطر عمل ضمان الجودة للذكاء الاصطناعي</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">المسار C</span></div>
-                </div>
-
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 13:00–14:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-lock ml-2 text-danger"></i> الأمن السيبراني في التصوير الطبي</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">المسار A</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 13:00–14:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-bandaid ml-2 text-primary"></i> ابتكارات الأشعة التداخلية لحالات الطوارئ</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">المسار B</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 13:00–14:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-pencil-square ml-2 text-warning"></i> كتابة المقترحات للحصول على منح أبحاث التصوير</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">المسار C</span></div>
-                </div>
-
-                <div class="session-item track-a">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 14:00–15:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-sliders ml-2 text-info"></i> بروتوكولات الذكاء الاصطناعي للتصوير المقطعي والرنين</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-a-badge">المسار A</span></div>
-                </div>
-
-                <div class="session-item track-b">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 14:00–15:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-exclamation-triangle ml-2 text-warning"></i> مكافحة التلوث والسلامة في الطب النووي</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-b-badge">المسار B</span></div>
-                </div>
-
-                <div class="session-item track-c">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 14:00–15:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-radioactive ml-2 text-success"></i> الابتكار والأبحاث الناشئة</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-c-badge">المسار C</span></div>
-                </div>
-
-                <div class="session-item track-main">
-                    <div class="session-time-col"><i class="bi bi-clock"></i> 15:00–16:00</div>
-                    <div class="session-main-col"><h3 class="session-title-text"><i class="bi bi-trophy ml-2 text-warning"></i> الحفل الختامي وتوقيع الشراكات الاستراتيجية</h3></div>
-                    <div class="session-track-col"><span class="track-badge track-main-badge">القاعة الرئيسية</span></div>
-                </div>
+                <p class="text-center">…</p>
             </div>
         </div>
     </section>
 
+    <script src="<%= ResolveUrl("~/Content/js/program-agenda.js?v=20261222") %>" defer></script>
     <!-- Client-side Interactive Filter Script -->
     <script>
         function selectDay(dayId, btn) {
