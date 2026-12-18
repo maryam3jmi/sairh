@@ -23,9 +23,14 @@ const to24 = (t) => {
 }
 const mins = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3))
 
+// titles the organisers have not settled ("confirm" = a proposed title, "tba" = no title yet): program-draft-2.json carries the flag
+const draftPath = path.join(root, "Content", "data", "program-draft-2.json")
+const flagOf = new Map()
+if (existsSync(draftPath)) for (const s of JSON.parse(readFileSync(draftPath, "utf8")).sessions) if (s.confirm) flagOf.set(s.speakerId, s.confirm)
 const hallOf = { "track-a": 1, "track-b": 2, "track-c": 3 }
 const sessions = rows.filter((r) => r.LectureTitleEn).map((r) => ({
   id: "s" + r.SessionID,
+  ...(flagOf.has(r.SpeakerID) ? { confirm: flagOf.get(r.SpeakerID) } : {}),
   day: Number(r.DayNumber),
   hall: hallOf[r.Track] || Number(/\d+/.exec(r.RoomEn || "")?.[0]),
   track: String(r.Track || "").replace("track-", "").toUpperCase(),

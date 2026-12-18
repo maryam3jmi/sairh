@@ -12,7 +12,7 @@
     day: ar ? ['اليوم الأول', 'اليوم الثاني'] : ['Day 1', 'Day 2'],
     months: ar ? 'مارس' : 'March', failed: ar ? 'تعذّر تحميل البرنامج. حدّث الصفحة وحاول مرة أخرى.' : 'The program could not be loaded. Refresh the page and try again.'
   };
-  var ICON = { registration: 'person-badge', tracks: 'grid-3x3-gap', break: 'cup-hot', networking: 'people', tour: 'compass', ceremony: 'trophy', closing: 'trophy' };
+  var ICON = { registration: 'person-badge', tracks: 'grid-3x3-gap', break: 'cup-hot', networking: 'people', tour: 'compass', ceremony: 'trophy', closing: 'trophy', showcase: 'display' };
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function icon(name) { var i = el('i', 'bi bi-' + name + ' mr-2 text-info'); i.setAttribute('aria-hidden', 'true'); return i; }
   function item(cls, id, start, end, title, sub, badgeCls, badge, ic) {

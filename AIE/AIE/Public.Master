@@ -24,7 +24,7 @@
     <link href="<%= ResolveUrl("~/Content/css/style.css") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/live-dashboard.css") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/liquid-glass-theme.css?v=20261005_scroll_all_v7") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20261222") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20261228") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/sairh-light.css?v=20261222") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/pages.css?v=20261224") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/images/favicon-192.png") %>" rel="icon" type="image/png" />

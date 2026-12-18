@@ -148,5 +148,12 @@
     if (ph) new IntersectionObserver(function (en) { atPh = en[en.length - 1].isIntersecting; upd(); }, { threshold: 0.25 }).observe(ph);
     new IntersectionObserver(function (en) { var e0 = en[en.length - 1]; btnGone = !e0.isIntersecting && e0.boundingClientRect.top < 0; upd(); }).observe(btn);
     if (dl) new IntersectionObserver(function (en) { atDl = en[en.length - 1].isIntersecting; upd(); }).observe(dl);
+    /* it steps away while the page is scrolled down (reading) and comes back on scroll up or when scrolling stops */
+    var lastY = window.pageYOffset, idle = 0;
+    window.addEventListener('scroll', function () {
+      var y = window.pageYOffset;
+      if (y > lastY + 8) bar.classList.add('down'); else if (y < lastY - 8) bar.classList.remove('down');
+      lastY = y; clearTimeout(idle); idle = setTimeout(function () { bar.classList.remove('down'); }, 900);
+    }, { passive: true });
   }
 })();

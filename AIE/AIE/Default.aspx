@@ -1,12 +1,12 @@
 <%@ Page Title="Saudi AI Summit in Radiology and Health Innovation" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261226") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261227") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/phone-demo.css?v=20261221") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261220") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261227") %>" defer></script>
     <script src="<%= ResolveUrl("~/Content/js/phone-demo.js?v=20261220") %>" defer></script>
-    <link href="<%= ResolveUrl("~/Content/css/hub.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/hub.js?v=20261222") %>" defer></script>
+    <link href="<%= ResolveUrl("~/Content/css/hub.css?v=20261229") %>" rel="stylesheet" type="text/css" />
+    <script src="<%= ResolveUrl("~/Content/js/hub.js?v=20261229") %>" defer></script>
     <link href="<%= ResolveUrl("~/Content/css/home-sections.css?v=20261222") %>" rel="stylesheet" type="text/css" />
     <script src="<%= ResolveUrl("~/Content/js/home-sections.js?v=20261221") %>" defer></script>
 </asp:Content>

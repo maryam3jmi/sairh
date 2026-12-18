@@ -40,8 +40,9 @@ html[dir="rtl"] #content .hub h2.hub-h { letter-spacing: 0 !important; line-heig
 .hub-block i { font-style: normal; font-size: .75rem; font-weight: 600; line-height: 1; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; color: var(--text-2); }
 .hub-block.narrow { overflow: visible; padding: 0; }
 .hub-block.narrow i { position: absolute; inset-inline-start: calc(100% + 8px); inset-block-start: 50%; translate: 0 -50%; overflow: visible; }
+.hub-block.narrow.bare i { display: none; }
 .hub-block.narrow.flip i { inset-inline-start: auto; inset-inline-end: calc(100% + 8px); }
-.hub-block.k-ceremony, .hub-block.k-closing { background: rgba(56, 189, 248, .16); border-color: rgba(56, 189, 248, .4); }
+.hub-block.k-ceremony, .hub-block.k-closing, .hub-block.k-showcase { background: rgba(56, 189, 248, .16); border-color: rgba(56, 189, 248, .4); }
 .hub-rows { display: grid; gap: 10px; }
 .hub-row { display: grid; grid-template-columns: var(--gut) minmax(0, 1fr); align-items: center; min-height: 30px; }
 .hub-rowName { position: sticky; inset-inline-start: 0; z-index: 2; justify-self: start; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; width: calc(var(--gut) - 12px); height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); background: color-mix(in srgb, var(--c) 18%, var(--bg)); color: var(--text); }
@@ -110,12 +111,17 @@ html[dir="rtl"] .hub-prog i { transform-origin: 100% 50%; }
 .hub-foot { margin: 22px 0 0; text-align: end; }
 .hub .hub-more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 5px; }
 
-/* a day with no talk times yet: the day as a timeline */
+/* the day in order: the day's blocks as a timeline, under the halls */
+.hub-plan { margin-block-start: 18px; }
+#content .hub h3.hub-planH { margin: 0 0 14px; font-size: 1.0625rem; font-weight: 800; line-height: 1.3; color: var(--text) !important; }
+#content .hub p.hub-tlNote { margin: 8px 0 0; font-size: .875rem; line-height: 1.5; color: var(--text-2) !important; }
+#content .hub small.hub-soon { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 22px; margin-block-start: 6px; padding: 0 10px; border-radius: 999px; border: 1px dashed var(--line); font-size: .75rem; font-weight: 600; line-height: 1.2; color: var(--text-2) !important; width: fit-content; }
 .hub-blocks { grid-column: 1 / -1; padding: clamp(18px, 2.6vw, 32px); border-radius: 22px; background: var(--glass); border: 1px solid var(--line); }
 .hub-tl { margin: 0; padding: 0; list-style: none; }
 .hub-tlItem { --c: var(--muted); display: grid; grid-template-columns: 5.5rem 22px minmax(0, 1fr); column-gap: 16px; padding-block-end: 14px; }
 .hub-tlItem:last-child { padding-block-end: 0; }
 .hub-tlItem.k-tour, .hub-tlItem.k-ceremony, .hub-tlItem.k-closing { --c: var(--cyan); }
+.hub-tlItem.k-showcase { --c: var(--summit-track-c); }
 .hub-tlTime { display: grid; justify-items: start; align-content: start; padding-block-start: 9px; line-height: 1.15; }
 .hub-tlTime b { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; direction: ltr; color: var(--text); }
 .hub-tlTime small { margin-block-start: 3px; font-size: .8125rem; font-variant-numeric: tabular-nums; direction: ltr; color: var(--muted); }

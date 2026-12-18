@@ -73,18 +73,22 @@ html[dir="rtl"] .gl-tracks a { border-radius: 10px 2px 2px 10px; }
   .gl-tiles { gap: 8px; } .gl-t { flex: 1 1 0; min-width: 0; padding: 12px 4px 10px; border-radius: 16px; } .gl-t.gl-days { flex: 1.25 1 0; min-width: 0; }
   .gl-tracks b { -webkit-line-clamp: 2; }
   .gl-cta { margin-top: 28px; }
-  .gl-sticky { display: block; position: fixed; z-index: 1040; left: 12px; right: 84px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateY(140%); transition: transform .25s ease; pointer-events: none; }
-  html[dir="rtl"] .gl-sticky { left: 84px; right: 12px; }
-  .gl-sticky.on { transform: none; pointer-events: auto; }
-  .gl-sticky a { width: 100%; justify-content: center; min-height: 56px; padding: 6px 18px; gap: 12px; }
-  .gl-sticky a > i { width: 40px; height: 40px; font-size: 19px; }
-  .gl-sticky b { font-size: 1.1rem; }
+  /* a compact pill at the start edge (the chat button takes the end edge); it steps away while the page is scrolled down */
+  .gl-sticky { display: block; position: fixed; z-index: 1040; left: 12px; right: auto; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateY(160%); transition: transform .22s ease; pointer-events: none; }
+  html[dir="rtl"] .gl-sticky { left: auto; right: 12px; }
+  .gl-sticky.on:not(.down) { transform: none; pointer-events: auto; }
+  .gl-sticky a { width: auto; justify-content: center; min-height: 44px; padding: 4px 16px 4px 5px; gap: 8px; box-shadow: 0 8px 24px -8px rgba(56,189,248,.55), inset 0 1px 0 rgba(255,255,255,.55); }
+  html[dir="rtl"] .gl-sticky a { padding: 4px 5px 4px 16px; }
+  .gl-sticky a > i { width: 34px; height: 34px; font-size: 17px; }
+  .gl-sticky b { font-size: .95rem; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gl-app::after { animation: none; display: none; }
   .gl-n.swap { animation: none; }
   .gl-sticky, .gl-app { transition: none; }
 }
+/* a phone held sideways has no height to spare */
+@media (max-height: 500px) { .gl-sticky { display: none; } }
 
 /* The site's global heading, countdown and Light rules are !important; the hero is navy in both themes, so it answers them here. */
 :is(#content, body) .gl-hero h1.gl-title { font-size: clamp(2.5rem, 5.7vw, 5.3rem) !important; line-height: 1.02 !important; letter-spacing: -.02em !important; color: #fff !important; margin: 0 !important; text-shadow: none !important; }
@@ -104,7 +108,7 @@ html[dir="rtl"] :is(#content, body) .gl-hero h1.gl-title { letter-spacing: 0 !im
 :is(#content, body) .gl-hero .gl-app > i { color: var(--sky); }
 .gl-sticky a, .gl-sticky a b { color: #031021 !important; }
 
-@media (max-width: 767px) { .sairh-footer { padding-bottom: 88px; } }
+@media (max-width: 767px) { .sairh-footer { padding-bottom: 72px; } }
 body:has(.gl-sticky.on) #back-to-top { opacity: 0 !important; pointer-events: none !important; }
 
 /* The hero is dark in both themes: its captions keep light text (Light theme's global slate text rules must not reach them). */

@@ -149,7 +149,7 @@
         </div>
     </section>
 
-    <script src="<%= ResolveUrl("~/Content/js/program-agenda.js?v=20261223") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/program-agenda.js?v=20261228") %>" defer></script>
     <!-- Client-side Interactive Filter Script -->
     <script>
         function selectDay(dayId, btn) {

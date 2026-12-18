@@ -759,3 +759,23 @@ body[dir="rtl"] #back-to-top.hide {
   .sairh-chat-fab-wrap.is-away { transform: translateY(calc(100% + 40px)); opacity: 0; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) { .sairh-chat-fab-wrap { transition: none; } }
+
+/* WEB-11 round 3: smaller floaters on a phone. The chat button is 46 px (it was 58) at the end edge, the back-to-top button is not
+   shown (the chat and the Get the app pill already share the bottom; the status-bar tap scrolls to the top). */
+@media (max-width: 576px) {
+  .sairh-chat-fab { width: 46px; height: 46px; }
+  .sairh-chat-fab-icon-wrap { width: 22px; height: 22px; }
+  .sairh-icon-chat { font-size: 20px; }
+  .sairh-icon-close { font-size: 18px; }
+  .sairh-chat-fab-badge { width: 14px; height: 14px; font-size: 8px; top: -3px; right: -3px; border-width: 1.5px; }
+  .sairh-chat-fab-wrap, html[dir="rtl"] .sairh-chat-fab-wrap { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .sairh-chat-fab-wrap { right: 12px; left: auto; }
+  html[dir="rtl"] .sairh-chat-fab-wrap { left: 12px; right: auto; }
+  #back-to-top, #back-to-top.show { display: none !important; }
+  .sairh-chat-window { bottom: 68px; height: calc(100vh - 90px); }
+}
+@media (max-height: 500px) and (max-width: 900px) {
+  .sairh-chat-fab { width: 40px; height: 40px; }
+  .sairh-chat-fab-wrap, html[dir="rtl"] .sairh-chat-fab-wrap { bottom: 8px; }
+  #back-to-top, #back-to-top.show { display: none !important; }
+}
