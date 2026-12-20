@@ -1,13 +1,13 @@
 <%@ Page Title="Saudi AI Summit in Radiology and Health Innovation" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261227") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261230") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/phone-demo.css?v=20261221") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261227") %>" defer></script>
-    <script src="<%= ResolveUrl("~/Content/js/phone-demo.js?v=20261220") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261230") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/phone-demo.js?v=20270101") %>" defer></script>
     <link href="<%= ResolveUrl("~/Content/css/hub.css?v=20261229") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/hub.js?v=20261229") %>" defer></script>
-    <link href="<%= ResolveUrl("~/Content/css/home-sections.css?v=20261222") %>" rel="stylesheet" type="text/css" />
+    <script src="<%= ResolveUrl("~/Content/js/hub.js?v=20261230") %>" defer></script>
+    <link href="<%= ResolveUrl("~/Content/css/home-sections.css?v=20270103") %>" rel="stylesheet" type="text/css" />
     <script src="<%= ResolveUrl("~/Content/js/home-sections.js?v=20261221") %>" defer></script>
 </asp:Content>
 
@@ -23,7 +23,7 @@
                     <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Grand Hyatt Alkhobar</span></li>
                 </ul>
                 <div class="gl-cta">
-                    <a href="#qr-section" class="gl-app"><i class="bi bi-phone" aria-hidden="true"></i><span><b>Get the app</b><small>Your pass, program and exhibition stamps</small></span></a>
+                    <a href="#qr-section" class="gl-app"><i class="bi bi-phone" aria-hidden="true"></i><span><b>The SAIRH app</b><small>Your pass, program and exhibition stamps</small></span></a>
                     <a href="Ceremony" class="gl-link">Program &amp; Tracks</a>
                 </div>
                 <div class="gl-clock" role="timer" aria-label="Countdown to Summit Opening">
@@ -69,7 +69,7 @@
             </div>
         </div>
     </div>
-    <div class="gl-sticky"><a href="#qr-section"><i class="bi bi-phone" aria-hidden="true"></i><b>Get the app</b></a></div>
+    <div class="gl-sticky"><a href="#qr-section"><i class="bi bi-phone" aria-hidden="true"></i><b>The SAIRH app</b></a></div>
 
     <!-- Royal vision (was slide 3 of the old hero slider) -->
     <section class="py-5" id="royal-vision" aria-label="Royal vision">
@@ -152,13 +152,10 @@
             <div class="dx-panel">
                 <div class="dx-copy">
                     <div class="hx-head">
-                        <h2 class="hx-h" id="getAppTitle">Get the SAIRH app</h2>
+                        <h2 class="hx-h" id="getAppTitle">The SAIRH app</h2>
                         <p class="hx-lead">Your pass, the program, the exhibition map and the Research Passport, in one app.</p>
                     </div>
-                    <div class="dx-actions">
-                        <a class="dx-btn" href="https://apps.apple.com/us/app/annual-innovation-event/id6475714056" target="_blank" rel="noopener noreferrer"><i class="bi bi-apple" aria-hidden="true"></i><span>Apple App Store</span></a>
-                        <a class="dx-btn" href="https://play.google.com/store/apps/details?id=sa.edu.iau.annualinnovationevent" target="_blank" rel="noopener noreferrer"><i class="bi bi-google-play" aria-hidden="true"></i><span>Google Play</span></a>
-                    </div>
+                    <p class="dx-soon"><i class="bi bi-phone" aria-hidden="true"></i> Coming soon to the App Store and Google Play</p>
                 </div>
                 <div class="dx-phones">
                     <div class="dx-ph one"><img src="<%= ResolveUrl("~/Content/images/phone/en-pass.webp") %>" alt="The Pass screen of the SAIRH app" width="585" height="1266" loading="lazy" decoding="async" /></div>

@@ -65,7 +65,7 @@
                             <div class="contact-channel-icon"><i class="bi bi-phone"></i></div>
                             <div>
                                 <div class="contact-channel-label">Official Apps</div>
-                                <div class="contact-channel-val">SAIRH-IAU (iOS &amp; Android)</div>
+                                <div class="contact-channel-val">Coming soon for iOS and Android</div>
                             </div>
                         </div>
                     </div>

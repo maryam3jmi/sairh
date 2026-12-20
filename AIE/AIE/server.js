@@ -362,7 +362,7 @@ function seedDefaultAccounts() {
     },
     {
       email: 'speaker@sairh.com',
-      fullName: 'Dr. Fahad Almsned PhD',
+      fullName: 'Dr. Test Speaker',
       mobile: '+966 50 999 8888',
       organization: 'King Fahad Specialist Hospital Dammam',
       jobTitle: 'Executive Director of Health Informatics',
@@ -1178,6 +1178,7 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
 
   rendered = rendered.replace(/<%=\s*ResolveUrl\(["']~?\/([^"']+)["']\)\s*%>/g, '/$1');
   rendered = rendered.replace(/<%=\s*ResolveUrl\(["']([^"']+)["']\)\s*%>/g, '/$1');
+  rendered = rendered.replace(/<%=\s*HttpUtility\.JavaScriptStringEncode\([^%]*\)\s*%>/g, ''); // no database here, so no database error
   rendered = rendered.replace(/<%=\s*DateTime\.Now\.Year\.ToString\(\)\s*%>/g, String(year));
   rendered = rendered.replace(/<%=\s*IsLoadedFromDatabase\s*\?\s*"true"\s*:\s*"false"\s*%>/g, 'false'); // the stand-in reads the JSON file, not the database
   rendered = rendered.replace(/<%=\s*DateTime\.Today\.ToString\([^)]*\)\s*%>/gi, todayIso);
@@ -1707,6 +1708,8 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
     }
   }
 
+  // anything the page leaves at visible="false" stays off screen, as ASP.NET leaves it out
+  rendered = rendered.replace(/<(div|p|span)\b([^>]*)\brunat=["']server["']([^>]*)\bvisible=["']false["']/gi, '<$1$2runat="server"$3hidden style="display:none"');
   return rendered;
 }
 

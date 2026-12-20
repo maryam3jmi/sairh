@@ -25,12 +25,12 @@
       hint: 'فتح شاشة التطبيق: ' }
   };
   var LINES = {
-    en: ['This is not real! Download the real app from the store.', 'Nice tap. The real app does so much more.', 'Psst, this phone is made of pixels.', 'Still a picture. Your real pass lives in the app.',
-      'Plot twist: the real one works even better.', 'Breaking news: you tapped a screenshot.', 'The coffee is real. This phone is not.', 'Download the app and the booths will stamp your passport.',
-      'No stamps here, only in the real app.', 'Our robots are still practising. Try the store version.', 'Tip: the real app scrolls too.', 'Fun fact: this phone is pretend, the summit is real.'],
-    ar: ['هذا ليس حقيقيًا! حمّل التطبيق الحقيقي من المتجر.', 'لمسة جميلة. التطبيق الحقيقي يفعل أكثر بكثير.', 'همسة: هذا الهاتف مصنوع من البكسلات.', 'ما زالت صورة. بطاقتك الحقيقية داخل التطبيق.',
-      'مفاجأة: النسخة الحقيقية تعمل أفضل.', 'خبر عاجل: لمستَ لقطة شاشة.', 'القهوة حقيقية، أما هذا الهاتف فلا.', 'حمّل التطبيق لتحصل على أختام جواز البحث من الأجنحة.',
-      'لا أختام هنا، بل في التطبيق الحقيقي.', 'الروبوتات ما زالت تتدرب. جرّب نسخة المتجر.', 'نصيحة: في التطبيق الحقيقي يمكنك التمرير أيضًا.', 'معلومة: هذا الهاتف تمثيلي، أما القمة فحقيقية.']
+    en: ['This is not real! The real app is coming soon.', 'Nice tap. The real app does so much more.', 'Psst, this phone is made of pixels.', 'Still a picture. Your real pass lives in the app.',
+      'Plot twist: the real one works even better.', 'Breaking news: you tapped a screenshot.', 'The coffee is real. This phone is not.', 'In the real app, the booths stamp your passport.',
+      'No stamps here, only in the real app.', 'Our robots are still practising.', 'Tip: the real app scrolls too.', 'Fun fact: this phone is pretend, the summit is real.'],
+    ar: ['هذا ليس حقيقيًا! التطبيق الحقيقي قريبًا.', 'لمسة جميلة. التطبيق الحقيقي يفعل أكثر بكثير.', 'همسة: هذا الهاتف مصنوع من البكسلات.', 'ما زالت صورة. بطاقتك الحقيقية داخل التطبيق.',
+      'مفاجأة: النسخة الحقيقية تعمل أفضل.', 'خبر عاجل: لمستَ لقطة شاشة.', 'القهوة حقيقية، أما هذا الهاتف فلا.', 'في التطبيق الحقيقي تختم الأجنحة جواز البحث.',
+      'لا أختام هنا، بل في التطبيق الحقيقي.', 'الروبوتات ما زالت تتدرب.', 'نصيحة: في التطبيق الحقيقي يمكنك التمرير أيضًا.', 'معلومة: هذا الهاتف تمثيلي، أما القمة فحقيقية.']
   };
 
   /* Geometry of the app's own buttons, in the app's 390 x 844 screen units. */

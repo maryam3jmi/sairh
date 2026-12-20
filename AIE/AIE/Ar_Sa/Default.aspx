@@ -1,13 +1,13 @@
 <%@ Page Title="القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي" Language="C#" MasterPageFile="~/Ar_Sa/PublicAr.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Ar_Sa.Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261227") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261230") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/phone-demo.css?v=20261221") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261227") %>" defer></script>
-    <script src="<%= ResolveUrl("~/Content/js/phone-demo.js?v=20261220") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261230") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/phone-demo.js?v=20270101") %>" defer></script>
     <link href="<%= ResolveUrl("~/Content/css/hub.css?v=20261229") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/hub.js?v=20261229") %>" defer></script>
-    <link href="<%= ResolveUrl("~/Content/css/home-sections.css?v=20261222") %>" rel="stylesheet" type="text/css" />
+    <script src="<%= ResolveUrl("~/Content/js/hub.js?v=20261230") %>" defer></script>
+    <link href="<%= ResolveUrl("~/Content/css/home-sections.css?v=20270103") %>" rel="stylesheet" type="text/css" />
     <script src="<%= ResolveUrl("~/Content/js/home-sections.js?v=20261221") %>" defer></script>
 </asp:Content>
 
@@ -23,7 +23,7 @@
                     <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>جراند حياة الخبر</span></li>
                 </ul>
                 <div class="gl-cta">
-                    <a href="#qr-section" class="gl-app"><i class="bi bi-phone" aria-hidden="true"></i><span><b>حمّل التطبيق</b><small>بطاقتك وبرنامجك وأختام المعرض</small></span></a>
+                    <a href="#qr-section" class="gl-app"><i class="bi bi-phone" aria-hidden="true"></i><span><b>تطبيق SAIRH</b><small>بطاقتك وبرنامجك وأختام المعرض</small></span></a>
                     <a href="Ceremony" class="gl-link">البرنامج والمسارات</a>
                 </div>
                 <div class="gl-clock" role="timer" aria-label="العد التنازلي لافتتاح القمة">
@@ -69,7 +69,7 @@
             </div>
         </div>
     </div>
-    <div class="gl-sticky"><a href="#qr-section"><i class="bi bi-phone" aria-hidden="true"></i><b>حمّل التطبيق</b></a></div>
+    <div class="gl-sticky"><a href="#qr-section"><i class="bi bi-phone" aria-hidden="true"></i><b>تطبيق SAIRH</b></a></div>
 
     <!-- Royal vision (was slide 3 of the old hero slider) -->
     <section class="py-5" id="royal-vision" aria-label="الرؤية الملكية">
@@ -156,13 +156,10 @@
             <div class="dx-panel">
                 <div class="dx-copy">
                     <div class="hx-head">
-                        <h2 class="hx-h" id="getAppTitle">حمّل تطبيق SAIRH</h2>
+                        <h2 class="hx-h" id="getAppTitle">تطبيق SAIRH</h2>
                         <p class="hx-lead">بطاقتك والبرنامج وخريطة المعرض وجواز البحث، في تطبيق واحد.</p>
                     </div>
-                    <div class="dx-actions">
-                        <a class="dx-btn" href="https://apps.apple.com/us/app/annual-innovation-event/id6475714056" target="_blank" rel="noopener noreferrer"><i class="bi bi-apple" aria-hidden="true"></i><span>متجر آبل App Store</span></a>
-                        <a class="dx-btn" href="https://play.google.com/store/apps/details?id=sa.edu.iau.annualinnovationevent" target="_blank" rel="noopener noreferrer"><i class="bi bi-google-play" aria-hidden="true"></i><span>متجر جوجل Google Play</span></a>
-                    </div>
+                    <p class="dx-soon"><i class="bi bi-phone" aria-hidden="true"></i> قريبًا في متاجر التطبيقات</p>
                 </div>
                 <div class="dx-phones">
                     <div class="dx-ph one"><img src="<%= ResolveUrl("~/Content/images/phone/ar-pass.webp") %>" alt="شاشة البطاقة في تطبيق SAIRH" width="585" height="1266" loading="lazy" decoding="async" /></div>

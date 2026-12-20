@@ -25,7 +25,7 @@ html[dir="rtl"] #content .hx h2.hx-h { letter-spacing: 0 !important; line-height
 .vx-body { padding-block-start: 5px; min-width: 0; transition: opacity .4s ease; }
 .vx-t { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 700; line-height: 1.25; color: var(--text); }
 #content .hx .vx-p { margin: 8px 0 0; max-width: 34rem; font-size: 1.0625rem; line-height: 1.6; color: var(--text-2) !important; }
-.vx-rail.js .vx-body { opacity: .45; }
+.vx-rail.js .vx-body { opacity: .8; }
 .vx-rail.js .vx-item.on .vx-body { opacity: 1; }
 .vx-item.on .vx-node, .vx-rail:not(.js) .vx-node { border-color: var(--c); color: var(--c); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 18%, transparent); }
 
@@ -98,3 +98,4 @@ html[dir="rtl"] .vn-ring { margin: -60% -60% 0 0; }
   .vx-node, .vx-body, #content .dx-btn, #content .vn-btn, .dx-ph { transition: none; }
   .dx-panel:hover .dx-ph.one, .dx-panel:hover .dx-ph.two { transform: none; }
 }
+.dx-soon { display: inline-flex; align-items: center; gap: 10px; margin: 28px 0 0; padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35); color: #fff !important; font-weight: 700; }

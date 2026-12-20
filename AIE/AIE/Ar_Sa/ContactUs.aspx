@@ -64,7 +64,7 @@
                             <div class="contact-channel-icon"><i class="bi bi-phone"></i></div>
                             <div>
                                 <div class="contact-channel-label">تطبيقات القمة الرسمية</div>
-                                <div class="contact-channel-val">SAIRH-IAU (آبل وجوجل)</div>
+                                <div class="contact-channel-val">قريبًا على iOS وAndroid</div>
                             </div>
                         </div>
                     </div>

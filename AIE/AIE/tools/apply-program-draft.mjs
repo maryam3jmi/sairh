@@ -1,13 +1,14 @@
-// Applies the organisers' program draft (Content/data/program-draft-2.json) everywhere the program lives:
-//   1. Content/data/speakers.json        the 21 people on the list, one row each, in program order (stand-in server and the app's snapshot)
-//   2. Content/data/speakers-held.json   the people who are NOT on the list: kept, hidden, ready to come back
-//   3. Database/Update_Program_Draft_2.sql   the same change for the SQL database (idempotent; nothing is deleted)
-//   4. the app's src/agenda.json         the day blocks (tracks and names stay as they are)
+// Writes the organisers' programme (Content/data/program-draft-2.json) everywhere the program lives:
+//   1. Content/data/speakers.json               the people on the list, one row each, in program order (stand-in server and the app's snapshot)
+//   2. Database/SAIRH_Database_Setup.sql        the speakers and sessions a new database starts with
+//      Database/Update_Speakers_Photos_And_CVs.sql   the same two blocks
+//   3. Database/Update_Program_Draft_2.sql      brings a database that was already built to the same state (safe to run twice)
+//   4. the app's src/agenda.json                the day blocks (tracks and names stay as they are)
 // Then run:  node tools/sync-agenda.mjs   (rebuilds Content/data/agenda.json and fails if two talks overlap in a hall)
 //
 // Usage:  node tools/apply-program-draft.mjs [path/to/SAIRH-App-latest/src/agenda.json]
-// Running it twice gives the same result: it starts from speakers.json plus speakers-held.json together.
-import { readFileSync, writeFileSync, existsSync } from "node:fs"
+// Running it twice gives the same result. To change a time, a title or a hall, edit program-draft-2.json and run it again.
+import { readFileSync, writeFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import path from "node:path"
 
@@ -16,96 +17,116 @@ const root = path.join(here, "..")
 const data = path.join(root, "Content", "data")
 const appAgendaPath = process.argv[2] || path.join(root, "..", "..", "..", "SAIRH-App-latest", "src", "agenda.json")
 const draft = JSON.parse(readFileSync(path.join(data, "program-draft-2.json"), "utf8"))
-const live = JSON.parse(readFileSync(path.join(data, "speakers.json"), "utf8"))
-const heldPath = path.join(data, "speakers-held.json")
-const held = existsSync(heldPath) ? JSON.parse(readFileSync(heldPath, "utf8")) : []
-
-// everybody we know, by SpeakerID (the first copy wins: speakers.json before speakers-held.json)
-const all = new Map()
-for (const r of [...live, ...held]) if (!all.has(r.SpeakerID)) all.set(r.SpeakerID, r)
+// old rows carry HTML entities ("&amp;", "&ndash;"): the data keeps the real characters, so every screen
+// (cards, pop-ups, the app) shows the same text
+const plain = (k, v) => (typeof v === "string" ? v.replace(/&ndash;/g, "\u2013").replace(/&amp;/g, "&") : v)
+const live = JSON.parse(readFileSync(path.join(data, "speakers.json"), "utf8"), plain)
+const known = new Map(live.map((r) => [r.SpeakerID, r]))
 
 // track -> strings, taken from the rows that already exist
 const trackInfo = {}
-for (const r of all.values()) trackInfo[r.Track] ||= { TrackNameEn: r.TrackNameEn, TrackNameAr: r.TrackNameAr, RoomEn: r.RoomEn, RoomAr: r.RoomAr }
+for (const r of live) trackInfo[r.Track] ||= { TrackNameEn: r.TrackNameEn, TrackNameAr: r.TrackNameAr }
 const trackKey = (t) => "track-" + t.toLowerCase()
+
+// what program-draft-2.json says about a person wins over the row that exists
+const fields = { fullNameEn: "FullNameEn", fullNameAr: "FullNameAr", initials: "Initials", jobTitleEn: "JobTitleEn", jobTitleAr: "JobTitleAr", organizationEn: "OrganizationEn", organizationAr: "OrganizationAr", sector: "Sector", sectorNameEn: "SectorNameEn", sectorNameAr: "SectorNameAr", image: "ImagePath", cv: "CvPdfPath" }
+const profile = (id) => Object.fromEntries(Object.entries(draft.newSpeakers[String(id)] || {}).filter(([k]) => fields[k]).map(([k, v]) => [fields[k], v]))
 
 const to12 = (t) => { const [h, m] = t.split(":").map(Number); return String(((h + 11) % 12) + 1).padStart(2, "0") + ":" + String(m).padStart(2, "0") + (h >= 12 ? " PM" : " AM") }
 const iso = (day, t) => `${draft.dates[day]}T${t}:00.000Z`
 
-const rows = []
-draft.sessions.forEach((s, i) => {
-  const base = all.get(s.speakerId) || (() => {
-    const n = draft.newSpeakers[String(s.speakerId)]
-    if (!n) throw new Error("Speaker " + s.speakerId + " is neither known nor listed under newSpeakers")
-    return {
-      SpeakerID: s.speakerId, FullNameEn: n.fullNameEn, FullNameAr: n.fullNameAr, JobTitleEn: "", JobTitleAr: "", OrganizationEn: "", OrganizationAr: "",
-      ImagePath: "/Content/images/speakers/Speaker-Photo.png", CvPdfPath: null, Sector: "clinical", SectorNameEn: "", SectorNameAr: "",
-      Region: "national", RegionNameEn: "", RegionNameAr: "", Flag: "", Initials: n.initials, IsActive: true
-    }
-  })()
-  const t = trackInfo[trackKey(s.track)]
-  const prev = all.get(s.speakerId)
-  rows.push({
-    ...base,
-    Sorting: i + 1, IsActive: true, SessionID: s.speakerId,
+const rows = draft.sessions.map((s) => {
+  const prev = known.get(s.speakerId)
+  if (!prev && !draft.newSpeakers[String(s.speakerId)]) throw new Error("Speaker " + s.speakerId + " is neither known nor listed under newSpeakers")
+  const base = prev || {
+    SpeakerID: s.speakerId, FullNameEn: "", FullNameAr: "", JobTitleEn: "", JobTitleAr: "", OrganizationEn: "", OrganizationAr: "",
+    ImagePath: "/Content/images/speakers/Speaker-Photo.png", CvPdfPath: null, Sector: "clinical", SectorNameEn: "", SectorNameAr: "",
+    Region: "national", RegionNameEn: "Saudi Arabia", RegionNameAr: "المملكة العربية السعودية", Flag: "🇸🇦", Initials: "", IsActive: true
+  }
+  const hall = draft.halls[s.track]
+  return {
+    ...base, ...profile(s.speakerId),
+    Sorting: 0, IsActive: true, SessionID: s.speakerId,
     LectureTitleEn: s.titleEn,
     LectureTitleAr: s.titleAr || (prev && prev.LectureTitleAr) || s.titleEn,
-    Track: trackKey(s.track), ...t,
+    Track: trackKey(s.track), ...trackInfo[trackKey(s.track)], RoomEn: hall.en, RoomAr: hall.ar,
     DayNumber: s.day, StartTime: to12(s.start), EndTime: to12(s.end), StartDateTime: iso(s.day, s.start), EndDateTime: iso(s.day, s.end),
     SessionRoleEn: "Speaker", SessionRoleAr: "متحدث"
-  })
+  }
 })
 const h24 = (r) => { const m = /^(\d+):(\d+) (AM|PM)$/.exec(r.StartTime); return ((Number(m[1]) % 12) + (m[3] === "PM" ? 12 : 0)) * 60 + Number(m[2]) }
-rows.sort((a, b) => a.DayNumber - b.DayNumber || a.Track.localeCompare(b.Track) || h24(a) - h24(b))
 // program order for the Speakers page: Day 1 then Day 2, hall by hall
+rows.sort((a, b) => a.DayNumber - b.DayNumber || a.Track.localeCompare(b.Track) || h24(a) - h24(b))
 rows.forEach((r, i) => (r.Sorting = i + 1))
 
-const listed = new Set(rows.map((r) => r.SpeakerID))
-const notListed = [...all.values()].filter((r) => !listed.has(r.SpeakerID)).map((r) => ({ ...r, IsActive: false }))
-
 writeFileSync(path.join(data, "speakers.json"), JSON.stringify(rows, null, 2) + "\n")
-writeFileSync(heldPath, JSON.stringify(notListed, null, 2) + "\n")
 
 // ---------- SQL ----------
 const q = (v) => (v == null || v === "" ? "NULL" : "N'" + String(v).replace(/'/g, "''") + "'")
-const sql = []
-sql.push(`-- SAIRH 2027: the organisers' two-day program draft (received 17 Dec 2026).
--- Generated by tools/apply-program-draft.mjs from Content/data/program-draft-2.json. Safe to run twice. Nothing is deleted.
---   * ${notListed.length} speakers who are not on the new list are hidden (IsActive = 0), with their sessions. To bring one back:
---       UPDATE dbo.Speakers SET IsActive = 1 WHERE FullNameEn = N'...';  UPDATE dbo.Sessions SET IsActive = 1 WHERE SpeakerID = (SELECT SpeakerID FROM dbo.Speakers WHERE FullNameEn = N'...');
---   * ${rows.length} sessions (30 minutes each) in three halls over two days; ${Object.keys(draft.newSpeakers).length} speakers are new.
+const when = (v) => `'${v.slice(0, 10)} ${v.slice(11, 19)}'`
+const speakerColumns = ["FullNameEn", "FullNameAr", "JobTitleEn", "JobTitleAr", "OrganizationEn", "OrganizationAr", "Sector", "SectorNameEn", "SectorNameAr", "Region", "RegionNameEn", "RegionNameAr", "ImagePath", "CvPdfPath", "Flag", "Initials"]
+const sessionColumns = ["TitleEn", "TitleAr", "Track", "TrackNameEn", "TrackNameAr", "RoomEn", "RoomAr", "DayNumber", "StartTime", "EndTime", "StartDateTime", "EndDateTime", "RoleEn", "RoleAr", "Sorting", "IsActive"]
+const speakerValues = (r) => speakerColumns.map((c) => q(r[c]))
+const sessionValues = (r) => [q(r.LectureTitleEn), q(r.LectureTitleAr), q(r.Track), q(r.TrackNameEn), q(r.TrackNameAr), q(r.RoomEn), q(r.RoomAr), r.DayNumber, q(r.StartTime), q(r.EndTime), when(r.StartDateTime), when(r.EndDateTime), q(r.SessionRoleEn), q(r.SessionRoleAr), r.Sorting, 1]
+const list = (names) => names.map((n) => `[${n}]`).join(", ")
+
+// The seed keeps the ids of speakers.json, so the database, the stand-in server and the app speak of the same people.
+const seed = [
+  "-- 5. Insert Speakers Data (Profiles Only)",
+  "-- Generated by tools/apply-program-draft.mjs from Content/data/program-draft-2.json: edit that file, not these rows.",
+  "SET IDENTITY_INSERT [dbo].[Speakers] ON;",
+  ...rows.map((r) => `INSERT INTO [dbo].[Speakers] ([SpeakerID], ${list(speakerColumns)}, [Sorting], [IsActive])\nVALUES (${r.SpeakerID}, ${speakerValues(r).join(", ")}, ${r.Sorting}, 1);`),
+  "SET IDENTITY_INSERT [dbo].[Speakers] OFF;",
+  "GO",
+  "-- 6. Insert Sessions Data (Linked via SpeakerID Foreign Key)",
+  "SET IDENTITY_INSERT [dbo].[Sessions] ON;",
+  ...rows.map((r) => `INSERT INTO [dbo].[Sessions] ([SessionID], [SpeakerID], ${list(sessionColumns)})\nVALUES (${r.SessionID}, ${r.SpeakerID}, ${sessionValues(r).join(", ")});`),
+  "SET IDENTITY_INSERT [dbo].[Sessions] OFF;",
+  "GO"
+].join("\n")
+
+for (const name of ["SAIRH_Database_Setup.sql", "Update_Speakers_Photos_And_CVs.sql"]) {
+  const file = path.join(root, "Database", name)
+  const text = readFileSync(file, "utf8")
+  const eol = text.includes("\r\n") ? "\r\n" : "\n"
+  const lines = text.split(/\r?\n/)
+  const from = lines.findIndex((l) => l.startsWith("-- 5. Insert Speakers Data"))
+  const sessions = lines.findIndex((l, i) => i > from && l.startsWith("-- 6. Insert Sessions Data"))
+  const to = lines.findIndex((l, i) => i > sessions && l === "GO")
+  if (from < 0 || sessions < 0 || to < 0) throw new Error("Cannot find the speakers and sessions blocks in " + name)
+  writeFileSync(file, [...lines.slice(0, from), ...seed.split("\n"), ...lines.slice(to + 1)].join(eol))
+}
+
+const gone = [...draft.removed, ...draft.renamed]
+const sql = [`-- SAIRH 2027: the organisers' two-day program draft (received 17 Dec 2026), for a database that was already built.
+-- Generated by tools/apply-program-draft.mjs from Content/data/program-draft-2.json. Safe to run twice.
+--   * ${draft.removed.length} speakers who are not on the organisers' list are DELETED, with their sessions.
+--   * ${rows.length} speakers, one 30-minute session each, in three halls over two days.
 SET XACT_ABORT ON;
 BEGIN TRAN;
 DECLARE @sid INT;
-`)
-for (const r of notListed) {
-  sql.push(`UPDATE dbo.Speakers SET IsActive = 0 WHERE FullNameEn = ${q(r.FullNameEn)};`)
-  sql.push(`UPDATE dbo.Sessions SET IsActive = 0 WHERE SpeakerID IN (SELECT SpeakerID FROM dbo.Speakers WHERE FullNameEn = ${q(r.FullNameEn)});`)
+`]
+for (const n of gone) {
+  sql.push(`DELETE FROM dbo.Sessions WHERE SpeakerID IN (SELECT SpeakerID FROM dbo.Speakers WHERE FullNameEn = ${q(n)});`)
+  sql.push(`DELETE FROM dbo.Speakers WHERE FullNameEn = ${q(n)};`)
 }
 sql.push("")
 for (const r of rows) {
-  const isNew = !!draft.newSpeakers[String(r.SpeakerID)]
-  sql.push(`-- ${r.FullNameEn}: Day ${r.DayNumber}, ${r.RoomEn}, ${r.StartTime}`)
-  if (isNew) {
-    sql.push(`IF NOT EXISTS (SELECT 1 FROM dbo.Speakers WHERE FullNameEn = ${q(r.FullNameEn)})
-    INSERT INTO dbo.Speakers (FullNameEn, FullNameAr, JobTitleEn, JobTitleAr, OrganizationEn, OrganizationAr, Sector, SectorNameEn, SectorNameAr, Region, RegionNameEn, RegionNameAr, Flag, Initials, Sorting, IsActive)
-    VALUES (${q(r.FullNameEn)}, ${q(r.FullNameAr)}, NULL, NULL, NULL, NULL, N'clinical', NULL, NULL, N'national', NULL, NULL, NULL, ${q(r.Initials)}, ${r.Sorting}, 1);`)
-  }
-  sql.push(`UPDATE dbo.Speakers SET Sorting = ${r.Sorting}, IsActive = 1 WHERE FullNameEn = ${q(r.FullNameEn)};`)
-  sql.push(`SELECT @sid = SpeakerID FROM dbo.Speakers WHERE FullNameEn = ${q(r.FullNameEn)};`)
-  sql.push(`IF EXISTS (SELECT 1 FROM dbo.Sessions WHERE SpeakerID = @sid)
-    UPDATE dbo.Sessions SET TitleEn = ${q(r.LectureTitleEn)}, TitleAr = ${q(r.LectureTitleAr)}, Track = ${q(r.Track)}, TrackNameEn = ${q(r.TrackNameEn)}, TrackNameAr = ${q(r.TrackNameAr)},
-        RoomEn = ${q(r.RoomEn)}, RoomAr = ${q(r.RoomAr)}, DayNumber = ${r.DayNumber}, StartTime = ${q(r.StartTime)}, EndTime = ${q(r.EndTime)},
-        StartDateTime = '${r.StartDateTime.slice(0, 19)}', EndDateTime = '${r.EndDateTime.slice(0, 19)}', RoleEn = N'Speaker', RoleAr = ${q(r.SessionRoleAr)}, Sorting = ${r.Sorting}, IsActive = 1
-    WHERE SpeakerID = @sid;
+  const set = speakerColumns.map((c, i) => `${c} = ${speakerValues(r)[i]}`).join(", ")
+  const sset = sessionColumns.map((c, i) => `${c} = ${sessionValues(r)[i]}`).join(", ")
+  sql.push(`-- ${r.FullNameEn}: Day ${r.DayNumber}, ${r.RoomEn}, ${r.StartTime}
+IF NOT EXISTS (SELECT 1 FROM dbo.Speakers WHERE FullNameEn = ${q(r.FullNameEn)})
+    INSERT INTO dbo.Speakers (${speakerColumns.join(", ")}, Sorting, IsActive) VALUES (${speakerValues(r).join(", ")}, ${r.Sorting}, 1);
+UPDATE dbo.Speakers SET ${set}, Sorting = ${r.Sorting}, IsActive = 1 WHERE FullNameEn = ${q(r.FullNameEn)};
+SELECT @sid = SpeakerID FROM dbo.Speakers WHERE FullNameEn = ${q(r.FullNameEn)};
+IF EXISTS (SELECT 1 FROM dbo.Sessions WHERE SpeakerID = @sid)
+    UPDATE dbo.Sessions SET ${sset} WHERE SpeakerID = @sid;
 ELSE
-    INSERT INTO dbo.Sessions (SpeakerID, TitleEn, TitleAr, Track, TrackNameEn, TrackNameAr, RoomEn, RoomAr, DayNumber, StartTime, EndTime, StartDateTime, EndDateTime, RoleEn, RoleAr, Sorting, IsActive)
-    VALUES (@sid, ${q(r.LectureTitleEn)}, ${q(r.LectureTitleAr)}, ${q(r.Track)}, ${q(r.TrackNameEn)}, ${q(r.TrackNameAr)}, ${q(r.RoomEn)}, ${q(r.RoomAr)}, ${r.DayNumber}, ${q(r.StartTime)}, ${q(r.EndTime)},
-        '${r.StartDateTime.slice(0, 19)}', '${r.EndDateTime.slice(0, 19)}', N'Speaker', ${q(r.SessionRoleAr)}, ${r.Sorting}, 1);
+    INSERT INTO dbo.Sessions (SpeakerID, ${sessionColumns.join(", ")}) VALUES (@sid, ${sessionValues(r).join(", ")});
 `)
 }
 sql.push("COMMIT;")
-sql.push("-- check: SELECT COUNT(*) FROM dbo.Speakers WHERE IsActive = 1;  -- expect " + rows.length)
+sql.push("-- check: SELECT COUNT(*) FROM dbo.Speakers;  -- expect " + rows.length)
 writeFileSync(path.join(root, "Database", "Update_Program_Draft_2.sql"), "﻿" + sql.join("\n") + "\n")
 
 // ---------- the app's day blocks ----------
@@ -119,5 +140,4 @@ for (const d of app.days) {
 }
 writeFileSync(appAgendaPath, JSON.stringify(app, null, 2) + "\n")
 
-console.log(`speakers.json: ${rows.length} rows; speakers-held.json: ${notListed.length} (${notListed.map((r) => r.FullNameEn).join("; ")})`)
-console.log(`SQL: Database/Update_Program_Draft_2.sql; app agenda: ${appAgendaPath}`)
+console.log(`speakers.json and the SQL seed: ${rows.length} speakers; deleted by the update script: ${draft.removed.length}; app agenda: ${appAgendaPath}`)

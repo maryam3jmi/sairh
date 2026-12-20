@@ -44,6 +44,8 @@
     mo: [['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']]
   };
   function w(key, n) { var v = W[key][L]; return n === undefined ? v : v.replace('#', n); }
+  /* hall 1 holds track A, and so on: "Hall 1A", the way the signs name it */
+  function hallName(n) { return w('hall', n + 'ABC'.charAt(n - 1)); }
   function dur(mins) {
     mins = Math.max(0, Math.round(mins));
     var d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
@@ -137,7 +139,7 @@
     refs.tabs = el('div', 'hub-tabs'); refs.tabs.setAttribute('role', 'tablist'); refs.tabs.setAttribute('aria-label', AR ? 'اختيار القاعة' : 'Choose the hall');
     refs.tabBtns = [1, 2, 3].map(function (n) {
       var b = el('button', 'hub-tab'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-c', HALL_COLOURS[n - 1]);
-      b.appendChild(el('b', '', w('hall', n)));
+      b.appendChild(el('b', '', hallName(n)));
       b.addEventListener('click', function () { setHall(n, true); });
       b.addEventListener('keydown', function (e) {
         var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
@@ -217,7 +219,7 @@
     var rows = el('div', 'hub-rows');
     [1, 2, 3].forEach(function (n) {
       var row = el('div', 'hub-row'); row.setAttribute('data-c', HALL_COLOURS[n - 1]);
-      var chip = el('span', 'hub-rowName'); chip.appendChild(el('i')); chip.appendChild(el('b', '', w('hall', n))); row.appendChild(chip);
+      var chip = el('span', 'hub-rowName'); chip.appendChild(el('i')); chip.appendChild(el('b', '', hallName(n))); row.appendChild(chip);
       var rail = el('div', 'hub-rail');
       var ss = day.sessions.filter(function (s) { return s.hall === n; });
       var parts = ss.length ? ss.map(function (s) { return { a: s.start, b: s.end, cls: '' }; })
@@ -253,8 +255,8 @@
     if (!day.sessions.length) return;
     info.forEach(function (x, i) {
       var n = i + 1, tr = DATA.tracks.filter(function (t) { return t.hall === n; })[0] || {};
-      var ln = el('div', 'hub-lane'); ln.setAttribute('role', 'group'); ln.setAttribute('data-c', HALL_COLOURS[i]); ln.setAttribute('aria-label', w('hall', n) + (tr.short ? ', ' + pick(tr.short) : ''));
-      var hd = el('div', 'hub-laneHead'); hd.appendChild(el('b', '', w('hall', n))); if (tr.short) hd.appendChild(el('small', '', pick(tr.short))); ln.appendChild(hd);
+      var ln = el('div', 'hub-lane'); ln.setAttribute('role', 'group'); ln.setAttribute('data-c', HALL_COLOURS[i]); ln.setAttribute('aria-label', hallName(n) + (tr.short ? ', ' + pick(tr.short) : ''));
+      var hd = el('div', 'hub-laneHead'); hd.appendChild(el('b', '', hallName(n))); if (tr.short) hd.appendChild(el('small', '', pick(tr.short))); ln.appendChild(hd);
 
       var cur;
       if (x.now) {
@@ -331,7 +333,7 @@
       bd.appendChild(el('p', 'hub-tlTitle', pick(b.title)));
       if (b.kind === 'tracks') {
         var halls = el('p', 'hub-tlHalls');
-        [1, 2, 3].forEach(function (n) { var h = el('span', 'hub-tlHall'); h.setAttribute('data-c', HALL_COLOURS[n - 1]); h.appendChild(el('i')); h.appendChild(document.createTextNode(w('hall', n))); halls.appendChild(h); });
+        [1, 2, 3].forEach(function (n) { var h = el('span', 'hub-tlHall'); h.setAttribute('data-c', HALL_COLOURS[n - 1]); h.appendChild(el('i')); h.appendChild(document.createTextNode(hallName(n))); halls.appendChild(h); });
         bd.appendChild(halls);
       }
       if (b.note) bd.appendChild(el('p', 'hub-tlNote', pick(b.note)));

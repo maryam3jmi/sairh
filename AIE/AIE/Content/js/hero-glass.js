@@ -1,4 +1,5 @@
 /* SAIRH home hero: light through fluted glass. Three lights (one per track) drift behind glass ribs.
+   In the Light theme the same lights tint a pale pane; the pointer's light stays coloured in both.
    Hover or focus a track and its light swells. The light area follows the mouse or finger and glides back to the right.
    Falls back to the still poster (CSS background) with a soft CSS spotlight that follows the pointer too. */
 (function () {
@@ -6,6 +7,8 @@
   var hero = document.getElementById('glHero');
   if (!hero) return;
   var cv = hero.querySelector('.gl-canvas');
+  var root = document.documentElement;
+  function isLight() { return root.getAttribute('data-theme') === 'light' ? 1 : 0; }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var rtl = document.documentElement.dir === 'rtl';
   var T0 = 14, SCALE = 0.6, FPS = 30;
@@ -16,7 +19,7 @@
   var weak = conn.saveData || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
 
   var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  var FS = 'precision mediump float;uniform vec2 uR;uniform float uT,uF;uniform vec3 uB;uniform vec2 uP;uniform float uK;' +
+  var FS = 'precision mediump float;uniform vec2 uR;uniform float uT,uF;uniform vec3 uB;uniform vec2 uP;uniform float uK,uL;' +
     'float bl(vec2 p,vec2 c,vec2 r){vec2 d=(p-c)/r;return exp(-dot(d,d));}' +
     'void main(){vec2 uv=gl_FragCoord.xy/uR;uv.y=1.-uv.y;if(uF<0.)uv.x=1.-uv.x;float asp=uR.x/uR.y;' +
     'float N=clamp(uR.x/(uR.y>uR.x?22.:30.),12.,56.);' +
@@ -31,6 +34,12 @@
     'vec3 col=CA*bl(q,a,r*(1.+.3*uB.x))*(.85+uB.x*.6)+CB*bl(q,b,r*(1.+.3*uB.y))*(.75+uB.y*.6)+CC*bl(q,c,r*(1.+.3*uB.z))*(.75+uB.z*.6);' +
     'float e=smoothstep(0.,.10,f)*smoothstep(1.,.90,f);' +
     'float hi=smoothstep(.0,.03,f)*(1.-smoothstep(.03,.14,f));' +
+    'if(uL>.5){vec3 base=vec3(.933,.957,.990);' +
+    'float wa=bl(q,a,r*(1.+.3*uB.x))*(.85+uB.x*.6),wb=bl(q,b,r*(1.+.3*uB.y))*(.75+uB.y*.6),wc=bl(q,c,r*(1.+.3*uB.z))*(.75+uB.z*.6);' +
+    'vec3 lc=mix(base,vec3(.30,.55,.99),clamp(wa*.72,0.,.82));lc=mix(lc,vec3(.30,.85,.90),clamp(wb*.55,0.,.72));lc=mix(lc,vec3(.62,.50,1.),clamp(wc*.55,0.,.72));' +
+    'lc*=.945+.055*e;lc+=hi*.10;' +
+    'lc=mix(base,lc,mix(.14+.50*uK,1.,smoothstep(.10,.72,uv.x)));' +
+    'gl_FragColor=vec4(lc,1.);return;}' +
     'col=col*(.50+.50*e)+hi*col*.55+hi*.015;' +
     'col*=mix(.16+.44*uK,1.,smoothstep(.10,.70,uv.x));' +
     'col*=mix(.55,1.,smoothstep(.0,.30,uv.y)*smoothstep(1.,.78,uv.y)+.35);' +
@@ -57,7 +66,7 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var p = gl.getAttribLocation(prog, 'p');
     gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
-    ['uR', 'uT', 'uF', 'uB', 'uP', 'uK'].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
+    ['uR', 'uT', 'uF', 'uB', 'uP', 'uK', 'uL'].forEach(function (n) { loc[n] = gl.getUniformLocation(prog, n); });
     cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop(); hero.classList.remove('gl-live'); });
     return true;
   }
@@ -71,7 +80,7 @@
 
   function draw() {
     gl.uniform2f(loc.uR, w, h); gl.uniform1f(loc.uT, t); gl.uniform1f(loc.uF, rtl ? -1 : 1);
-    gl.uniform3f(loc.uB, boost[0], boost[1], boost[2]); gl.uniform2f(loc.uP, ptr[0], ptr[1]); gl.uniform1f(loc.uK, fol);
+    gl.uniform3f(loc.uB, boost[0], boost[1], boost[2]); gl.uniform2f(loc.uP, ptr[0], ptr[1]); gl.uniform1f(loc.uK, fol); gl.uniform1f(loc.uL, isLight());
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
@@ -112,6 +121,7 @@
 
   if (live) {
     size(); t = T0; draw(); hero.classList.add('gl-live');
+    if ('MutationObserver' in window) new MutationObserver(function () { draw(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     if ('ResizeObserver' in window) new ResizeObserver(function () { size(); draw(); }).observe(hero);
     new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; seen ? start() : stop(); }).observe(hero);
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });

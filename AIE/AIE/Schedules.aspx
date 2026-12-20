@@ -160,23 +160,14 @@
                         <button type="button" class="expo-filter-pill" id="fltResearch" onclick="setMapFilter('research')">
                             <span class="legend-swatch mr-1" style="background: var(--research-color); border: 1px solid var(--research-stroke); width: 8px; height: 8px; border-radius: 50%; display: inline-block;"></span> Research (30)
                         </button>
-                    </div>
-                </div>
-
-                <!-- Search notice & Zoom Controls -->
-                <div class="d-flex align-items-center justify-content-between mt-3 pt-3 flex-wrap gap-3" style="border-top: 1px solid rgba(255, 255, 255, 0.08);">
-                    <div class="d-flex align-items-center gap-2 flex-wrap">
-                        <span class="text-secondary small" id="searchMatchNotice" style="display:none;"></span>
-                    </div>
-                    <div class="d-flex align-items-center gap-3">
-                        <!-- Zoom Controls -->
                         <div class="expo-zoom-group">
                             <button type="button" class="expo-zoom-btn" onclick="zoomMap(1.15)" title="Zoom In"><i class="bi bi-zoom-in"></i></button>
                             <button type="button" class="expo-zoom-btn" onclick="zoomMap(0.85)" title="Zoom Out"><i class="bi bi-zoom-out"></i></button>
                             <button type="button" class="expo-zoom-btn" onclick="resetMapZoom()" title="Reset View"><i class="bi bi-arrows-angle-contract"></i></button>
-                        </div>
+                            </div>
                     </div>
                 </div>
+                <div><span class="text-secondary small" id="searchMatchNotice" style="display:none;"></span></div>
             </div>
 
             <!-- SVG Floor Plan Canvas Card -->

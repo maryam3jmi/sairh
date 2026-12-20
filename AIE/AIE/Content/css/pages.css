@@ -49,3 +49,165 @@ html[dir="rtl"] #content section.simpler-main-bg h1 { letter-spacing: 0 !importa
 #content a.btn.rounded-pill.w-100 { display: flex; }
 #content a.btn.rounded-pill > i { margin: 0 !important; }
 @media (max-width: 479px) { #content a.btn.rounded-pill { padding-inline: 12px; gap: 6px; font-size: .9rem; white-space: nowrap; } }
+
+/* Sponsors: the partner logo wall. Every picture is the same white canvas (tools/make-partner-logos.py),
+   so the tiles stay white in both themes and the marks weigh about the same. */
+.sx-logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.sx-logos li { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 12px 14px; border-radius: 18px; background: #fff; border: 1px solid rgba(8, 17, 45, .1); transition: transform .2s ease, box-shadow .2s ease; }
+.sx-logos li:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -20px rgba(2, 132, 199, .65); }
+.sx-logos img { display: block; width: 100%; max-width: 200px; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
+.sx-logos img.wide { padding: 0 6px; }
+:is(#content, body) .sx-logos li span { display: block; font-size: .8125rem; font-weight: 700; line-height: 1.45; text-align: center; color: #25324f !important; text-wrap: balance; }
+.sx-also { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+:is(#content, body) .sx-also li { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 16px; border-radius: 999px; border: 1px solid var(--line); font-size: .875rem; font-weight: 600; line-height: 1.4; color: var(--text-2); }
+@media (max-width: 575px) { .sx-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .sx-logos li { padding: 10px 8px 12px; border-radius: 14px; } }
+@media (prefers-reduced-motion: reduce) { .sx-logos li { transition: none; } .sx-logos li:hover { transform: none; } }
+
+/* Light: the alliances card is a plain card with dark text */
+html[data-theme="light"] #content .alliances-ribbon { background: #fff !important; border-color: var(--line) !important; }
+html[data-theme="light"] #content .alliances-ribbon .alliance-point-item, html[data-theme="light"] #content .alliances-ribbon .alliance-point-item span { color: var(--text-2) !important; }
+html[data-theme="light"] #content .alliances-ribbon .alliance-point-icon { background: rgba(2, 132, 199, .1) !important; border-color: rgba(2, 132, 199, .3) !important; }
+html[data-theme="light"] #content .alliances-ribbon .alliance-point-icon i { color: var(--accent-ink) !important; }
+
+/* Light: speakers, tracks, agenda rows, contact details and the exhibition bars are light cards like the rest of the page. */
+:root[data-theme="light"] .speaker-card,
+:root[data-theme="light"] .track-deck-card,
+:root[data-theme="light"] #content .session-item,
+:root[data-theme="light"] .contact-info-card,
+:root[data-theme="light"] .expo-meta-banner,
+:root[data-theme="light"] .expo-map-toolbar,
+:root[data-theme="light"] .speaker-modal-window { background: #fff !important; border: 1px solid rgba(8, 17, 45, .12) !important; box-shadow: 0 18px 36px -28px rgba(11, 22, 48, .55) !important; color: #0b1630 !important; }
+:root[data-theme="light"] .session-item.track-a { border-inline-start: 4px solid #1d4ed8 !important; }
+:root[data-theme="light"] .session-item.track-b { border-inline-start: 4px solid #0e8f99 !important; }
+:root[data-theme="light"] .session-item.track-c { border-inline-start: 4px solid #6a45f0 !important; }
+:root[data-theme="light"] #content .session-item .session-title-text,
+:root[data-theme="light"] #content .track-deck-title,
+:root[data-theme="light"] #content .speaker-name,
+:root[data-theme="light"] #content .speaker-modal-name,
+:root[data-theme="light"] .contact-info-card h3,
+:root[data-theme="light"] .contact-info-card h4,
+:root[data-theme="light"] .contact-channel-val,
+:root[data-theme="light"] .contact-channel-val a,
+:root[data-theme="light"] .expo-meta-banner strong,
+:root[data-theme="light"] .speaker-lecture-title,
+:root[data-theme="light"] #content .speaker-modal-lecture-title { color: #0b1630 !important; }
+:root[data-theme="light"] #content .session-item :is(.session-meta, .session-speaker, .session-speaker-name, small, p, span):not(.session-track-badge),
+:root[data-theme="light"] #content .track-deck-card p,
+:root[data-theme="light"] #content .track-deck-card .text-secondary,
+:root[data-theme="light"] .expo-meta-banner .text-secondary,
+:root[data-theme="light"] .speaker-modal-meta-item { color: #334155 !important; }
+:root[data-theme="light"] .contact-channel-label,
+:root[data-theme="light"] .speaker-modal-session-meta,
+:root[data-theme="light"] .speaker-modal-no-cv-msg,
+:root[data-theme="light"] .speaker-modal-org-pill i { color: #475569 !important; }
+:root[data-theme="light"] #content .session-time,
+:root[data-theme="light"] #content .session-time i,
+:root[data-theme="light"] .contact-channel-icon,
+:root[data-theme="light"] .contact-channel-icon i,
+:root[data-theme="light"] #content .session-item .session-title-text i,
+:root[data-theme="light"] .speaker-modal-meta-item i { color: #0369a1 !important; }
+:root[data-theme="light"] .contact-channel-icon { background: #e8f3fb !important; border-color: rgba(3, 105, 161, .3) !important; }
+:root[data-theme="light"] .modality-chip { background: #f4f8fd !important; border: 1px solid rgba(8, 17, 45, .1) !important; color: #0b1630 !important; }
+:root[data-theme="light"] .modality-chip:hover { background: #e8f3fb !important; border-color: #0369a1 !important; color: #075985 !important; }
+:root[data-theme="light"] #content .btn-track-filter,
+:root[data-theme="light"] #content .track-deck-card a.btn,
+:root[data-theme="light"] #content .track-deck-card button { background: #fff !important; border: 1px solid #0369a1 !important; color: #075985 !important; }
+:root[data-theme="light"] #content .track-deck-pill.pill-a,
+:root[data-theme="light"] #content .session-item.track-a .session-track-badge { color: #075985 !important; background: #e3f2fb !important; border-color: #7cb6dc !important; }
+:root[data-theme="light"] #content .track-deck-pill.pill-b,
+:root[data-theme="light"] #content .session-item.track-b .session-track-badge { color: #1e3a8a !important; background: #e5ebfd !important; border-color: #93a8ec !important; }
+:root[data-theme="light"] #content .track-deck-pill.pill-c,
+:root[data-theme="light"] #content .session-item.track-c .session-track-badge { color: #046c4e !important; background: #e2f6ee !important; border-color: #7ac7a8 !important; }
+:root[data-theme="light"] .speaker-track-tag.tag-track-a,
+:root[data-theme="light"] .speaker-modal-lecture-chip { color: #075985 !important; }
+:root[data-theme="light"] .speaker-track-tag.tag-track-b,
+:root[data-theme="light"] .speaker-card.track-b .speaker-title,
+:root[data-theme="light"] .speaker-card.track-b .speaker-lecture-label { color: #3730a3 !important; }
+:root[data-theme="light"] .speaker-track-tag.tag-track-c,
+:root[data-theme="light"] .speaker-card.track-c .speaker-title,
+:root[data-theme="light"] .speaker-card.track-c .speaker-lecture-label { color: #046c4e !important; }
+:root[data-theme="light"] #content .speaker-card.track-a .speaker-title,
+:root[data-theme="light"] .speaker-lecture-label,
+:root[data-theme="light"] #content .speaker-modal-role { color: #075985 !important; }
+:root[data-theme="light"] .speaker-sector-tag,
+:root[data-theme="light"] .speaker-modal-org-pill { background: #f4f8fd !important; border: 1px solid rgba(8, 17, 45, .1) !important; color: #0b1630 !important; }
+:root[data-theme="light"] #content .speaker-org,
+:root[data-theme="light"] #content .speaker-org span,
+:root[data-theme="light"] #content .speaker-org i { color: #475569 !important; }
+:root[data-theme="light"] .speaker-lecture-card,
+:root[data-theme="light"] .speaker-card:hover .speaker-lecture-card,
+:root[data-theme="light"] .speaker-modal-lecture-card { background: #f4f8fd !important; border: 1px solid rgba(8, 17, 45, .1) !important; color: #0b1630 !important; }
+:root[data-theme="light"] .btn-speaker-detail { background: #fff !important; border: 1px solid rgba(8, 17, 45, .2) !important; color: #0b1630 !important; }
+:root[data-theme="light"] .btn-speaker-detail:hover { background: #e8f3fb !important; border-color: #0369a1 !important; }
+:root[data-theme="light"] .speaker-badge-flag,
+:root[data-theme="light"] .speaker-modal-badge-flag { background: #fff !important; border-color: rgba(8, 17, 45, .2) !important; color: #0b1630 !important; }
+:root[data-theme="light"] .speaker-avatar-img,
+:root[data-theme="light"] .speaker-modal-avatar-img { background: #e6eef9; }
+:root[data-theme="light"] .speaker-modal-close { background: #f4f8fd; border-color: rgba(8, 17, 45, .2); color: #0b1630; }
+:root[data-theme="light"] .expo-search-box,
+:root[data-theme="light"] .expo-search-box:focus-within { background: #fff !important; border-color: rgba(8, 17, 45, .22) !important; }
+:root[data-theme="light"] .expo-search-box input,
+:root[data-theme="light"] .expo-search-box input[type="text"],
+:root[data-theme="light"] .expo-search-box #mapSearchInput { color: #0b1630 !important; background: transparent !important; border: 0 !important; }
+:root[data-theme="light"] .expo-filter-pill { background: #f4f8fd !important; border: 1px solid rgba(8, 17, 45, .1) !important; color: #0b1630 !important; }
+:root[data-theme="light"] .expo-filter-pill.active { background: #0369a1 !important; border-color: #0369a1 !important; color: #fff !important; }
+:root[data-theme="light"] .expo-filter-pill.active span { color: #fff !important; }
+:root[data-theme="light"] .expo-zoom-group { background: #f4f8fd !important; border: 1px solid rgba(8, 17, 45, .1) !important; color: #0b1630 !important; }
+:root[data-theme="light"] .expo-zoom-btn { color: #075985 !important; }
+:root[data-theme="light"] .expo-zoom-btn:hover { background: #dcecf8 !important; }
+:root[data-theme="light"] .expo-meta-icon,
+:root[data-theme="light"] .expo-meta-icon i { color: #0369a1 !important; }
+
+/* no affiliation yet: no lone building icon */
+.speaker-org:has(> span:empty) { visibility: hidden; }
+:root:not([data-theme="light"]) .contact-channel-label { color: #a9bad6 !important; }
+
+/* the old theme drew the back-to-top arrow near-black on a near-black circle */
+#back-to-top:before { color: #7dd3fc !important; }
+:root[data-theme="light"] #back-to-top { background: #fff !important; border-color: rgba(8, 17, 45, .18) !important; box-shadow: 0 8px 22px -10px rgba(11, 22, 48, .45) !important; }
+:root[data-theme="light"] #back-to-top:before { color: #075985 !important; }
+:root[data-theme="light"] #content .cyan-glow-btn { color: #fff !important; }
+/* the old theme gave the royal quote a second bar */
+#royal-vision blockquote { border: 0 !important; }
+#royal-vision .royal-quote-text-ar { font-family: Cairo, sans-serif !important; font-style: normal !important; }
+/* Light: the floor plan is a light drawing too (the SVG's own colours are attributes, so CSS wins) */
+:root[data-theme="light"] .sitemap-canvas-card { background: #fff !important; border: 1px solid rgba(8, 17, 45, .12) !important; box-shadow: 0 18px 36px -28px rgba(11, 22, 48, .55) !important; }
+:root[data-theme="light"] .sitemap-canvas-card { --research-color: #d6ecfa; --research-stroke: #0369a1; --sponsor-color: #d5f2e5; --sponsor-stroke: #047857; }
+:root[data-theme="light"] .expo-filter-pill { --research-color: #d6ecfa; --research-stroke: #0369a1; --sponsor-color: #d5f2e5; --sponsor-stroke: #047857; }
+:root[data-theme="light"] .sitemap-canvas-card rect[fill="url(#research-grad)"] { fill: #eef6fd; stroke: #7cb6dc; }
+:root[data-theme="light"] .sitemap-canvas-card rect[fill="url(#sponsor-grad)"] { fill: #edf9f4; stroke: #7ac7a8; }
+:root[data-theme="light"] .sitemap-canvas-card rect[fill="url(#plaza-grad)"] { fill: #f3f6fa; stroke: rgba(8, 17, 45, .16); }
+:root[data-theme="light"] .sitemap-canvas-card rect[fill^="rgba(10, 15, 30"] { fill: #fff; }
+:root[data-theme="light"] .sitemap-canvas-card text[fill="#f8fafc"] { fill: #0b1630; }
+:root[data-theme="light"] .sitemap-canvas-card text[fill="#38bdf8"], :root[data-theme="light"] .sitemap-canvas-card text[fill="#bae6fd"] { fill: #075985; }
+:root[data-theme="light"] .sitemap-canvas-card text[fill="#34d399"] { fill: #046c4e; }
+:root[data-theme="light"] .sitemap-canvas-card text[fill="#cbd5e1"] { fill: #334155; }
+:root[data-theme="light"] .sitemap-canvas-card text[fill="#64748b"] { fill: #475569; }
+:root[data-theme="light"] .sitemap-canvas-card .booth-label { fill: #0b1630 !important; }
+:root[data-theme="light"] .sitemap-canvas-card .booth-label.light-text { fill: #fff !important; }
+:root[data-theme="light"] .sitemap-canvas-card .booth-rect:hover { stroke: #0b1630 !important; }
+/* the toolbar's buttons keep a gap when they wrap on a phone */
+.expo-map-toolbar .row > div:last-child { column-gap: 8px; row-gap: 8px; }
+.expo-map-toolbar .expo-filter-pill { margin: 0; }
+:root[data-theme="light"] .sitemap-canvas-card rect { filter: none; }
+/* Program: the chosen day slides in */
+@media (prefers-reduced-motion: no-preference) {
+  .day-panel.active { animation: sx-day-in .18s ease-out; }
+  @keyframes sx-day-in { from { opacity: 0; transform: translateY(8px); } }
+}
+
+/* Light: the booth pop-up and its hover card */
+:root[data-theme="light"] .booth-modal-box,
+:root[data-theme="light"] .booth-hover-tooltip { background: #fff !important; border: 1px solid rgba(8, 17, 45, .14) !important; box-shadow: 0 30px 60px -28px rgba(11, 22, 48, .55) !important; color: #0b1630 !important; }
+:root[data-theme="light"] .booth-modal-box #modalTitle,
+:root[data-theme="light"] .booth-hover-tooltip :is(.tooltip-code, .tooltip-name) { color: #0b1630 !important; }
+:root[data-theme="light"] .booth-modal-box :is(.text-info, .text-info i, #modalOrg, #modalCategories .badge),
+:root[data-theme="light"] .booth-hover-tooltip :is(.tooltip-hall, .tooltip-org) { color: #075985 !important; }
+:root[data-theme="light"] .booth-modal-box :is(.text-secondary, .close),
+:root[data-theme="light"] .booth-hover-tooltip .tooltip-status { color: #475569 !important; }
+:root[data-theme="light"] .booth-modal-box #modalCategories .badge { background: #e8f3fb !important; border-color: rgba(3, 105, 161, .3) !important; }
+:root[data-theme="light"] .booth-modal-box #modalBadge { color: #075985 !important; }
+/* the sponsors hall is the green one (its colour is set on the element) */
+:root[data-theme="light"] .booth-modal-box #modalBadge[style*="52, 211, 153"] { color: #065f46 !important; }
+/* the pop-up's shade covers the header too */
+.booth-modal-backdrop { z-index: 100001 !important; }

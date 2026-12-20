@@ -17,7 +17,6 @@
     <link id="bootstrap" href="<%= ResolveUrl("~/Content/css/bootstrap.min.css") %>" rel="stylesheet" type="text/css" />
     <link id="bootstrapgrid" href="<%= ResolveUrl("~/Content/css/bootstrap-grid.min.css") %>" rel="stylesheet" type="text/css" />
     <link id="bootstrapreboot" href="<%= ResolveUrl("~/Content/css/bootstrap-reboot.min.css") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/animate.css") %>" rel="stylesheet" type="text/css" />
     <link rel="preload" href="<%= ResolveUrl("~/Content/fonts/Cairo-SAIRH.woff2") %>" as="font" type="font/woff2" crossorigin />
     <link href="<%= ResolveUrl("~/Content/css/bootstrap-icons-sairh.css?v=20261216") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/sairh-tokens.css?v=20261216") %>" rel="stylesheet" type="text/css" />
@@ -25,8 +24,9 @@
     <link href="<%= ResolveUrl("~/Content/css/live-dashboard.css") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/liquid-glass-theme.css?v=20261005_scroll_all_v7") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20261228") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/sairh-light.css?v=20261222") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/pages.css?v=20261224") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/sairh-light.css?v=20270104") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/pages.css?v=20270105") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/shell.css?v=20270104") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/images/favicon-192.png") %>" rel="icon" type="image/png" />
 
     <asp:ContentPlaceHolder ID="head" runat="server">
@@ -43,7 +43,7 @@
                         <!-- Logo -->
                         <div id="logo">
                             <a href="~/Default.aspx" runat="server">
-                                <img alt="SAIRH Logo" class="logo" src="<%= ResolveUrl("~/Content/images/background/SAIRH_logo_en.svg") %>" />
+                                <img alt="SAIRH" class="logo only-dark" src="<%= ResolveUrl("~/Content/images/brand/sairh-bar-en.svg") %>" /><img alt="SAIRH" class="logo only-light" src="<%= ResolveUrl("~/Content/images/brand/sairh-bar-en-navy.svg") %>" />
                             </a>
                         </div>
 
@@ -77,7 +77,7 @@
                             <span id="menu-btn" role="button" aria-label="Toggle navigation"></span>
                             <div class="header-partner-logo">
                                 <a href="https://sdaia.gov.sa" target="_blank" rel="noopener noreferrer" title="The Year of Artificial Intelligence 2026">
-                                    <img alt="The Year of Artificial Intelligence 2026" class="year-of-ai-logo" src="<%= ResolveUrl("~/Content/images/year-of-ai-2026-logo-white.png") %>" />
+                                    <img alt="The Year of Artificial Intelligence 2026" class="year-of-ai-logo only-dark" src="<%= ResolveUrl("~/Content/images/year-of-ai-2026-logo-white.png") %>" /><img alt="The Year of Artificial Intelligence 2026" class="year-of-ai-logo only-light" src="<%= ResolveUrl("~/Content/images/brand/year-of-ai-2026-logo-navy.png") %>" />
                                 </a>
                             </div>
                         </div>
@@ -157,33 +157,37 @@
             <!-- Modern Liquid Glass Footer -->
             <footer class="sairh-footer">
                 <div class="container">
-                    <div class="sairh-footer-inner">
-                        <div class="sairh-footer-organiser" style="flex:0 0 100%;width:100%;text-align:center;padding:6px 0 26px;">
-                            <div style="font-size:0.8rem;font-weight:700;letter-spacing:0.28em;color:#8ea3c0;text-transform:uppercase;margin-bottom:12px;">Organised by</div>
-                            <a href="https://www.iau.edu.sa" target="_blank" rel="noopener noreferrer" title="Imam Abdulrahman Bin Faisal University"><img src="<%= ResolveUrl("~/Content/images/iau-logo.png") %>" alt="Imam Abdulrahman Bin Faisal University" style="width:220px;max-width:70%;height:auto;"></a>
+                    <div class="sx-foot">
+                        <div class="sx-foot-brand">
+                            <img alt="SAIRH 2027" class="sx-foot-mark only-dark" src="<%= ResolveUrl("~/Content/images/brand/sairh-en.svg") %>" /><img alt="SAIRH 2027" class="sx-foot-mark only-light" src="<%= ResolveUrl("~/Content/images/brand/sairh-en-navy.svg") %>" />
+                            <p>28–29 March 2027<br />Grand Hyatt Alkhobar</p>
                         </div>
-                        <div class="sairh-footer-social">
-                            <a href="mailto:Rad-AI@iau.edu.sa" title="Email" class="sairh-footer-link">
-                                <i class="bi bi-envelope"></i>
-                                <span>Rad-AI@iau.edu.sa</span>
-                            </a>
-                            <a href="https://twitter.com/IAU_VPSRI" target="_blank" rel="noopener noreferrer" title="X (Twitter)" class="sairh-footer-link">
-                                <i class="bi bi-twitter-x"></i>
-                                <span>@IAU_VPSRI</span>
-                            </a>
-                            <a href="https://apps.apple.com/us/app/annual-innovation-event/id6475714056" target="_blank" rel="noopener noreferrer" title="Apple App Store" class="sairh-footer-link">
-                                <i class="bi bi-apple"></i>
-                                <span>App Store</span>
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=sa.edu.iau.annualinnovationevent" target="_blank" rel="noopener noreferrer" title="Google Play" class="sairh-footer-link">
-                                <i class="bi bi-google-play"></i>
-                                <span>Google Play</span>
-                            </a>
+                        <nav class="sx-foot-pages" aria-label="Footer">
+                            <p class="sx-foot-h">The summit</p>
+                            <ul>
+                                <li><a href="<%= ResolveUrl("~/Ceremony") %>">Program &amp; tracks</a></li>
+                                <li><a href="<%= ResolveUrl("~/Speakers") %>">Speakers</a></li>
+                                <li><a href="<%= ResolveUrl("~/Sponsors") %>">Sponsors</a></li>
+                                <li><a href="<%= ResolveUrl("~/Schedules") %>">Exhibition</a></li>
+                                <li><a href="<%= ResolveUrl("~/Publication") %>">Track overview</a></li>
+                                <li><a href="<%= ResolveUrl("~/ContactUs") %>">Contact</a></li>
+                            </ul>
+                        </nav>
+                        <div class="sx-foot-contact">
+                            <p class="sx-foot-h">Contact us</p>
+                            <ul>
+                                <li><a href="mailto:Rad-AI@iau.edu.sa" title="Email"><i class="bi bi-envelope" aria-hidden="true"></i><bdi dir="ltr">Rad-AI@iau.edu.sa</bdi></a></li>
+                                <li><a href="https://twitter.com/IAU_VPSRI" target="_blank" rel="noopener noreferrer" title="X (Twitter)"><i class="bi bi-twitter-x" aria-hidden="true"></i><bdi dir="ltr">@IAU_VPSRI</bdi></a></li>
+                            </ul>
                         </div>
-                        <div class="sairh-footer-copy">
-                            &copy; 2027 SAIRH &bull; Saudi AI Summit in Radiology &amp; Health Innovation
+                        <div class="sx-foot-org">
+                            <p class="sx-foot-h">Organised by</p>
+                            <a href="https://www.iau.edu.sa" target="_blank" rel="noopener noreferrer" title="Imam Abdulrahman Bin Faisal University">
+                                <img alt="Imam Abdulrahman Bin Faisal University" class="sx-foot-iau only-dark" src="<%= ResolveUrl("~/Content/images/brand/iau-logo-white.svg") %>" /><img alt="Imam Abdulrahman Bin Faisal University" class="sx-foot-iau only-light" src="<%= ResolveUrl("~/Content/images/brand/iau-logo.svg") %>" />
+                            </a>
                         </div>
                     </div>
+                    <p class="sx-foot-copy">&copy; 2027 SAIRH, Saudi AI Summit in Radiology &amp; Health Innovation</p>
                 </div>
             </footer>
 
@@ -199,7 +203,6 @@
         <script src="<%= ResolveUrl("~/Content/js/validation.js") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/enquire.min.js") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/jquery.plugin.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/typed.js") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/jquery.countTo.js") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/jquery.countdown.js") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/designesia.js") %>"></script>
@@ -207,13 +210,15 @@
         <script>
             $(function () {
                 if ($('.typed-strings').length && $(".typed").length) {
-                    $(".typed").typed({
-                        stringsElement: $('.typed-strings'),
-                        typeSpeed: 100,
-                        backDelay: 1500,
-                        loop: true,
-                        contentType: 'html',
-                        loopCount: false
+                    $.getScript('<%= ResolveUrl("~/Content/js/typed.js") %>', function () {
+                        $(".typed").typed({
+                            stringsElement: $('.typed-strings'),
+                            typeSpeed: 100,
+                            backDelay: 1500,
+                            loop: true,
+                            contentType: 'html',
+                            loopCount: false
+                        });
                     });
                 }
             });

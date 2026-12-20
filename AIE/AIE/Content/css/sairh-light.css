@@ -1,5 +1,4 @@
-/* Light theme for the page content. The header and footer stay deep navy in both themes (the logos are white);
-   everything between them takes the light values. Loaded after liquid-glass-theme.css, which is full of !important. */
+/* Light theme. The header and footer are styled in shell.css; everything between them takes the light values. Loaded after liquid-glass-theme.css, which is full of !important. */
 html[data-theme="light"] body { background: var(--bg) !important; color: var(--text) !important; }
 html[data-theme="light"] #content .text-white,
 html[data-theme="light"] #content .text-light,
@@ -15,20 +14,8 @@ html[data-theme="light"] .royal-quote-text { color: var(--text) !important; text
 html[data-theme="light"] .royal-author-name { color: var(--text) !important; }
 html[data-theme="light"] .royal-quote-icon { color: var(--accent-ink) !important; }
 
-/* Panels that stay deep navy in Light, as the app's pass card does: they take the dark values back. */
-html[data-theme="light"] .sairh-live-widget,
-html[data-theme="light"] header.header-dark,
-html[data-theme="light"] footer,
-html[data-theme="light"] .track-deck-card,
-html[data-theme="light"] .session-item,
-html[data-theme="light"] .contact-info-card,
-html[data-theme="light"] .expo-map-toolbar,
-html[data-theme="light"] .booth-modal-box,
-html[data-theme="light"] .booth-hover-tooltip,
-html[data-theme="light"] .speaker-card,
-html[data-theme="light"] .speaker-modal-window,
-html[data-theme="light"] .alliances-ribbon,
-html[data-theme="light"] .expo-meta-banner {
+/* A panel that stays deep navy in Light: it takes the dark values back. */
+html[data-theme="light"] .sairh-live-widget {
   --lg-bg: #040816; --lg-bg-deep: #02050e; --lg-bg-secondary: #08112d;
   --lg-surface: #0d1936; --lg-surface-hover: #12224d; --lg-surface-elevated: #101e45;
   --lg-glass-border: rgba(255, 255, 255, .12); --lg-glass-border-hover: rgba(56, 189, 248, .45); --lg-glass-border-cyan: rgba(56, 189, 248, .25);
@@ -48,10 +35,6 @@ html[data-theme="light"] #content input, html[data-theme="light"] #content selec
   background: #fff !important; color: var(--text) !important; border-color: var(--line) !important; }
 html[data-theme="light"] #content ::placeholder { color: var(--muted) !important; opacity: 1; }
 
-html[data-theme="light"] .track-deck-card :is(h1,h2,h3,h4,h5,p,li,span,strong,small,div):not(.track-deck-pill):not(.modality-chip) { color: inherit; }
-html[data-theme="light"] .expo-meta-banner .text-secondary, html[data-theme="light"] .alliances-ribbon .text-secondary,
-html[data-theme="light"] .track-deck-card .text-secondary { color: #94a3b8 !important; }
-html[data-theme="light"] .expo-meta-banner, html[data-theme="light"] .track-deck-card, html[data-theme="light"] .speaker-card, html[data-theme="light"] .contact-info-card, html[data-theme="light"] .alliances-ribbon { background: #0d1936 !important; color: #f8fafc; }
 
 /* WEB-11 round 2: small labels that measured under 4.5:1 in Light (tools/audit-contrast.page.js) */
 html[data-theme="light"] .track-filter-pill:hover, html[data-theme="light"] .track-filter-pill.active { color: #075985 !important; }
