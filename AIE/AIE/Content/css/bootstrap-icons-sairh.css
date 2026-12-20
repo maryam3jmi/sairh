@@ -1,5 +1,5 @@
 /* Bootstrap Icons 1.11.3 (MIT), cut down to the icons this site uses and hosted here: no CDN, about 10 KB. */
-@font-face{font-display:block;font-family:"bootstrap-icons";src:url("../fonts/bootstrap-icons-sairh.woff2") format("woff2")}
+@font-face{font-display:block;font-family:"bootstrap-icons";src:url("../fonts/bootstrap-icons-sairh.woff2?v=3") format("woff2")}
 .bi::before,[class^="bi-"]::before,[class*=" bi-"]::before{display:inline-block;font-family:"bootstrap-icons" !important;font-style:normal;font-weight:400 !important;font-variant:normal;text-transform:none;line-height:1;vertical-align:-.125em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .bi-activity::before{content:"\f66b"}
 .bi-apple::before{content:"\f65b"}
@@ -102,3 +102,4 @@
 .bi-x-lg::before{content:"\f659"}
 .bi-zoom-in::before{content:"\f62c"}
 .bi-zoom-out::before{content:"\f62d"}
+.bi-cup-hot::before{content:"\f7eb"}

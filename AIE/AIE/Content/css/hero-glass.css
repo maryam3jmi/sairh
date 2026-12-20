@@ -109,14 +109,15 @@ html[dir="rtl"] :is(#content, body) .gl-hero h1.gl-title { letter-spacing: 0 !im
 .gl-sticky a, .gl-sticky a b { color: #031021 !important; }
 
 @media (max-width: 767px) { .sairh-footer { padding-bottom: 72px; } }
-body:has(.gl-sticky.on) #back-to-top { opacity: 0 !important; pointer-events: none !important; }
+/* only where the phone bar is actually shown; on a computer it is display:none but still gets .on */
+@media (max-width: 767px) { body:has(.gl-sticky.on) #back-to-top { opacity: 0 !important; pointer-events: none !important; } }
 
 /* short desktop windows (1440x900, laptops): the three tracks under the hero stay on screen */
 @media (min-width: 992px) and (max-height: 960px) {
   .gl-hero { padding-top: 70px; min-height: 0; }
   .gl-grid { padding-block: 8px 12px; }
   .gl-strip { padding-block: 12px 14px; }
-  .gl-title { font-size: clamp(2.5rem, 4.7vw, 4.4rem); }
+  :is(#content, body) .gl-hero h1.gl-title { font-size: clamp(2.25rem, min(4.5vw, 8.2vh), 4.4rem) !important; }
   .gl-meta { margin-top: 16px; }
   .gl-cta { margin-top: 22px; }
   :is(#content, body) .gl-hero .gl-t.gl-days .gl-n { font-size: clamp(2.6rem, 4.4vw, 4rem) !important; }
@@ -124,6 +125,26 @@ body:has(.gl-sticky.on) #back-to-top { opacity: 0 !important; pointer-events: no
 @media (min-width: 992px) and (min-height: 961px) and (max-height: 1100px) {
   .gl-grid { padding-block: 12px 16px; }
   .gl-strip { padding-block: 12px 14px; }
+}
+
+/* laptops at 125-150% zoom (about 1272 x 600): title, buttons and countdown all show without scrolling */
+@media (min-width: 992px) and (max-height: 760px) {
+  .gl-hero { padding-top: 72px; }
+  .gl-grid { padding-block: 6px 10px; }
+  .gl-hero .gl-title small { margin-top: .35em; }
+  .gl-hero .gl-meta { margin-top: 10px; font-size: 1rem; }
+  .gl-hero .gl-cta { margin-top: 16px; }
+  .gl-hero .gl-app { min-height: 58px; min-width: 270px; padding-block: 5px; }
+  .gl-hero .gl-app > i { width: 44px; height: 44px; font-size: 20px; }
+  .gl-hero .gl-app b { font-size: 1.15rem; }
+  .gl-hero .gl-clock { margin-top: 16px; }
+  .gl-hero .gl-clockCap { margin-bottom: 8px; font-size: .875rem; }
+  .gl-hero .gl-t { gap: 3px; min-width: 76px; padding: 8px 12px 7px; border-radius: 16px; }
+  .gl-hero .gl-t.gl-days { min-width: 108px; }
+  :is(#content, body) .gl-hero .gl-t .gl-n { font-size: clamp(1.6rem, 5.4vh, 2.4rem) !important; }
+  :is(#content, body) .gl-hero .gl-t.gl-days .gl-n { font-size: clamp(2rem, 6.6vh, 3rem) !important; }
+  .gl-hero .pd { --ph: clamp(340px, calc(100svh - 185px), 720px); padding-block: 4px 0; }
+  .gl-hero .pd-cap { margin-top: 8px; }
 }
 
 /* Light theme: the same glass, pale, with navy text. The pointer's light is a colour (sky to violet), so it never reads as a shadow. */

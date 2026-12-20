@@ -332,8 +332,18 @@
       bd.appendChild(tags);
       bd.appendChild(el('p', 'hub-tlTitle', pick(b.title)));
       if (b.kind === 'tracks') {
-        var halls = el('p', 'hub-tlHalls');
-        [1, 2, 3].forEach(function (n) { var h = el('span', 'hub-tlHall'); h.setAttribute('data-c', HALL_COLOURS[n - 1]); h.appendChild(el('i')); h.appendChild(document.createTextNode(hallName(n))); halls.appendChild(h); });
+        var halls = el('div', 'hub-tlHalls');
+        [1, 2, 3].forEach(function (n) {
+          var talks = day.sessions.filter(function (s) { return s.hall === n && s.start >= b.start && s.start < b.end; })
+            .sort(function (x, y) { return x.start < y.start ? -1 : 1; });
+          var h = el(talks.length ? 'a' : 'span', 'hub-tlHall'); h.setAttribute('data-c', HALL_COLOURS[n - 1]);
+          /* the hall alone in the program's grid, at its first talk */
+          if (talks.length) h.href = programUrl + '?track=' + 'ABC'.charAt(n - 1) + '#d' + day.day + '-' + talks[0].start.replace(':', '');
+          h.appendChild(el('i'));
+          var tx = el('span'); tx.appendChild(el('b', '', hallName(n)));
+          tx.appendChild(el('small', '', !talks.length ? (AR ? 'لا توجد محاضرات' : 'No talks') : AR ? plural(talks.length, 'محاضرة واحدة', 'محاضرتان', '# محاضرات', '# محاضرة') : talks.length + (talks.length === 1 ? ' talk' : ' talks')));
+          h.appendChild(tx); halls.appendChild(h);
+        });
         bd.appendChild(halls);
       }
       if (b.note) bd.appendChild(el('p', 'hub-tlNote', pick(b.note)));

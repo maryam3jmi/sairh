@@ -82,19 +82,14 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Header -->
-    <section class="py-5 simpler-main-bg" aria-label="Exhibition Header">
-        <div class="container text-center pt-4 pb-2">
-            <span class="badge badge-info rounded-pill px-3 py-2 text-uppercase mb-3 font-weight-bold" style="letter-spacing: 1px;">
-                Exhibition &amp; Floor Map
-            </span>
-            <h1 class="text-white font-weight-bold display-4 mb-3">
-                Exhibition &amp; Partner Participation
-            </h1>
-            <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #38bdf8, #2563eb); margin: 0 auto; border-radius: 2px;"></div>
-            
-            <p class="text-secondary mx-auto mt-4" style="max-width: 800px; font-size: 1.15rem; line-height: 1.8;">
-                A premier global platform connecting leading medical technology providers, innovative startups, research institutions, and national healthcare organizations.
-            </p>
+    <section class="py-5 simpler-main-bg pt-top" aria-label="Exhibition Header">
+        <div class="container pt-wrap">
+            <div class="pt-text">
+                <span class="pt-label"><i class="bi bi-map" aria-hidden="true"></i> Exhibition &amp; Floor Map</span>
+                <h1 class="text-white">Exhibition &amp; Partner Participation</h1>
+                <p class="text-secondary">A premier global platform connecting leading medical technology providers, innovative startups, research institutions, and national healthcare organizations.</p>
+            </div>
+            <div class="pt-art pt-floor" aria-hidden="true"><svg viewBox="0 0 360 200" direction="ltr"><rect class="hall" x="2" y="2" width="356" height="196" rx="16"/><path class="walk" d="M14 75H346M14 137H346M180 75V198"/><rect class="booth g" style="--i:0" x="14" y="14" width="96" height="52" rx="8"/><rect class="booth b" style="--i:1" x="122" y="14" width="62" height="52" rx="8"/><rect class="booth b" style="--i:2" x="196" y="14" width="62" height="52" rx="8"/><rect class="booth g" style="--i:3" x="270" y="14" width="76" height="52" rx="8"/><rect class="booth c" style="--i:4" x="14" y="84" width="62" height="44" rx="8"/><rect class="booth c" style="--i:5" x="88" y="84" width="62" height="44" rx="8"/><rect class="booth p" style="--i:6" x="210" y="84" width="62" height="44" rx="8"/><rect class="booth p" style="--i:7" x="284" y="84" width="62" height="44" rx="8"/><rect class="booth s" style="--i:8" x="14" y="146" width="130" height="40" rx="8"/><rect class="booth b" style="--i:9" x="216" y="146" width="62" height="40" rx="8"/><rect class="booth g" style="--i:10" x="290" y="146" width="56" height="40" rx="8"/><circle class="here" cx="180" cy="107" r="9"/></svg></div>
         </div>
     </section>
 

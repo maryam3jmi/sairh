@@ -18,16 +18,21 @@
     <link id="bootstrapgrid" href="<%= ResolveUrl("~/Content/css/bootstrap-grid-rtl.min.css") %>" rel="stylesheet" type="text/css" />
     <link id="bootstrapreboot" href="<%= ResolveUrl("~/Content/css/bootstrap-reboot-rtl.min.css") %>" rel="stylesheet" type="text/css" />
     <link rel="preload" href="<%= ResolveUrl("~/Content/fonts/Cairo-SAIRH.woff2") %>" as="font" type="font/woff2" crossorigin />
-    <link href="<%= ResolveUrl("~/Content/css/bootstrap-icons-sairh.css?v=20261216") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/bootstrap-icons-sairh.css?v=20270202") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/sairh-tokens.css?v=20261216") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/style.css") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/live-dashboard.css") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/liquid-glass-theme.css?v=20261005_scroll_all_v7") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20261228") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/sairh-light.css?v=20270104") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/pages.css?v=20270105") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/shell.css?v=20270104") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/images/favicon-192.png") %>" rel="icon" type="image/png" />
+    <link href="<%= ResolveUrl("~/Content/css/pages.css?v=20270205") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/agenda.css?v=20270202") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/page-tops.css?v=20270202") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/shell.css?v=20270202") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/images/favicon-16.png?v=2") %>" rel="icon" type="image/png" sizes="16x16" />
+    <link href="<%= ResolveUrl("~/Content/images/favicon-32.png?v=2") %>" rel="icon" type="image/png" sizes="32x32" />
+    <link href="<%= ResolveUrl("~/Content/images/favicon-192.png?v=2") %>" rel="icon" type="image/png" sizes="192x192" />
+    <link href="<%= ResolveUrl("~/Content/images/favicon-180.png?v=2") %>" rel="apple-touch-icon" />
 
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
@@ -160,7 +165,10 @@
                     <div class="sx-foot">
                         <div class="sx-foot-brand">
                             <img alt="SAIRH 2027" class="sx-foot-mark only-dark" src="<%= ResolveUrl("~/Content/images/brand/sairh-ar.svg") %>" /><img alt="SAIRH 2027" class="sx-foot-mark only-light" src="<%= ResolveUrl("~/Content/images/brand/sairh-ar-navy.svg") %>" />
-                            <p>28–29 مارس 2027<br />جراند حياة الخبر</p>
+                            <ul class="sx-foot-facts">
+                                <li><i class="bi bi-calendar3" aria-hidden="true"></i><span>28–29 مارس 2027</span></li>
+                                <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>جراند حياة الخبر</span></li>
+                            </ul>
                         </div>
                         <nav class="sx-foot-pages" aria-label="تذييل الصفحة">
                             <p class="sx-foot-h">صفحات القمة</p>

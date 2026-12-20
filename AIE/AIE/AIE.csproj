@@ -1174,6 +1174,13 @@
     <Content Include="Content\images\hero-glass-poster.webp" />
     <Content Include="Content\js\theme-init.js" />
     <Content Include="Content\images\favicon-192.png" />
+    <Content Include="Content\css\agenda.css" />
+    <Content Include="Content\css\page-tops.css" />
+    <Content Include="Content\js\track-cards.js" />
+    <Content Include="Content\images\brand\sairh-mark.svg" />
+    <Content Include="Content\images\favicon-16.png" />
+    <Content Include="Content\images\favicon-32.png" />
+    <Content Include="Content\images\favicon-180.png" />
     <Content Include="Scripts\speakers.js" />
     <Content Include="Scripts\chat.js" />
     <Content Include="Content\js\chat.js" />

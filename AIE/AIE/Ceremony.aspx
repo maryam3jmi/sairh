@@ -5,16 +5,14 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Header -->
-    <section class="py-5 simpler-main-bg" aria-label="Program &amp; Tracks Header">
-        <div class="container text-center pt-4 pb-2">
-            <h1 class="text-white font-weight-bold display-4 mb-3">
-                Conference Program &amp; Tracks
-            </h1>
-            <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #38bdf8, #2563eb); margin: 0 auto; border-radius: 2px;"></div>
-            
-            <p class="text-secondary mx-auto mt-4" style="max-width: 780px; font-size: 1.15rem; line-height: 1.8;">
-                Explore the three specialized summit tracks and comprehensive 2-day conference agenda uniting artificial intelligence pioneers, clinical imaging specialists, and healthcare education leaders.
-            </p>
+    <section class="py-5 simpler-main-bg pt-top" aria-label="Program &amp; Tracks Header">
+        <div class="container pt-wrap">
+            <div class="pt-text">
+                <span class="pt-label"><i class="bi bi-calendar3" aria-hidden="true"></i> 28–29 March 2027</span>
+                <h1 class="text-white">Conference Program &amp; Tracks</h1>
+                <p class="text-secondary">Explore the three specialized summit tracks and comprehensive 2-day conference agenda uniting artificial intelligence pioneers, clinical imaging specialists, and healthcare education leaders.</p>
+            </div>
+            <div class="pt-art pt-leaves" aria-hidden="true"><div class="pt-leaf" style="--i:0"><span class="pt-month">March</span><b>28</b><span class="pt-shape"><i class="tracks" style="--h:27px"><u></u><u></u><u></u></i><i class="break" style="--h:9px"></i><i class="tracks" style="--h:18px"><u></u><u></u><u></u></i><i class="break" style="--h:18px"></i><i class="show" style="--h:36px"></i><i class="break" style="--h:18px"></i></span></div><div class="pt-leaf" style="--i:1"><span class="pt-month">March</span><b>29</b><span class="pt-shape"><i class="all" style="--h:8px"></i><i class="all" style="--h:22px"></i><i class="break" style="--h:9px"></i><i class="tracks" style="--h:27px"><u></u><u></u><u></u></i><i class="break" style="--h:18px"></i><i class="show" style="--h:22px"></i><i class="all" style="--h:18px"></i></span></div></div>
         </div>
     </section>
 
@@ -29,175 +27,49 @@
                 </p>
             </div>
 
-            <div class="track-deck-grid mb-4">
-                <!-- Track A -->
-                <div class="track-deck-card">
-                    <div>
-                        <span class="track-deck-pill pill-a"><i class="bi bi-cpu mr-1"></i> Track A</span>
-                        <h2 class="track-deck-title">
-                            Artificial Intelligence, Digital Technology Transformation &amp; RadBix
-                        </h2>
-                        <div class="modality-chip-list mb-4">
-                            <span class="modality-chip"><i class="bi bi-stars mr-1"></i> AI in Imaging</span>
-                            <span class="modality-chip"><i class="bi bi-database mr-1"></i> Data Ecosystems</span>
-                            <span class="modality-chip"><i class="bi bi-server mr-1"></i> RadBix Platform</span>
-                            <span class="modality-chip"><i class="bi bi-gear mr-1"></i> Workflow Automation</span>
-                            <span class="modality-chip"><i class="bi bi-shield-check mr-1"></i> Cybersecurity</span>
-                            <span class="modality-chip"><i class="bi bi-globe mr-1"></i> National AI Frameworks</span>
-                        </div>
+            <div class="tk-grid">
+                <article class="tk" data-t="A">
+                    <div class="tk-head"><span class="tk-letter" aria-hidden="true">A</span><span class="tk-id"><b>Track A</b><small>Hall 1A</small></span></div>
+                    <h3 class="tk-title">Artificial Intelligence, Digital Technology Transformation &amp; RadBix</h3>
+                    <p class="tk-line">How AI and digital transformation reach everyday radiology.</p>
+                    <ul class="tk-topics"><li>AI in imaging</li><li>Data ecosystems</li><li>RadBix platform</li><li>Workflow automation</li><li>Cybersecurity</li><li>National AI frameworks</li></ul>
+                    <div class="tk-foot">
+                        <p class="tk-count" data-count="A">&nbsp;</p>
+                        <button type="button" class="tk-go" onclick="filterTrackAndScroll('track-a')">View Track A sessions <i class="bi bi-arrow-down" aria-hidden="true"></i></button>
                     </div>
-                    <div>
-                        <button type="button" onclick="filterTrackAndScroll('track-a')" class="btn btn-outline-info rounded-pill w-100 py-2 font-weight-bold">
-                            <i class="bi bi-funnel mr-1"></i> View Track A Sessions <i class="bi bi-arrow-down ml-1"></i>
-                        </button>
+                </article>
+                <article class="tk" data-t="B">
+                    <div class="tk-head"><span class="tk-letter" aria-hidden="true">B</span><span class="tk-id"><b>Track B</b><small>Hall 2B</small></span></div>
+                    <h3 class="tk-title">Advanced Clinical Radiology</h3>
+                    <p class="tk-line">Clinical imaging in every modality, updated to 2026 standards.</p>
+                    <ul class="tk-topics"><li>MRI</li><li>CT</li><li>Ultrasound</li><li>X-ray</li><li>Interventional (IVR)</li><li>Nuclear medicine</li><li>Mammography</li></ul>
+                    <div class="tk-foot">
+                        <p class="tk-count" data-count="B">&nbsp;</p>
+                        <button type="button" class="tk-go" onclick="filterTrackAndScroll('track-b')">View Track B sessions <i class="bi bi-arrow-down" aria-hidden="true"></i></button>
                     </div>
-                </div>
-
-                <!-- Track B -->
-                <div class="track-deck-card">
-                    <div>
-                        <span class="track-deck-pill pill-b"><i class="bi bi-activity mr-1"></i> Track B</span>
-                        <h2 class="track-deck-title">
-                            Advanced Clinical Radiology
-                        </h2>
-                        <div class="modality-chip-list mb-4">
-                            <span class="modality-chip"><i class="bi bi-bandaid mr-1"></i> MRI (2026 Standards)</span>
-                            <span class="modality-chip"><i class="bi bi-record-circle mr-1"></i> CT Imaging</span>
-                            <span class="modality-chip"><i class="bi bi-broadcast mr-1"></i> Ultrasound</span>
-                            <span class="modality-chip"><i class="bi bi-file-earmark-image mr-1"></i> X-Ray</span>
-                            <span class="modality-chip"><i class="bi bi-heart-pulse mr-1"></i> Interventional (IVR)</span>
-                            <span class="modality-chip"><i class="bi bi-radioactive mr-1"></i> Nuclear Medicine (NM)</span>
-                            <span class="modality-chip"><i class="bi bi-gender-female mr-1"></i> Mammography</span>
-                        </div>
+                </article>
+                <article class="tk" data-t="C">
+                    <div class="tk-head"><span class="tk-letter" aria-hidden="true">C</span><span class="tk-id"><b>Track C</b><small>Hall 3C</small></span></div>
+                    <h3 class="tk-title">Education, Quality, Research &amp; Innovation</h3>
+                    <p class="tk-line">Research, quality and training that move the profession forward.</p>
+                    <ul class="tk-topics"><li>Research methods</li><li>High-impact publishing</li><li>Quality standards</li><li>Simulation training</li><li>Innovation labs</li></ul>
+                    <div class="tk-foot">
+                        <p class="tk-count" data-count="C">&nbsp;</p>
+                        <button type="button" class="tk-go" onclick="filterTrackAndScroll('track-c')">View Track C sessions <i class="bi bi-arrow-down" aria-hidden="true"></i></button>
                     </div>
-                    <div>
-                        <button type="button" onclick="filterTrackAndScroll('track-b')" class="btn btn-outline-info rounded-pill w-100 py-2 font-weight-bold">
-                            <i class="bi bi-funnel mr-1"></i> View Track B Sessions <i class="bi bi-arrow-down ml-1"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Track C -->
-                <div class="track-deck-card">
-                    <div>
-                        <span class="track-deck-pill pill-c"><i class="bi bi-mortarboard mr-1"></i> Track C</span>
-                        <h2 class="track-deck-title">
-                            Education, Quality, Research &amp; Innovation
-                        </h2>
-                        <div class="modality-chip-list mb-4">
-                            <span class="modality-chip"><i class="bi bi-search mr-1"></i> Research Methods</span>
-                            <span class="modality-chip"><i class="bi bi-journal-text mr-1"></i> High-Impact Publishing</span>
-                            <span class="modality-chip"><i class="bi bi-check-circle mr-1"></i> Quality Standards</span>
-                            <span class="modality-chip"><i class="bi bi-laptop mr-1"></i> Simulation Training</span>
-                            <span class="modality-chip"><i class="bi bi-lightbulb mr-1"></i> Innovation Labs</span>
-                        </div>
-                    </div>
-                    <div>
-                        <button type="button" onclick="filterTrackAndScroll('track-c')" class="btn btn-outline-info rounded-pill w-100 py-2 font-weight-bold">
-                            <i class="bi bi-funnel mr-1"></i> View Track C Sessions <i class="bi bi-arrow-down ml-1"></i>
-                        </button>
-                    </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
 
     <!-- Interactive Schedule Section -->
-    <section class="py-5" id="program-schedule" data-src="<%= ResolveUrl("~/Content/data/agenda.json?v=20261221") %>" aria-label="Interactive Scientific Agenda">
-        <div class="container program-container">
-            <div class="text-center mb-4">
-                <h2 class="text-white font-weight-bold display-5 mb-2">2-Day Scientific Agenda</h2>
-                <div style="width: 60px; height: 3px; background: linear-gradient(90deg, #38bdf8, #2563eb); margin: 0 auto 20px; border-radius: 2px;"></div>
-            </div>
-
-            <!-- Day Selection Tabs -->
-            <div class="agenda-day-tabs">
-                <button type="button" class="agenda-day-btn active" onclick="selectDay('day1', this)">
-                    <i class="bi bi-calendar2-check mr-1"></i> Day 1 (28 March) – Scientific and Innovation Day
-                </button>
-                <button type="button" class="agenda-day-btn" onclick="selectDay('day2', this)">
-                    <i class="bi bi-calendar2-check mr-1"></i> Day 2 (29 March) – Official Opening Day
-                </button>
-            </div>
-
-            <!-- Track Filter Pills -->
-            <div class="track-filter-bar">
-                <button type="button" class="track-filter-pill active" onclick="filterTrack('all', this)"><i class="bi bi-grid-3x3-gap mr-1"></i> All Sessions</button>
-                <button type="button" class="track-filter-pill" onclick="filterTrack('track-a', this)"><i class="bi bi-cpu mr-1"></i> Track A: AI &amp; RadBix</button>
-                <button type="button" class="track-filter-pill" onclick="filterTrack('track-b', this)"><i class="bi bi-activity mr-1"></i> Track B: Clinical Radiology</button>
-                <button type="button" class="track-filter-pill" onclick="filterTrack('track-c', this)"><i class="bi bi-mortarboard mr-1"></i> Track C: Education &amp; Quality</button>
-            </div>
-
-            <!-- DAY 1 CONTENT -->
-            <div id="day1-panel" class="day-panel active">
-                <p class="text-center">…</p>
-            </div>
-
-            <!-- DAY 2 CONTENT -->
-            <div id="day2-panel" class="day-panel">
-                <p class="text-center">…</p>
-            </div>
+    <section class="py-5" id="program-schedule" data-src="<%= ResolveUrl("~/Content/data/agenda.json?v=20261221") %>" data-photos="<%= ResolveUrl("~/Content/images/speakers/") %>" aria-label="Interactive Scientific Agenda">
+        <div class="container">
+            <h2 class="ag-heading">2-Day Scientific Agenda</h2>
+            <div id="agenda" class="ag"><p class="ag-failed">…</p></div>
         </div>
     </section>
 
-    <script src="<%= ResolveUrl("~/Content/js/program-agenda.js?v=20261230") %>" defer></script>
-    <!-- Client-side Interactive Filter Script -->
-    <script>
-        function selectDay(dayId, btn) {
-            document.querySelectorAll('.agenda-day-btn').forEach(function(b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-            
-            document.querySelectorAll('.day-panel').forEach(function(p) { p.classList.remove('active'); });
-            var targetPanel = document.getElementById(dayId + '-panel');
-            if (targetPanel) {
-                targetPanel.classList.add('active');
-            }
-        }
-
-        function filterTrack(trackClass, btn) {
-            if (btn) {
-                document.querySelectorAll('.track-filter-pill').forEach(function(b) { b.classList.remove('active'); });
-                btn.classList.add('active');
-            }
-
-            var items = document.querySelectorAll('.session-item');
-            items.forEach(function(item) {
-                if (trackClass === 'all') {
-                    item.style.display = 'flex';
-                } else if (item.classList.contains(trackClass)) {
-                    item.style.display = 'flex';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-        }
-
-        function filterTrackAndScroll(trackClass) {
-            var targetPill = document.querySelector('.track-filter-pill[onclick*="' + trackClass + '"]');
-            if (targetPill) {
-                filterTrack(trackClass, targetPill);
-            }
-            var scheduleSection = document.getElementById('program-schedule');
-            if (scheduleSection) {
-                scheduleSection.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-
-        // Auto-select track from URL query parameter
-        window.addEventListener('DOMContentLoaded', function() {
-            var params = new URLSearchParams(window.location.search);
-            var track = params.get('track');
-            if (track) {
-                var trackClass = 'track-' + track.toLowerCase();
-                var targetPill = document.querySelector('.track-filter-pill[onclick*="' + trackClass + '"]');
-                if (targetPill) {
-                    filterTrack(trackClass, targetPill);
-                    var scheduleSection = document.getElementById('program-schedule');
-                    if (scheduleSection) {
-                        scheduleSection.scrollIntoView({ behavior: 'smooth' });
-                    }
-                }
-            }
-        });
-    </script>
+    <script src="<%= ResolveUrl("~/Content/js/program-agenda.js?v=20270202") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/track-cards.js?v=20270201") %>" defer data-src="<%= ResolveUrl("~/Content/data/agenda.json?v=20261221") %>"></script>
 </asp:Content>
