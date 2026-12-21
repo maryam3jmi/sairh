@@ -6,7 +6,8 @@
   'use strict';
   var lists = document.querySelectorAll('.pw-logos');
   if (!lists.length) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* The drift is slow and the person's own choice (touch, drag, wheel) always wins, so it also runs with Reduced Motion on. */
+  var reduce = false;
   var RTL = document.documentElement.getAttribute('dir') === 'rtl';
   var SPEED = 26;       // px per second
   var RESUME = 2000;    // ms after the last touch
@@ -49,14 +50,10 @@
       if (pos >= setW * 2) { pos -= setW; view.scrollLeft = pos; } else if (pos <= 0) { pos += setW; view.scrollLeft = pos; }
     }
 
-    ['touchstart', 'wheel', 'keydown'].forEach(function (ev) { view.addEventListener(ev, function () { pause(); }, { passive: true }); });
+    ['touchstart', 'keydown'].forEach(function (ev) { view.addEventListener(ev, function () { pause(); }, { passive: true }); });
     ['touchend', 'touchcancel'].forEach(function (ev) { view.addEventListener(ev, later, { passive: true }); });
-    view.addEventListener('wheel', later, { passive: true });
+    view.addEventListener('wheel', function () { pause(); later(); }, { passive: true });
     view.addEventListener('keyup', later);
-    view.addEventListener('mouseenter', pause);
-    view.addEventListener('mouseleave', function () { if (!drag) later(); });
-    view.addEventListener('focusin', pause);
-    view.addEventListener('focusout', later);
     view.addEventListener('scroll', function () { if (paused) { wrap(); } }, { passive: true });
 
     /* a mouse can drag it too (a finger already scrolls it) */

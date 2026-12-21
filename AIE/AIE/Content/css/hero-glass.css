@@ -143,8 +143,8 @@ html[dir="rtl"] :is(#content, body) .gl-hero h1.gl-title { letter-spacing: 0 !im
   .gl-hero .gl-t.gl-days { min-width: 108px; }
   :is(#content, body) .gl-hero .gl-t .gl-n { font-size: clamp(1.6rem, 5.4vh, 2.4rem) !important; }
   :is(#content, body) .gl-hero .gl-t.gl-days .gl-n { font-size: clamp(2rem, 6.6vh, 3rem) !important; }
-  .gl-hero .pd { --ph: clamp(340px, calc(100svh - 185px), 720px); padding-block: 4px 0; }
-  .gl-hero .pd-cap { margin-top: 8px; }
+  .gl-hero .pd { --ph: clamp(320px, calc(100svh - 245px), 720px); padding-block: 28px 0; }
+  .gl-hero .pd-cap { margin-top: 44px; }
 }
 
 /* Light theme: the same glass, pale, with navy text. The pointer's light is a colour (sky to violet), so it never reads as a shadow. */
@@ -198,3 +198,9 @@ html[dir="rtl"] .gl-liveNote::before { -webkit-mask-image: linear-gradient(270de
 :is(#content, body) .gl-hero a.gl-stateGo { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 6px; padding: 0 22px; border-radius: 999px; background: #fff; color: #0a1a7a; font-weight: 800; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
 :is(#content, body) .gl-hero a.gl-stateGo:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(0,0,0,.5); }
 @media (prefers-reduced-motion: reduce) { .gl-stateDot::after { animation: none; display: none; } }
+/* the three track boxes are one size: the list stretches its rows, the link fills its row */
+.gl-tracks { align-items: stretch; }
+.gl-tracks li { display: flex; }
+.gl-tracks a { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+
+.gl-tracks { grid-auto-rows: 1fr; }

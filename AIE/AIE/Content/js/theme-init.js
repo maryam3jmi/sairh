@@ -1,5 +1,15 @@
 // The saved Light theme, applied before the first paint (same key as the app: "sairh.theme"). Also wires the header switch.
-try { if (localStorage.getItem("sairh.theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
+/* No saved choice: follow the device (light or dark) and follow it when the device switches. A tap on the header switch is a choice and is kept. */
+(function () {
+  var root = document.documentElement, mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null, saved = null;
+  try { saved = localStorage.getItem("sairh.theme"); } catch (e) {}
+  function set(light) { if (light) root.setAttribute("data-theme", "light"); else root.removeAttribute("data-theme"); }
+  if (saved === "light" || saved === "dark") set(saved === "light"); else if (mq) {
+    set(mq.matches);
+    var on = function (e) { var s = null; try { s = localStorage.getItem("sairh.theme"); } catch (x) {} if (s) return; set(e.matches); var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", e.matches ? "#f4f8fd" : "#040816"); document.querySelectorAll(".sx-theme-sw button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-mode") === "light") === e.matches)); }); };
+    if (mq.addEventListener) mq.addEventListener("change", on); else if (mq.addListener) mq.addListener(on);
+  }
+})();
 document.addEventListener("DOMContentLoaded", function () {
   var root = document.documentElement;
   var btns = document.querySelectorAll(".sx-theme-sw button");

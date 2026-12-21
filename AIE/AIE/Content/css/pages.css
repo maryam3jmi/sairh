@@ -393,3 +393,5 @@ html[dir="rtl"] .tk:hover::before { transform: translateX(-13px); }
 @media (max-width: 575px) { .sitemap-canvas-card.is-gesture { padding: 6px !important; border-radius: 20px !important; } .map-zoom-hint { inset-block-end: 12px; inset-inline-start: 12px; } }
 
 .sitemap-canvas-card .booth-rect { vector-effect: non-scaling-stroke; }
+/* partner group name sits in the middle of the logos, not at the top */
+.pw-row { align-items: center; }

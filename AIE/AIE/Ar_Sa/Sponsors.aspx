@@ -86,5 +86,5 @@
         </div>
     </section>
     <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20270207") %>" defer></script>
-    <script src="<%= ResolveUrl("~/Content/js/ribbon.js?v=20270209") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/ribbon.js?v=20270210") %>" defer></script>
 </asp:Content>
