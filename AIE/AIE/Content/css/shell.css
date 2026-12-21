@@ -62,3 +62,35 @@ html[data-theme="light"] header .user-dropdown-menu :is(a, span, strong, small, 
 /* narrow phones: the logo gives back its reserved width so the Year of AI mark stays on the screen */
 @media (max-width: 400px) { header.header-dark #logo, header.header-dark div#logo { min-width: 0 !important; } }
 html[data-theme="light"] header .action-pill:not(.action-pill-primary) span { color: inherit !important; }
+
+/* No dark box after a click or a tap: the browser's focus box is for the keyboard only, and then it is a soft ring in the theme colour. */
+a, button, [role="tab"], [role="button"], summary, label, .btn { -webkit-tap-highlight-color: transparent; }
+:is(a, button, [role="tab"], [role="button"], [tabindex], summary, input, select, textarea):focus:not(:focus-visible) { outline: none !important; box-shadow: none; }
+:is(a, button, [role="tab"], [role="button"], [tabindex], summary):focus-visible { outline: 2px solid var(--cyan) !important; outline-offset: 3px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--cyan) 22%, transparent); }
+
+/* Header, 2027 identity: a floating pill of blue glass (navy to electric blue, soft fading stripes), no black line, no full-width bar. */
+html body header.header-dark, html body header.header-dark.smaller {
+  top: 12px !important; left: 50% !important; right: auto !important; width: min(1280px, calc(100% - 32px)) !important; transform: translateX(-50%) !important;
+  height: 64px !important; min-height: 64px !important; max-height: 64px !important; border-radius: 999px !important; overflow: hidden !important;
+  background: linear-gradient(115deg, rgba(0, 8, 117, .82) 0%, rgba(8, 52, 190, .66) 55%, rgba(0, 120, 235, .5) 100%) !important;
+  border: 1px solid rgba(160, 205, 255, .28) !important;
+  box-shadow: 0 14px 34px -14px rgba(0, 40, 160, .7), 0 0 0 1px rgba(2, 8, 40, .25), inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+  backdrop-filter: blur(22px) saturate(170%) !important; -webkit-backdrop-filter: blur(22px) saturate(170%) !important;
+  transition: top .3s ease, height .3s ease, box-shadow .3s ease !important;
+}
+html body header.header-dark.smaller { top: 8px !important; height: 58px !important; min-height: 58px !important; max-height: 58px !important; }
+html body header.header-dark::before {
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .07) 0 2px, transparent 2px 14px) !important;
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 60%); mask-image: linear-gradient(90deg, #000, transparent 60%);
+}
+html[dir="rtl"] body header.header-dark::before, html[dir="rtl"] header.header-dark::before { -webkit-mask-image: linear-gradient(270deg, #000, transparent 60%); mask-image: linear-gradient(270deg, #000, transparent 60%); }
+html[data-theme="light"] body header.header-dark, html[data-theme="light"] body header.header-dark.smaller {
+  background: linear-gradient(115deg, rgba(255, 255, 255, .92), rgba(232, 243, 255, .86)) !important;
+  border: 1px solid rgba(20, 70, 170, .14) !important;
+  box-shadow: 0 14px 34px -16px rgba(20, 70, 170, .45), inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] body header.header-dark::before { background: repeating-linear-gradient(90deg, rgba(20, 90, 220, .06) 0 2px, transparent 2px 14px) !important; }
+@media (max-width: 1199.98px) {
+  html body header.header-dark, html body header.header-dark.smaller { top: 8px !important; width: calc(100% - 16px) !important; height: 56px !important; min-height: 56px !important; max-height: 56px !important; border-radius: 28px !important; overflow: visible !important; }
+  html body header.header-dark.menu-open { border-radius: 28px 28px 22px 22px !important; }
+}

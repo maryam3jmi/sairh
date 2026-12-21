@@ -176,3 +176,25 @@ html[dir="rtl"][data-theme="light"] .gl-hero::after { background: linear-gradien
 }
 /* thin strokes fade on a pale pane */
 :root[data-theme="light"] :is(#content, body) .gl-hero .gl-title small { font-weight: 400; color: #25324f !important; }
+
+/* 2027 identity: the three tracks under the hero are tinted glass tiles, no coloured edge line */
+.gl-tracks { gap: 10px 14px; }
+.gl-tracks a { position: relative; overflow: hidden; border: 0; border-radius: 14px; padding: 10px 14px; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 34%, transparent), color-mix(in srgb, var(--c) 6%, transparent) 80%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 34%, transparent); transition: transform .2s ease, box-shadow .2s ease; }
+html[dir="rtl"] .gl-tracks a { border-radius: 14px; }
+.gl-tracks a::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 60%; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(255,255,255,.1) 0 2px, transparent 2px 12px); -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); }
+.gl-tracks a:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--c), 0 12px 26px -14px var(--c); }
+
+/* after the countdown: live, then thank-you */
+:is(#content, body) .gl-hero .gl-liveNote { display: grid; justify-items: start; gap: 8px; max-width: 30rem; margin: 0; padding: 20px 26px 22px; border-radius: 24px; color: #fff; font-weight: 400; background: linear-gradient(125deg, rgba(0, 8, 117, .78), rgba(40, 110, 255, .62) 60%, rgba(0, 164, 255, .42)); border: 1px solid rgba(170, 210, 255, .35); box-shadow: 0 24px 50px -24px rgba(0, 60, 220, .8), inset 0 1px 0 rgba(255,255,255,.25); overflow: hidden; position: relative; }
+.gl-liveNote[hidden] { display: none !important; }
+.gl-liveNote::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 2px, transparent 2px 14px); -webkit-mask-image: linear-gradient(90deg, #000, transparent 70%); mask-image: linear-gradient(90deg, #000, transparent 70%); }
+html[dir="rtl"] .gl-liveNote::before { -webkit-mask-image: linear-gradient(270deg, #000, transparent 70%); mask-image: linear-gradient(270deg, #000, transparent 70%); }
+.gl-liveNote > * { position: relative; }
+.gl-stateT { display: inline-flex; align-items: center; gap: 12px; font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 800; line-height: 1.25; }
+.gl-stateDot { position: relative; flex: none; width: 12px; height: 12px; border-radius: 50%; background: #4ade80; }
+.gl-stateDot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #4ade80; animation: glLive 1.9s ease-out infinite; }
+@keyframes glLive { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
+.gl-stateS { font-size: 1rem; font-weight: 600; color: rgba(255,255,255,.86); }
+:is(#content, body) .gl-hero a.gl-stateGo { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 6px; padding: 0 22px; border-radius: 999px; background: #fff; color: #0a1a7a; font-weight: 800; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+:is(#content, body) .gl-hero a.gl-stateGo:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(0,0,0,.5); }
+@media (prefers-reduced-motion: reduce) { .gl-stateDot::after { animation: none; display: none; } }

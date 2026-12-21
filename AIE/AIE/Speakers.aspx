@@ -315,4 +315,5 @@
             }
         })();
     </script>
+    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20270207") %>" defer data-speakers="<%= ResolveUrl("~/Content/data/speakers.json?v=20261221") %>"></script>
 </asp:Content>

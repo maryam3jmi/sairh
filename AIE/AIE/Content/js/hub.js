@@ -213,8 +213,8 @@
       var x = pct(day, b.start), wd = pct(day, b.end) - x;
       var nx = shown[bi + 1], gap = nx ? pct(day, nx.start) - (x + wd) : 100;
       /* a short block names itself beside the bar; when the next block starts right after, the name has no room and the day in order says it */
-      var s = el('span', 'hub-block k-' + b.kind + (wd < 9 ? ' narrow' + (x + wd > 85 ? ' flip' : '') + (gap < 18 ? ' bare' : '') : '')); s.style.setProperty('--x', x + '%'); s.style.setProperty('--w', wd + '%');
-      s.appendChild(el('i', '', W.kind[b.kind] ? W.kind[b.kind][L] : pick(b.title))); s.title = pick(b.title) + ' ' + b.start + '–' + b.end; events.appendChild(s);
+      var s = el('a', 'hub-block k-' + b.kind + (wd < 9 ? ' narrow' + (x + wd > 85 ? ' flip' : '') + (gap < 18 ? ' bare' : '') : '')); s.style.setProperty('--x', x + '%'); s.style.setProperty('--w', wd + '%');
+      s.appendChild(el('i', '', W.kind[b.kind] ? W.kind[b.kind][L] : pick(b.title))); s.title = pick(b.title) + ' ' + b.start + '–' + b.end; s.href = programUrl + '#program-schedule'; events.appendChild(s);
     });
     var rows = el('div', 'hub-rows');
     [1, 2, 3].forEach(function (n) {
@@ -222,9 +222,9 @@
       var chip = el('span', 'hub-rowName'); chip.appendChild(el('i')); chip.appendChild(el('b', '', hallName(n))); row.appendChild(chip);
       var rail = el('div', 'hub-rail');
       var ss = day.sessions.filter(function (s) { return s.hall === n; });
-      var parts = ss.length ? ss.map(function (s) { return { a: s.start, b: s.end, cls: '' }; })
+      var parts = ss.length ? ss.map(function (s) { return { a: s.start, b: s.end, cls: '', s: s }; })
         : day.blocks.filter(function (b) { return b.kind === 'tracks' || b.kind === 'closing'; }).map(function (b) { return { a: b.start, b: b.end, cls: ' tba' }; });
-      parts.forEach(function (p) { var g = el('span', 'hub-seg' + p.cls); g.style.setProperty('--x', pct(day, p.a) + '%'); g.style.setProperty('--w', (pct(day, p.b) - pct(day, p.a)) + '%'); rail.appendChild(g); });
+      parts.forEach(function (p) { var g = p.s ? link(p.s, 'hub-seg') : el('span', 'hub-seg' + p.cls); if (p.s) g.title = pick(p.s.title) + ' ' + p.s.start + '–' + p.s.end; g.style.setProperty('--x', pct(day, p.a) + '%'); g.style.setProperty('--w', (pct(day, p.b) - pct(day, p.a)) + '%'); rail.appendChild(g); });
       row.appendChild(rail); rows.appendChild(row);
     });
     var ticks = el('div', 'hub-ticks'); ticks.setAttribute('aria-hidden', 'true');

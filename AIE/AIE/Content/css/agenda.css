@@ -160,3 +160,22 @@ html[dir="rtl"] .ag .ag-track { padding-block: 1px 7px; }
   html[dir="rtl"] .ag .ag-track { padding-block: 7px; }
   .ag .ag-track { padding-block: 9px 5px; }
 }
+
+/* ==== 2027 identity: no coloured edge lines. Hall = gradient tile with fading stripes; talk = quiet tint of its hall ==== */
+.ag { --stripes: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 2px, transparent 2px 12px); }
+:root[data-theme="light"] .ag { --stripes: repeating-linear-gradient(90deg, rgba(20,80,200,.1) 0 2px, transparent 2px 12px); }
+.ag .ag-hall { position: relative; overflow: hidden; border-block-end: 0; padding: 12px 14px; isolation: isolate;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--c) 46%, var(--bg)), color-mix(in srgb, var(--c) 12%, var(--bg)) 85%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent), 0 14px 26px -18px color-mix(in srgb, var(--c) 80%, transparent); }
+.ag .ag-hall::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--stripes); -webkit-mask-image: linear-gradient(180deg, #000, transparent 90%); mask-image: linear-gradient(180deg, #000, transparent 90%); }
+.ag .ag-hall b, .ag .ag-hall small { position: relative; text-decoration: none !important; }
+.ag .ag-hall small { display: block; margin-block-start: 3px; color: var(--text-2); white-space: normal; }
+.ag .ag-talk { position: relative; overflow: hidden; isolation: isolate; border: 0; padding: 16px 18px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 17%, var(--card)), var(--card) 70%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 24%, var(--line)); }
+.ag .ag-talk::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 46px; z-index: -1; pointer-events: none; background: var(--stripes); -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); opacity: .7; transition: opacity .25s ease; }
+.ag .ag-talk:hover { border-color: transparent; box-shadow: inset 0 0 0 1px var(--c), 0 18px 32px -22px color-mix(in srgb, var(--c) 90%, transparent); }
+.ag .ag-talk:hover::before { opacity: 1; }
+.ag-row.is-now > .ag-talk { box-shadow: inset 0 0 0 2px var(--c), 0 0 24px -6px color-mix(in srgb, var(--c) 60%, transparent); }
+.ag-av { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 70%, transparent); }
+.ag-band { border: 0; background: linear-gradient(120deg, color-mix(in srgb, var(--summit-sky) 12%, var(--card)), var(--soft)); box-shadow: inset 0 0 0 1px var(--line); }

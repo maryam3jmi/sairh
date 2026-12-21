@@ -207,3 +207,37 @@ html[dir="rtl"] .hub-prog i { transform-origin: 100% 50%; }
   .hub .hub-tlToggle, .hub .hub-tlToggle i { transition: none; }
 }
 @keyframes hubFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ==== 2027 identity pass: gradient glass, fading stripes, no coloured edge lines ==== */
+.hub { --stripes: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 2px, transparent 2px 12px); }
+:root[data-theme="light"] .hub { --stripes: repeating-linear-gradient(90deg, rgba(20,80,200,.1) 0 2px, transparent 2px 12px); }
+.hub-bar { position: relative; overflow: hidden; background: linear-gradient(160deg, color-mix(in srgb, var(--summit-sky) 14%, var(--glass)), var(--glass) 55%); }
+.hub-bar::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 140px; pointer-events: none; background: var(--stripes); -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); opacity: .7; }
+.hub-bar > * { position: relative; }
+.hub-top { justify-content: flex-start; }
+.hub .hub-days { background: color-mix(in srgb, var(--summit-sky) 10%, transparent); }
+#content .hub .hub-clock { display: inline-flex; flex-direction: row; align-items: baseline; gap: 8px; margin-inline-start: auto; padding: 7px 16px; border-radius: 999px; background: color-mix(in srgb, var(--summit-sky) 14%, transparent); border: 1px solid color-mix(in srgb, var(--summit-sky) 35%, transparent); }
+.hub .hub-clockTime { font-size: 1.0625rem; }
+#content .hub .hub-state { display: flex; align-items: center; gap: 14px; margin: 18px 0 10px; padding: 14px 20px; border-radius: 16px; font-size: clamp(1.05rem, 2.1vw, 1.45rem); background: linear-gradient(115deg, color-mix(in srgb, var(--summit-sky) 24%, transparent), color-mix(in srgb, var(--summit-sky) 4%, transparent) 85%); }
+.hub-rail { height: 20px; border-radius: 10px; }
+.hub .hub-seg { display: block; border-radius: 6px; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 78%, #fff), var(--c)); box-shadow: 0 0 0 1px var(--bg), 0 4px 14px -4px color-mix(in srgb, var(--c) 80%, transparent); transition: transform .2s ease, filter .2s ease; }
+.hub .hub-seg::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--stripes); opacity: .8; -webkit-mask-image: linear-gradient(90deg, #000, transparent); mask-image: linear-gradient(90deg, #000, transparent); }
+.hub a.hub-seg:hover { transform: translateY(-2px); filter: brightness(1.15); }
+.hub .hub-seg.tba { box-shadow: none; }
+.hub-events { height: 34px; }
+.hub a.hub-block { display: flex; align-items: center; padding-inline: 12px; border-radius: 999px; text-decoration: none; background: color-mix(in srgb, var(--summit-sky) 14%, transparent); border: 1px solid color-mix(in srgb, var(--summit-sky) 38%, transparent); transition: background-color .2s ease, transform .2s ease; }
+.hub a.hub-block:hover { background: color-mix(in srgb, var(--summit-sky) 28%, transparent); transform: translateY(-1px); }
+.hub a.hub-block.k-showcase { background: color-mix(in srgb, var(--summit-track-c) 16%, transparent); border-color: color-mix(in srgb, var(--summit-track-c) 42%, transparent); }
+.hub a.hub-block.narrow { padding: 0; border-radius: 10px; }
+.hub-block i { color: var(--text); }
+.hub-tick i { background: var(--bg); padding-inline: 2px; }
+/* hall cards */
+.hub .hub-lane { position: relative; overflow: hidden; isolation: isolate; border: 1px solid color-mix(in srgb, var(--c) 32%, var(--line)); border-block-start-width: 1px;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--c) 22%, var(--glass)) 0%, var(--glass) 62%); box-shadow: 0 24px 50px -34px color-mix(in srgb, var(--c) 80%, transparent); }
+.hub .hub-lane::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 150px; z-index: -1; pointer-events: none; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--c) 30%, transparent) 0 2px, transparent 2px 13px); -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); opacity: .55; }
+.hub .hub-lane::after { position: absolute; inset-block-start: -18px; inset-inline-end: 10px; z-index: -1; font-size: 7.5rem; font-weight: 800; line-height: 1; color: var(--c); opacity: .13; pointer-events: none; direction: ltr; }
+.hub .hub-lane[data-c="a"]::after { content: "A"; } .hub .hub-lane[data-c="b"]::after { content: "B"; } .hub .hub-lane[data-c="c"]::after { content: "C"; }
+.hub .hub-now.live { background: color-mix(in srgb, var(--c) 18%, transparent); border-color: color-mix(in srgb, var(--c) 40%, transparent); backdrop-filter: blur(6px); }
+.hub .hub-now.idle { border-style: solid; border-color: color-mix(in srgb, var(--c) 22%, var(--line)); background: color-mix(in srgb, var(--bg) 40%, transparent); }
+.hub .hub-next { background: color-mix(in srgb, var(--bg) 35%, transparent); border-color: color-mix(in srgb, var(--c) 22%, var(--line)); }
+.hub-lanes { margin-block-start: 22px; }

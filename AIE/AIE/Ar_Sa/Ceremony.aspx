@@ -72,4 +72,5 @@
 
     <script src="<%= ResolveUrl("~/Content/js/program-agenda.js?v=20270202") %>" defer></script>
     <script src="<%= ResolveUrl("~/Content/js/track-cards.js?v=20270201") %>" defer data-src="<%= ResolveUrl("~/Content/data/agenda.json?v=20261221") %>"></script>
+    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20270207") %>" defer></script>
 </asp:Content>
