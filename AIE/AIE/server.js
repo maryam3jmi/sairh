@@ -1536,7 +1536,7 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
               </span>
           </div>
           <div class="speaker-avatar-wrap">
-              <img src="${photo}" alt="${name}" class="speaker-avatar-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <img src="${photo}" alt="${name}" class="speaker-avatar-img" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
               <div class="speaker-monogram" style="display:none;">${initials}</div>
               <span class="speaker-badge-flag" title="${regionName}">${flag}</span>
           </div>
@@ -1797,7 +1797,11 @@ async function handleRequest(req, res) {
   // Check static asset
   const ext = path.extname(pathname).toLowerCase();
   if (MIME_TYPES[ext] && ext !== '.html') {
-    const filePath = path.join(BASE_DIR, pathname);
+    // Stay inside the site folder and never serve the server's own files, secrets or tools (found by the 21 Dec security check).
+    const filePath = path.resolve(BASE_DIR, pathname);
+    const inside = filePath === BASE_DIR || filePath.startsWith(BASE_DIR + path.sep);
+    const secret = /(^|[\\/])(\.|server\.js|server\.js\.backup|mock_users\.json|appsettings[^\\/]*\.json|web\.config|package(-lock)?\.json|dev_server\.py|database[\\/]|chrome-data[\\/])/i.test(path.relative(BASE_DIR, filePath));
+    if (!inside || secret) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Not found'); }
     if (fs.existsSync(filePath)) {
       const stream = fs.createReadStream(filePath);
       res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] });
@@ -2261,20 +2265,23 @@ if (require.main === module) {
     });
   };
 
+  // Only this computer by default; set HOST=0.0.0.0 on purpose to share it on the network.
+  const HOST = process.env.HOST || '127.0.0.1';
   // Start HTTP Server
-  http.createServer(requestListener).listen(httpPort, '0.0.0.0', () => {
+  http.createServer(requestListener).listen(httpPort, HOST, () => {
     console.log(`[*] SAIRH HTTP Server active on http://localhost:${httpPort}`);
   });
 
-  // Start HTTPS Server
-  const sslOptions = {
-    key: fs.readFileSync(path.join(BASE_DIR, '.certs/key.pem')),
-    cert: fs.readFileSync(path.join(BASE_DIR, '.certs/cert.pem'))
-  };
-
-  https.createServer(sslOptions, requestListener).listen(httpsPort, '0.0.0.0', () => {
-    console.log(`[*] SAIRH HTTPS Server active on https://localhost:${httpsPort}`);
-  });
+  // Start HTTPS Server only when a local certificate exists (it is no longer kept in git: make one with mkcert or openssl in .certs/).
+  const keyPath = path.join(BASE_DIR, '.certs/key.pem'), certPath = path.join(BASE_DIR, '.certs/cert.pem');
+  if (fs.existsSync(keyPath) && fs.existsSync(certPath)) {
+    const sslOptions = { key: fs.readFileSync(keyPath), cert: fs.readFileSync(certPath) };
+    https.createServer(sslOptions, requestListener).listen(httpsPort, HOST, () => {
+      console.log(`[*] SAIRH HTTPS Server active on https://localhost:${httpsPort}`);
+    });
+  } else {
+    console.log('[i] No .certs/key.pem and cert.pem found: HTTPS is off, HTTP only.');
+  }
 
   console.log('==========================================================');
   console.log('  SAIRH - Saudi AI in Radiology Platform Node Server      ');

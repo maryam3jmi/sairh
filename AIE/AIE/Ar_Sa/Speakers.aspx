@@ -205,7 +205,7 @@
                                 </span>
                             </div>
                             <div class="speaker-avatar-wrap">
-                                <img src='<%# ResolveSpeakerUrl(Eval("ImagePath")) %>' alt='<%# HttpUtility.HtmlAttributeEncode(Eval("Name") as string ?? "") %>' class="speaker-avatar-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                                <img src='<%# ResolveSpeakerUrl(Eval("ImagePath")) %>' alt='<%# HttpUtility.HtmlAttributeEncode(Eval("Name") as string ?? "") %>' class="speaker-avatar-img" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                                 <div class="speaker-monogram" style="display:none;"><%# Eval("Initials") %></div>
                                 <span class="speaker-badge-flag" title='<%# Eval("RegionName") %>'><%# Eval("Flag") %></span>
                             </div>
