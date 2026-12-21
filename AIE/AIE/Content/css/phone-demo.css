@@ -51,7 +51,7 @@ html[dir="rtl"] .pd-note::before, .pd-note[dir="rtl"]::before { -webkit-mask-ima
 .pd-note .pd-nh b { color: #fff; font-weight: 800; font-size: 3.3cqw; letter-spacing: .04em; }
 .pd-note .pd-nt { margin-top: 1cqw; font-size: 3.8cqw; line-height: 1.4; font-weight: 700; color: #fff; text-wrap: balance; }
 
-.pd-cap { display: inline-block; margin: 64px 0 0; padding: 5px 14px; border-radius: 99px; background: rgba(4,8,22,.82); font-size: .75rem; font-weight: 600; line-height: 1.4; color: #cfd9ee; }
+.pd-cap { display: inline-block; margin: 28px 0 0; padding: 5px 14px; border-radius: 99px; background: rgba(4,8,22,.82); font-size: .75rem; font-weight: 600; line-height: 1.4; color: #cfd9ee; }
 .pd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 991px) {

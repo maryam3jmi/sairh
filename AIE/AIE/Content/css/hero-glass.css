@@ -144,7 +144,7 @@ html[dir="rtl"] :is(#content, body) .gl-hero h1.gl-title { letter-spacing: 0 !im
   :is(#content, body) .gl-hero .gl-t .gl-n { font-size: clamp(1.6rem, 5.4vh, 2.4rem) !important; }
   :is(#content, body) .gl-hero .gl-t.gl-days .gl-n { font-size: clamp(2rem, 6.6vh, 3rem) !important; }
   .gl-hero .pd { --ph: clamp(320px, calc(100svh - 245px), 720px); padding-block: 28px 0; }
-  .gl-hero .pd-cap { margin-top: 44px; }
+  .gl-hero .pd-cap { margin-top: 22px; }
 }
 
 /* Light theme: the same glass, pale, with navy text. The pointer's light is a colour (sky to violet), so it never reads as a shadow. */
